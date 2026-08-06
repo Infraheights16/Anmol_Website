@@ -1,0 +1,196 @@
+/* =========================
+   FARM STORY SECTION
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Kalam:wght@300;400;700&display=swap');
+    
+.farm-story-section {
+    width: 100%;
+    background-color: #f7f3eb;
+    box-sizing: border-box;
+    padding: 10px 70px 25px;
+}
+
+/* Main left + right container */
+
+.farm-story-content {
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+/* =========================
+   LEFT SIDE
+========================= */
+
+.farm-story-text {
+    flex: 1;
+    max-width: 550px;
+}
+
+.farm-story-text h2 {
+    margin: 0 0 15px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 54px;
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -1px;
+
+    color: #172d1d;
+}
+
+.farm-story-text p {
+    margin: 0 0 15px;
+
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 600;
+
+    color: #4a4a43;
+}
+
+.farm-signature {
+    font-family: "Kalam", cursive !important;
+    font-style: normal !important;
+    font-weight: 200;
+    font-size: 24px !important;
+    color: #172d1d !important;
+
+    margin-top: 15px !important;
+    margin-bottom: 2px !important;
+}
+
+.farm-founder {
+    font-size: 12px !important;
+    color: #777 !important;
+    margin-bottom: 18px !important;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.farm-story-button {
+    padding: 13px 25px;
+
+    background-color: #172d1d;
+    color: white;
+
+    border: 1px solid #172d1d;
+    border-radius: 4px;
+
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.farm-story-button:hover {
+    background-color: #24422c;
+}
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.farm-story-media {
+    flex: 1.15;
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.farm-story-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* =========================
+   PLAY BUTTON
+========================= */
+
+.farm-play-button {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 70px;
+    height: 70px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    background-color: rgba(23, 45, 29, 0.75);
+
+    color: white;
+    font-size: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+    .farm-story-section {
+        padding: 60px 40px;
+    }
+
+    .farm-story-content {
+        gap: 45px;
+    }
+
+    .farm-story-text h2 {
+        font-size: 44px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+    .farm-story-section {
+        padding: 55px 25px;
+    }
+
+    .farm-story-content {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .farm-story-text {
+        max-width: 100%;
+    }
+
+    .farm-story-text h2 {
+        font-size: 40px;
+    }
+
+    .farm-story-media {
+        width: 100%;
+        min-height: 350px;
+    }
+
+    .farm-story-media img {
+        min-height: 350px;
+    }
+}
