@@ -1,0 +1,106 @@
+/* --nav-h is set at runtime by Navbar.jsx (fallback for first paint). */
+
+.story-page {
+  /* The container itself starts BELOW the fixed header, so a snapped
+     section's top edge lands exactly under the navbar instead of behind it. */
+  height: calc(100vh - var(--nav-h, 132px));
+  margin-top: var(--nav-h, 132px);
+
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================
+   SCREEN 1
+========================= */
+
+.story-first-screen {
+  height: calc(100vh - var(--nav-h, 132px));
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+
+/* The journey row sizes itself to its own content (heading + timeline),
+   and the hero takes every pixel that is left over. No fixed percentage,
+   so there is never dead space under the timeline. */
+.story-first-screen .story-hero {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.story-first-screen .story-journey {
+  flex: 0 0 auto;
+
+  /* StoryJourney.css sets height:100% for standalone use - inside this
+     screen it must be content-height instead. */
+  height: auto;
+  min-height: 0;
+}
+
+
+/* =========================
+   SCREEN 2
+========================= */
+
+.story-second-screen {
+  height: calc(100vh - var(--nav-h, 132px));
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+/* The farm quad now owns the whole screen */
+.story-second-screen .story-farm {
+  height: 100%;
+}
+
+
+/* =========================
+   SCREEN 3
+========================= */
+
+.story-third-screen {
+  height: calc(100vh - var(--nav-h, 132px));
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+.story-third-screen .story-thanks {
+  height: 100%;
+}
+
+
+/* Screen 3 has a whole viewport for the thank-you block now, so keep the
+   cards a sensible size and let the pillar strip sit at the very bottom
+   instead of the images stretching to fill everything. */
+.story-third-screen .thanks-heading {
+  padding-top: 40px;
+}
+
+.story-third-screen .thanks-cards {
+  flex: 0 1 auto;
+  max-height: 52vh;
+
+  padding-top: 26px;
+  padding-bottom: 26px;
+}
+
+.story-third-screen .thanks-strip {
+  margin-top: auto;
+}

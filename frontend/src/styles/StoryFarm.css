@@ -1,0 +1,311 @@
+/* =========================================================
+   OUR STORY — SCREEN 2, TOP QUAD
+   image | text          (top row)
+   promise | image       (bottom row)
+   ========================================================= */
+
+.story-farm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.55fr 1fr;
+
+  height: 100%;
+  min-height: 0;
+
+  background-color: #ffffff;
+}
+
+.farm-cell {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- PHOTO CELLS ---------- */
+
+.farm-cell-photo img,
+.farm-cell-basket img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: inherit;
+}
+
+/* ---------- OUR FARM. OUR PRIDE. ---------- */
+
+.farm-cell-pride {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 30px 60px;
+  background-color: #ffffff;
+}
+
+.farm-pride-title {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  color: #17351f;
+}
+
+.farm-rule {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin: 10px 0 20px;
+
+  color: #d8940c;
+}
+
+.farm-rule span {
+  width: 26px;
+  height: 1px;
+
+  background-color: #d8c9a9;
+}
+
+.farm-rule-leaf {
+  width: 11px;
+  height: 11px;
+}
+
+.farm-pride-text {
+  margin: 0 0 34px;
+  max-width: 640px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+
+  color: #3f4a3f;
+}
+
+/* ---------- 5 FEATURE COLUMNS ---------- */
+
+.farm-features {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.farm-feature {
+  position: relative;
+
+  padding: 0 16px;
+  text-align: center;
+}
+
+.farm-feature:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  top: 8%;
+
+  width: 1px;
+  height: 84%;
+
+  background-color: #e8e0cf;
+}
+
+.farm-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 14px;
+
+  color: #52634e;
+}
+
+.farm-feature-svg {
+  width: 46px;
+  height: 46px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.farm-feature h3 {
+  margin: 0 0 9px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+
+  color: #18291e;
+}
+
+.farm-feature p {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11.5px;
+  line-height: 1.55;
+
+  color: #6f7568;
+}
+
+/* ---------- OUR PROMISE TO YOU ---------- */
+
+.farm-cell-promise {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 30px 60px;
+
+  background-color: #1c3a22;
+  color: #f2efe4;
+}
+
+.farm-promise-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  color: #ffffff;
+}
+
+.farm-promise-leaf {
+  width: 21px;
+  height: 21px;
+
+  color: #e2a72e;
+}
+
+.farm-rule-light span {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.farm-rule-light {
+  color: #e2a72e;
+}
+
+.farm-promise-lead {
+  margin: 0 0 22px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #eae6d8;
+}
+
+.farm-promise-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  position: relative;
+  z-index: 2;
+}
+
+.farm-promise-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 16.5px;
+
+  color: #f2efe4;
+}
+
+.farm-check {
+  flex-shrink: 0;
+
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: #e2a72e;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.farm-promise-watermark {
+  position: absolute;
+  right: 26px;
+  bottom: 50%;
+
+  transform: translateY(50%);
+
+  width: 240px;
+  height: 240px;
+
+  fill: none;
+  stroke: rgba(226, 167, 46, 0.18);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+  .story-farm {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .farm-cell-photo,
+  .farm-cell-basket {
+    height: 230px;
+  }
+
+  .farm-cell-pride,
+  .farm-cell-promise {
+    padding: 26px 25px;
+  }
+
+  .farm-features {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 18px;
+  }
+
+  .farm-feature:nth-child(3)::after {
+    display: none;
+  }
+
+  .farm-promise-watermark {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .farm-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .farm-feature:nth-child(even)::after {
+    display: none;
+  }
+}

@@ -1,19 +1,52 @@
+import { useEffect, useRef } from "react";
 import logo from "../assets/ANMOL LOGO.png";
 import "../styles/Navbar.css";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 const navItems = [
-  { name: "HOME", active: true },
-  { name: "OUR STORY", active: false },
-  { name: "OUR PROCESS", active: false },
-  { name: "OUR PRODUCTS", active: false },
-  { name: "THE YOLK REPORT", active: false },
-  { name: "FOR PARTNERS", active: false },
-  { name: "CONTACT", active: false },
+  {
+    name: "HOME",
+    path: "/",
+  },
+  {
+    name: "OUR STORY",
+    path: "/our-story",
+  },
+  {
+    name: "OUR PRODUCTS",
+    path: "/our-products",
+  },
 ];
 
 function Navbar() {
+  const navigate = useNavigate();
+  const { totalItems } = useCart();
+  const headerRef = useRef(null);
+
+  /* The header is position:fixed, so pages need to know exactly how tall it
+     is to offset their scroll container. Measure it instead of hard-coding
+     a number that drifts every time the logo or padding changes. */
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+
+    const apply = () =>
+      document.documentElement.style.setProperty(
+        "--nav-h",
+        `${el.offsetHeight}px`
+      );
+
+    apply();
+
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className="header-wrapper">
+    <header className="header-wrapper" ref={headerRef}>
       {/* Top Dark Green Bar */}
       <div className="top-bar">
         <div className="top-bar-left">
@@ -91,15 +124,20 @@ function Navbar() {
         <img src={logo} alt="Anmol Egg Logo" className="logo" />
 
         <ul className="nav-links">
-          {navItems.map((item) => (
-            <li key={item.name} className={item.active ? "active" : ""}>
-              {item.name}
+        {navItems.map((item) => (
+            <li key={item.name}>
+            <NavLink
+                to={item.path}
+                className={({ isActive }) => (isActive ? "active" : "")}
+            >
+                {item.name}
+            </NavLink>
             </li>
-          ))}
+        ))}
         </ul>
 
         <div className="nav-buttons">
-          <button className="buy-btn">
+          <button className="buy-btn" onClick={() => navigate("/our-products")}>
             BUY ANMOL
             {/* Cart Outline Icon */}
             <svg className="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -107,6 +145,10 @@ function Navbar() {
               <circle cx="20" cy="21" r="1"/>
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
             </svg>
+
+            {totalItems > 0 && (
+              <span className="cart-count">{totalItems}</span>
+            )}
           </button>
         </div>
       </nav>

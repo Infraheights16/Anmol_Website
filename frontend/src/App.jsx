@@ -1,52 +1,25 @@
-import "./App.css";
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Features from "./components/Features";
-import FarmStory from "./components/FarmStory";
-import FarmJourney from "./components/FarmJourney";
 
-function App(){
+import Home from "./pages/Home";
+import Story from "./pages/Story";
+import Products from "./pages/Products";
+
+function App() {
   return (
     <>
-    <Navbar />
+      <Navbar />
 
-    <main className="page-scroll">
-      <section className="first-screen">
-        <Hero />
-        <Features />
-      </section>
-
-      {/* Next sections will come here */}
-      <section className="second-screen">
-        <FarmStory />
-        <FarmJourney />
-      </section>
-    </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/our-story" element={<Story />} />
+        <Route path="/our-products" element={<Products />} />
+      </Routes>
     </>
-  )
+  );
 }
 
-
-
 export default App;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

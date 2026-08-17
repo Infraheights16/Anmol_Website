@@ -1,0 +1,66 @@
+/*
+  SHARED PAGE SCROLL MODEL
+  -----------------------
+  body has overflow:hidden, so every page supplies its own scroll container.
+  Sections snap one screen at a time, same behaviour as the homepage.
+
+  Usage:
+    <main className="snap-page">
+      <section className="snap-screen"> ... </section>
+      <section className="snap-screen"> ... </section>
+    </main>
+
+  Use `snap-screen--tall` for a section that is allowed to exceed one
+  viewport; it still snaps at its top edge but will not trap the content
+  below the fold.
+*/
+
+:root {
+  --navbar-h: 105px;
+
+  --screen-h: calc(100vh - var(--navbar-h));
+
+  /* palette currently in use across the site */
+  --green: #172d1d;
+  --green-hover: #24422c;
+  --gold: #c98216;
+  --cream: #f7f3eb;
+  --page-bg: #fcf9f2;
+  --line: #e5dfd3;
+  --muted: #7a7a6e;
+  --body: #4a4a43;
+}
+
+.snap-page {
+  height: var(--screen-h);
+  margin-top: var(--navbar-h);
+
+  overflow-y: auto;
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+
+  background-color: var(--page-bg);
+}
+
+.snap-screen {
+  min-height: var(--screen-h);
+
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.snap-screen--tall {
+  min-height: var(--screen-h);
+  height: auto;
+
+  scroll-snap-align: start;
+}
+
+/* On short viewports snapping does more harm than good */
+@media (max-height: 700px), (max-width: 700px) {
+  .snap-page {
+    scroll-snap-type: none;
+  }
+}

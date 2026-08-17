@@ -1,0 +1,657 @@
+/* =========================================================
+   OUR PRODUCTS
+   One fixed screen. No scrolling — everything fits the
+   viewport under the navbar.
+   ========================================================= */
+
+/* Same scroll model as the other pages: the container sits below the
+   fixed navbar and each screen snaps to the top. */
+
+.products-page {
+  height: calc(100vh - var(--nav-h, 132px));
+  margin-top: var(--nav-h, 132px);
+
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+
+  box-sizing: border-box;
+
+  background-color: #fdfaf3;
+}
+
+.pp-screen {
+  height: calc(100vh - var(--nav-h, 132px));
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 16px 30px 20px;
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+/* SCREEN 1 — hero + the three packs */
+.pp-screen-one {
+  gap: 18px;
+}
+
+/* SCREEN 2 — trust strip + bottom bar, centred in the screen */
+.pp-screen-two {
+  justify-content: center;
+  gap: 22px;
+}
+
+/* shared icon look */
+.pp-icon {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: #17351f;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.pp-hero {
+  position: relative;
+  flex: 0 0 46%;
+
+  border-radius: 14px;
+  overflow: hidden;
+
+  background-color: #fdfaf3;
+}
+
+/* The banner sits flush right at its own 1445x395 proportions, and a CSS
+   mask feathers ITS left edge into the cream. A gradient overlay on the
+   band could not do this: the photo's edge moves with the viewport, so a
+   fixed-percentage fade left a hard seam. */
+.pp-hero-art {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+
+  aspect-ratio: 1445 / 395;
+
+  background-size: cover;
+  background-position: center;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.25) 7%,
+    rgba(0, 0, 0, 0.75) 15%,
+    rgba(0, 0, 0, 1) 26%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.25) 7%,
+    rgba(0, 0, 0, 0.75) 15%,
+    rgba(0, 0, 0, 1) 26%
+  );
+}
+
+.pp-hero-copy {
+  position: absolute;
+  top: 50%;
+  left: 34px;
+
+  transform: translateY(-50%);
+
+  z-index: 2;
+  max-width: 34%;
+}
+
+.pp-hero-copy h1 {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.5px;
+
+  color: #17351f;
+}
+
+.pp-hero-copy h1 span {
+  color: #e0a02a;
+}
+
+.pp-rule {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin: 10px 0 10px;
+
+  color: #d8940c;
+}
+
+.pp-rule span {
+  width: 34px;
+  height: 1px;
+
+  background-color: #cbbb93;
+}
+
+.pp-rule-leaf {
+  width: 12px;
+  height: 12px;
+}
+
+.pp-hero-copy p {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.75;
+
+  color: #414a3f;
+}
+
+/* =========================================================
+   THREE PACKS
+   ========================================================= */
+
+.pp-packs {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.pp-pack {
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 18px 20px 22px;
+
+  background-color: #f8f2e6;
+  border: 1px solid #efe5d0;
+  border-radius: 14px;
+
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.pp-pack:hover {
+  transform: translateY(-4px);
+  border-color: #e6d6b2;
+  box-shadow: 0 18px 34px -22px rgba(23, 53, 31, 0.5);
+}
+
+.pp-pack-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0 0 10px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+
+  color: #17351f;
+}
+
+.pp-pack-title i {
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+
+  background-color: #e0a02a;
+}
+
+.pp-pack-media {
+  position: relative;
+
+  flex: 1 1 auto;
+  min-height: 0;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 4px;
+}
+
+.pp-pack-media::before {
+  content: "";
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 88%;
+  height: 80%;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+.pp-pack-media img {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  /* `inherit` had nothing to inherit from, so it resolved to `fill` and
+     stretched the cartons sideways. */
+  object-fit: contain;
+
+  transition: transform 0.25s ease;
+}
+
+.pp-pack:hover .pp-pack-media img {
+  transform: scale(1.035);
+}
+
+.pp-buy {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 14px;
+  padding: 11px 26px;
+
+  background-color: #17351f;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pp-buy:hover:not(:disabled) {
+  background-color: #24492c;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px -12px rgba(23, 53, 31, 0.9);
+}
+
+.pp-buy:disabled {
+  background-color: #b9b6ab;
+  cursor: not-allowed;
+}
+
+.pp-cart {
+  width: 14px;
+  height: 14px;
+
+  fill: none;
+  stroke: #e0a02a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================================
+   TRUST STRIP
+   ========================================================= */
+
+.pp-trust {
+  flex: 0 0 26%;
+
+  display: flex;
+  align-items: stretch;
+
+  background-color: #f8f2e6;
+  border: 1px solid #efe5d0;
+  border-radius: 14px;
+
+  overflow: hidden;
+}
+
+.pp-trust-items {
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+}
+
+.pp-trust-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  padding: 0 12px;
+}
+
+.pp-trust-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  top: 18%;
+
+  width: 1px;
+  height: 64%;
+
+  background-color: #e2d8bf;
+}
+
+.pp-trust-item span,
+.pp-promise span {
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.4px;
+
+  color: #17351f;
+}
+
+.pp-trust-item em,
+.pp-promise em {
+  font-style: normal;
+}
+
+.pp-trust-photo {
+  flex: 0 0 19%;
+}
+
+.pp-trust-photo img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+}
+
+/* =========================================================
+   BOTTOM BAR
+   ========================================================= */
+
+.pp-bottom {
+  flex: 0 0 20%;
+
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+/* ---------- slogan tile ---------- */
+
+.pp-slogan {
+  position: relative;
+  flex: 0 0 30%;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 0 26px;
+
+  background-color: #17351f;
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.pp-slogan-art {
+  position: absolute;
+  left: 10px;
+  bottom: 4px;
+
+  width: 150px;
+  height: 46px;
+
+  fill: none;
+  stroke: rgba(226, 167, 46, 0.22);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pp-slogan p {
+  position: relative;
+  z-index: 2;
+
+  margin: 0;
+  text-align: right;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.4px;
+
+  color: #ffffff;
+}
+
+.pp-slogan p span {
+  color: #e0a02a;
+}
+
+/* ---------- promise row ---------- */
+
+.pp-promises {
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+
+  background-color: #f8f2e6;
+  border: 1px solid #efe5d0;
+  border-radius: 12px;
+}
+
+.pp-promise {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  padding: 0 10px;
+}
+
+.pp-promise:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  top: 20%;
+
+  width: 1px;
+  height: 60%;
+
+  background-color: #e2d8bf;
+}
+
+.pp-promise .pp-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.pp-promise span {
+  font-size: 10px;
+}
+
+/* ---------- gold CTA ---------- */
+
+.pp-cta {
+  flex: 0 0 19%;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background-color: #eda01d;
+  color: #17351f;
+  border: none;
+  border-radius: 12px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pp-cta:hover {
+  background-color: #d78d10;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -14px rgba(23, 53, 31, 0.85);
+}
+
+.pp-cta-arrow {
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: #17351f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================================
+   SMALLER SCREENS
+   Below this the fixed screen genuinely cannot hold the
+   content, so it is allowed to scroll instead of clipping.
+   ========================================================= */
+
+@media (max-width: 1100px), (max-height: 640px) {
+  .products-page {
+    scroll-snap-type: none;
+  }
+
+  .pp-screen {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h, 132px));
+
+    overflow: visible;
+  }
+
+  .pp-hero {
+    flex: 0 0 auto;
+    min-height: 250px;
+  }
+
+  .pp-hero-copy {
+    max-width: 52%;
+  }
+
+  .pp-hero-copy h1 {
+    font-size: 32px;
+  }
+
+  .pp-packs {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-pack-media {
+    min-height: 190px;
+  }
+
+  .pp-trust {
+    flex: 0 0 auto;
+  }
+
+  .pp-trust-items {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 14px;
+
+    padding: 14px 0;
+  }
+
+  .pp-trust-photo {
+    display: none;
+  }
+
+  .pp-bottom {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .pp-slogan {
+    flex: 1 1 100%;
+    padding: 18px 26px;
+  }
+
+  .pp-promises {
+    flex: 1 1 100%;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 14px;
+
+    padding: 14px 0;
+  }
+
+  .pp-cta {
+    flex: 1 1 100%;
+    padding: 15px 0;
+  }
+}
+
+
+/* ---------- keyboard focus ---------- */
+
+.pp-buy:focus-visible,
+.pp-cta:focus-visible {
+  outline: 2px solid #17351f;
+  outline-offset: 3px;
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-pack,
+  .pp-pack-media img,
+  .pp-buy,
+  .pp-cta {
+    transition: none;
+  }
+
+  .pp-pack:hover,
+  .pp-buy:hover:not(:disabled),
+  .pp-cta:hover,
+  .pp-pack:hover .pp-pack-media img {
+    transform: none;
+  }
+}

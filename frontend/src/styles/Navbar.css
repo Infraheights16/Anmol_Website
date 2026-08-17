@@ -104,7 +104,8 @@
   list-style: none;
 }
 
-.nav-links li {
+.nav-links a {
+  text-decoration: none;
   font-size: 12.5px;
   color: #2b3a2d;
   cursor: pointer;
@@ -114,19 +115,23 @@
   transition: color 0.2s ease;
 }
 
-.nav-links li:hover,
-.nav-links li.active {
-  color: #d9822b;
+.nav-links a:hover,
+.nav-links a.active {
+    color: #d49b2b;
 }
 
-.nav-links li.active::after {
+.nav-links a.active {
+  position: relative;
+}
+
+.nav-links a.active::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
+  bottom: -6px;
   height: 2px;
-  background-color: #d9822b;
+  background-color: #d49b2b;
 }
 
 /* Buy Button */
@@ -156,3 +161,32 @@
   stroke: #2b3a2d;
 }
 
+
+/* ---------- CART COUNT BADGE ---------- */
+
+.buy-btn {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+  background-color: #172d1d;
+  color: #ffffff;
+
+  font-family: system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+}
