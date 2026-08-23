@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# build output
+dist/
+**/dist/
+dist-ssr/
+.vite/
+
+# env
+.env
+.env.*
+!.env.example
+
+# installers / binaries that do not belong in a web repo
+*.exe
+*.msi
+*.dmg
+
+# local scratch
+_to_delete/
+_backup_pre_responsive/
+*.tgz
+
+# editor / os
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# logs
+logs
+*.log
+npm-debug.log*

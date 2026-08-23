@@ -1,0 +1,18 @@
+# The React app lives in frontend/, not at the repo root - without `base`
+# Netlify would try to build the stray root package.json, which has no
+# build script.
+[build]
+  base    = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 needs a modern Node; pin it so local and CI match.
+  NODE_VERSION = "22"
+
+# BrowserRouter handles routing in the client, so every path must serve
+# index.html. Without this, refreshing /contact returns a 404.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
