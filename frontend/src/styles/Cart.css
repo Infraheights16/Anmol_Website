@@ -1,0 +1,1098 @@
+/* =====================================================================
+   CART PAGE
+===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap');
+
+.cart-page {
+  margin-top: var(--nav-h, 147px);
+  background-color: #fdfbf4;
+
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--nav-h, 147px));
+}
+
+/* index.css disables document scroll on desktop, so this page brings its
+   own scroll container. Below 900px scrolling goes back to the document. */
+@media (min-width: 901px) {
+  .cart-page {
+    height: calc(100vh - var(--nav-h, 147px));
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+.cart-shell {
+  flex: 1 1 auto;
+  width: 100%;
+
+  /* Was capped at 1420px, which left ~250px of dead space each side on a
+     1920 monitor. The gutter now tracks the navbar's 40px rhythm instead
+     of centring a narrow column. */
+  /* No max-width cap: the navbar is full-bleed, so the page content
+     should line up with it rather than sitting in a centred column.
+     40px matches .main-navbar's horizontal padding exactly. */
+  max-width: none;
+  padding: 16px clamp(16px, 3vw, 40px) 20px;
+}
+
+/* ---------------- HEADING ---------------- */
+
+.cart-head h1 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin: 0;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(23px, 2.3vw, 33px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+
+  color: #17351f;
+}
+
+.cart-head-leaf {
+  width: 16px;
+  height: 16px;
+  color: #4a7a45;
+}
+
+.cart-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 4px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+
+  color: #8a8778;
+}
+
+.cart-crumbs a {
+  color: #6f6f64;
+  text-decoration: none;
+}
+
+.cart-crumbs a:hover {
+  color: #d99a2b;
+}
+
+.cart-crumbs [aria-current] {
+  color: #d99a2b;
+}
+
+/* ---------------- TRUST STRIP ---------------- */
+
+.cart-trust,
+.cart-benefits {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 10px 6px;
+
+  display: grid;
+  gap: 10px;
+
+  background-color: #fffdf7;
+  border: 1px solid #ece5d6;
+  border-radius: 12px;
+}
+
+.cart-trust {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cart-benefits {
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 24px;
+}
+
+.cart-trust li,
+.cart-benefits li {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 0 12px;
+}
+
+.cart-trust li:not(:last-child)::after,
+.cart-benefits li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 8%;
+
+  width: 1px;
+  height: 84%;
+
+  background-color: #ece5d6;
+}
+
+.ct-icon svg,
+.cb-icon svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: #17351f;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ct-text,
+.cb-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  font-family: system-ui, sans-serif;
+}
+
+.ct-text strong,
+.cb-text strong {
+  font-size: clamp(11px, 0.85vw, 13.5px);
+  font-weight: 800;
+  color: #17351f;
+}
+
+.ct-text span,
+.cb-text span {
+  font-size: clamp(10.5px, 0.76vw, 12.5px);
+  line-height: 1.4;
+  color: #77776a;
+}
+
+/* ---------------- GRID ---------------- */
+
+.cart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(300px, 0.85fr);
+  align-items: start;
+  gap: 16px;
+
+  margin-top: 12px;
+}
+
+/* ---------------- LINE ITEMS ---------------- */
+
+.cart-table {
+  background-color: #fffdf7;
+  border: 1px solid #ece5d6;
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) 0.8fr 1fr 0.85fr 0.5fr;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 14px;
+
+  border-bottom: 1px solid #f0eade;
+}
+
+.cart-row-head {
+  padding-top: 9px;
+  padding-bottom: 9px;
+
+  background-color: #faf6ea;
+
+  font-family: system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+
+  color: #6f6f64;
+}
+
+.cart-row-head span:nth-child(n + 2) {
+  text-align: center;
+}
+
+/* product cell */
+
+.ci-product {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.ci-product img {
+  width: 74px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+}
+
+.ci-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  min-width: 0;
+
+  font-family: system-ui, sans-serif;
+}
+
+.ci-meta strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #17351f;
+}
+
+.ci-pack {
+  font-size: 12px;
+  color: #5f5f55;
+}
+
+.ci-tagline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 11px;
+  color: #8a8778;
+}
+
+.ci-leaf {
+  width: 11px;
+  height: 11px;
+  color: #4a7a45;
+  flex-shrink: 0;
+}
+
+/* numeric cells */
+
+.ci-price,
+.ci-total {
+  text-align: center;
+
+  font-family: system-ui, sans-serif;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+
+  color: #2f2f28;
+}
+
+.ci-total {
+  font-weight: 800;
+  color: #17351f;
+}
+
+/* quantity stepper */
+
+.ci-qty {
+  display: flex;
+  justify-content: center;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+
+  border: 1px solid #e0d8c6;
+  border-radius: 7px;
+
+  background-color: #ffffff;
+
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  width: 28px;
+  height: 30px;
+
+  border: none;
+  background: transparent;
+
+  font-size: 15px;
+  line-height: 1;
+  color: #17351f;
+
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.qty-stepper button:hover {
+  background-color: #f3eddf;
+}
+
+.qty-stepper span {
+  min-width: 30px;
+  text-align: center;
+
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  color: #17351f;
+}
+
+/* remove */
+
+.ci-action {
+  display: flex;
+  justify-content: center;
+}
+
+.ci-remove {
+  width: 34px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ci-remove svg {
+  width: 17px;
+  height: 17px;
+
+  fill: none;
+  stroke: #9a5b4a;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ci-remove:hover {
+  background-color: #f6e9e4;
+}
+
+/* ---------------- TOOLS ROW ---------------- */
+
+.cart-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 10px 14px;
+}
+
+.coupon {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  flex-wrap: wrap;
+}
+
+.coupon svg {
+  width: 16px;
+  height: 16px;
+
+  fill: none;
+  stroke: #6f6f64;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.coupon label {
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4a4a43;
+}
+
+.coupon input {
+  width: 170px;
+  padding: 9px 11px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+
+  background-color: #ffffff;
+  border: 1px solid #e0d8c6;
+  border-radius: 6px;
+
+  outline: none;
+}
+
+.coupon input:focus {
+  border-color: #7ea070;
+  box-shadow: 0 0 0 3px rgba(126, 160, 112, 0.15);
+}
+
+.coupon button {
+  padding: 9px 18px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  color: #ffffff;
+  background-color: #17351f;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.coupon button:hover {
+  background-color: #235030;
+}
+
+.cart-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 16px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  color: #17351f;
+  background-color: #ffffff;
+
+  border: 1px solid #d8d0bd;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.cart-refresh:hover {
+  background-color: #f3eddf;
+}
+
+.cart-refresh svg {
+  width: 15px;
+  height: 15px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.cart-notice {
+  margin: 0;
+  padding: 0 18px 14px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+
+  color: #9a5b4a;
+}
+
+/* ---------------- SUMMARY ---------------- */
+
+.cart-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+
+  position: sticky;
+  top: 0;
+}
+
+.cs-card {
+  padding: 14px 16px 16px;
+
+  background-color: #fffdf7;
+  border: 1px solid #ece5d6;
+  border-radius: 12px;
+}
+
+.cs-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0 0 11px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+
+  color: #17351f;
+}
+
+.cs-leaf {
+  width: 16px;
+  height: 16px;
+  color: #4a7a45;
+}
+
+.cs-lines {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cs-lines > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs-lines dt {
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+  color: #5f5f55;
+}
+
+.cs-lines dd {
+  margin: 0;
+
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  color: #2f2f28;
+}
+
+.cs-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  margin-top: 13px;
+  padding-top: 13px;
+
+  border-top: 1px solid #ece5d6;
+}
+
+.cs-total span {
+  font-family: system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  color: #17351f;
+}
+
+.cs-total strong {
+  font-family: system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+
+  color: #17351f;
+}
+
+/* free delivery meter */
+
+.cs-free {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 12px;
+  padding: 10px 11px;
+
+  background-color: #f7f0dd;
+  border-radius: 9px;
+}
+
+.cs-free svg {
+  width: 22px;
+  height: 22px;
+
+  fill: none;
+  stroke: #17351f;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs-free p {
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  font-family: system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.35;
+
+  color: #5b543f;
+}
+
+.cs-free strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: #d99a2b;
+}
+
+.cs-free-hit strong {
+  color: #2f7d32;
+}
+
+.cs-bar {
+  grid-column: 1 / -1;
+
+  height: 6px;
+  border-radius: 999px;
+
+  background-color: #e6dcc0;
+  overflow: hidden;
+}
+
+.cs-bar span {
+  display: block;
+  height: 100%;
+
+  border-radius: 999px;
+  background-color: #17351f;
+
+  transition: width 0.35s ease;
+}
+
+.cs-free-hit .cs-bar span {
+  background-color: #2f7d32;
+}
+
+/* checkout */
+
+.cs-checkout {
+  width: 100%;
+
+  margin-top: 12px;
+  padding: 12px 16px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+
+  color: #ffffff;
+  background-color: #e59a16;
+
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cs-checkout:hover {
+  background-color: #cb810c;
+}
+
+.cs-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin: 11px 0 0;
+
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+
+  color: #77776a;
+}
+
+.cs-secure svg {
+  width: 14px;
+  height: 14px;
+
+  fill: none;
+  stroke: #4a7a45;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* promo */
+
+.cs-promo {
+  position: relative;
+
+  min-height: 118px;
+  padding: 15px 17px;
+
+  border-radius: 12px;
+  overflow: hidden;
+
+  background-color: #f3ead6;
+}
+
+.cs-promo img {
+  position: absolute;
+  inset: 0 0 0 auto;
+
+  width: 62%;
+  height: 100%;
+
+  object-fit: cover;
+
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+}
+
+.cs-promo p {
+  position: relative;
+  z-index: 2;
+
+  margin: 0;
+  max-width: 55%;
+
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+
+  color: #2f4a34;
+}
+
+/* ---------------- EMPTY ---------------- */
+
+.cart-empty {
+  margin-top: 24px;
+  padding: 54px 20px;
+
+  text-align: center;
+
+  background-color: #fffdf7;
+  border: 1px solid #ece5d6;
+  border-radius: 12px;
+}
+
+.cart-empty svg {
+  width: 46px;
+  height: 46px;
+
+  fill: none;
+  stroke: #c3bba6;
+  stroke-width: 1.4;
+}
+
+.cart-empty h2 {
+  margin: 12px 0 5px;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+
+  color: #17351f;
+}
+
+.cart-empty p {
+  margin: 0 0 18px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 13.5px;
+
+  color: #77776a;
+}
+
+.cart-empty-cta {
+  display: inline-block;
+  padding: 12px 24px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+
+  color: #ffffff;
+  background-color: #17351f;
+
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+.cart-empty-cta:hover {
+  background-color: #235030;
+}
+
+/* =====================================================================
+   TABLET
+===================================================================== */
+
+@media (max-width: 1100px) {
+  .cart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+
+  .cart-trust {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 10px;
+  }
+
+  .cart-trust li:nth-child(2)::after {
+    display: none;
+  }
+
+  .cart-benefits {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 10px;
+  }
+
+  .cart-benefits li:nth-child(3)::after {
+    display: none;
+  }
+}
+
+/* =====================================================================
+   MOBILE - the table becomes stacked cards
+===================================================================== */
+
+@media (max-width: 760px) {
+  .cart-page {
+    margin-top: var(--nav-h, 96px);
+    min-height: 0;
+  }
+
+  .cart-shell {
+    padding: 20px 16px 26px;
+  }
+
+  .cart-row-head {
+    display: none;
+  }
+
+  .cart-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "product product"
+      "price   qty"
+      "total   action";
+    gap: 10px 12px;
+
+    padding: 14px 14px;
+  }
+
+  .ci-product { grid-area: product; }
+  .ci-price   { grid-area: price;  text-align: left; }
+  .ci-qty     { grid-area: qty;    justify-content: flex-end; }
+  .ci-total   { grid-area: total;  text-align: left; }
+  .ci-action  { grid-area: action; justify-content: flex-end; }
+
+  /* labels only matter once the header row is gone */
+  .ci-price::before,
+  .ci-total::before {
+    content: attr(data-label) ": ";
+
+    font-size: 11px;
+    font-weight: 700;
+    color: #8a8778;
+  }
+
+  .ci-product img {
+    width: 74px;
+    height: 56px;
+  }
+
+  .cart-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .coupon {
+    justify-content: space-between;
+  }
+
+  .coupon input {
+    flex: 1 1 130px;
+    width: auto;
+  }
+
+  .cart-refresh {
+    justify-content: center;
+  }
+
+  .cart-trust,
+  .cart-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-trust li::after,
+  .cart-benefits li::after {
+    display: none;
+  }
+}
+
+
+/* =====================================================================
+   BENEFITS BAND - full bleed, photo running off the right edge
+===================================================================== */
+
+.cart-benefits-band {
+  /* .cart-page is a flex column; without this the band is a shrinkable
+     flex item and gets crushed to its 2px of border between the shell
+     and the footer. */
+  flex: 0 0 auto;
+
+  position: relative;
+  overflow: hidden;
+
+  background-color: #fffdf7;
+  border-top: 1px solid #ece5d6;
+  border-bottom: 1px solid #ece5d6;
+}
+
+.cb-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 27%;
+  height: 100%;
+
+  object-fit: cover;
+
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+
+  pointer-events: none;
+}
+
+.cart-benefits-band .cart-benefits {
+  position: relative;
+  z-index: 2;
+
+  max-width: none;
+  padding: 13px clamp(16px, 3vw, 40px);
+  padding-right: 24%;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* the info dot beside Delivery */
+.cs-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 13px;
+  height: 13px;
+  margin-left: 5px;
+
+  border: 1px solid #b3ac97;
+  border-radius: 50%;
+
+  font-size: 9px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+
+  color: #8a8778;
+  cursor: help;
+  vertical-align: middle;
+}
+
+.cs-lines dt {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 1100px) {
+  .cart-benefits-band .cart-benefits {
+    padding-right: 3%;
+  }
+
+  .cb-photo {
+    opacity: 0.14;
+    width: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* =====================================================================
+   PAGE GRID  -  summary column runs full height beside the left stack
+   ---------------------------------------------------------------------
+   The heading, trust strip and item table all belong to the LEFT column;
+   ORDER SUMMARY starts level with "YOUR CART" rather than below the
+   trust strip.
+
+   `.cart-grid { display: contents }` dissolves the old inner wrapper so
+   its two children become direct grid items of .cart-shell - no JSX
+   restructuring needed.
+===================================================================== */
+
+@media (min-width: 1101px) {
+  .cart-shell {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.4fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "head  summary"
+      "trust summary"
+      "table summary";
+
+    align-content: start;
+
+    column-gap: 16px;
+    row-gap: 12px;
+  }
+
+  .cart-head    { grid-area: head; }
+  .cart-trust   { grid-area: trust; margin-top: 0; }
+  .cart-table   { grid-area: table; align-self: start; }
+  .cart-summary { grid-area: summary; }
+
+  .cart-grid {
+    display: contents;
+  }
+
+  .cart-empty {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   HEADING TYPE
+   The prototype sets "YOUR CART" in a heavy grotesque, not the Playfair
+   serif used elsewhere. Poppins 800 is already loaded by index.css.
+--------------------------------------------------------------------- */
+
+.cart-head h1 {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  font-size: clamp(23px, 2.3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.cart-empty h2 {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 800;
+}

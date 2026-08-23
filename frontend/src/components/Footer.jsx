@@ -1,6 +1,7 @@
 import "../styles/Footer.css";
 import { NavLink } from "react-router-dom";
-import logo from "../assets/anmol-logo-light.png";
+import logoLight from "../assets/anmol-logo-light.png";
+import logoDark from "../assets/anmol-logo.png";
 
 const QUICK_LINKS = [
   { name: "Home", path: "/" },
@@ -47,9 +48,17 @@ const IconWhatsapp = () => (
   </svg>
 );
 
-function Footer() {
+/**
+ * variant "dark" (default) - cream logo on deep green. Every page that
+ * renders <Footer /> with no prop is unaffected by the cream styles.
+ * variant "cream"          - dark logo on cream. Cart page only.
+ */
+function Footer({ variant = "dark" }) {
+  const cream = variant === "cream";
+  const logo = cream ? logoDark : logoLight;
+
   return (
-    <footer className="site-footer">
+    <footer className={cream ? "site-footer site-footer--cream" : "site-footer"}>
       <div className="ft-inner">
 
         {/* ---------- BRAND ---------- */}

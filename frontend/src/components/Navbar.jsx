@@ -154,7 +154,7 @@ function Navbar() {
         </ul>
 
         <div className="nav-buttons">
-          <button className="buy-btn" onClick={() => { setMenuOpen(false); navigate("/our-products"); }}>
+          <button className="buy-btn" onClick={() => { setMenuOpen(false); navigate("/cart"); }}>
             BUY ANMOL
             {/* Cart Outline Icon */}
             <svg className="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

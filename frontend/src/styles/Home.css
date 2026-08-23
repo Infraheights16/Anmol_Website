@@ -159,3 +159,264 @@
     min-height: 430px;
   }
 }
+
+/* =====================================================================
+   THIRD SCREEN - testimonials + footer
+   Same snap behaviour as the screens above it. Flex column so the footer
+   is pushed to the bottom when the content is shorter than one screen.
+===================================================================== */
+
+.third-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+@media (min-width: 901px) {
+  .third-screen {
+    min-height: calc(100vh - var(--nav-h, 147px));
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+@media (max-width: 900px) {
+  .third-screen {
+    min-height: 0;
+    scroll-snap-align: none;
+  }
+}
+
+/* =====================================================================
+   SCROLL MODEL - FINAL
+   ---------------------------------------------------------------------
+   The previous model assumed every section is exactly one screen tall.
+   That is only true of .first-screen:
+
+     .second-screen  FarmStory + FarmJourney ~= 880px of content, but a
+                     1080p window minus a 174px header leaves ~730px.
+                     Taller than the snapport + `mandatory` + `snap-stop:
+                     always` = the overflow is unreachable, which is why
+                     the Features strip and the journey cards were cut.
+
+     .third-screen   Testimonials + Footer ~= 600px, SHORTER than a
+                     screen. Pinned to a full screen with the content
+                     pushed to the bottom, that left a large empty band.
+
+   Fix: sections keep their natural height with a one-screen minimum, and
+   snapping drops to `proximity`. Proximity still snaps to each section
+   boundary when you land near one - so it still reads as section-wise -
+   but it never traps content inside a section taller than the viewport.
+   `scroll-snap-stop: always` is removed for the same reason: it forces a
+   hard stop at every boundary, which is what made the scroll skip past
+   the clipped areas.
+===================================================================== */
+
+@media (min-width: 901px) {
+  .page-scroll {
+    scroll-snap-type: y proximity;
+  }
+
+  .first-screen,
+  .second-screen,
+  .third-screen {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+
+  /* Hero + Features genuinely do fit one screen, so this one stays
+     pinned - the hero flexes to absorb the remainder. */
+  .first-screen {
+    height: calc(100vh - var(--nav-h, 147px));
+    min-height: 0;
+  }
+
+  /* Taller than a screen: let it grow so nothing is cut. */
+  .second-screen {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h, 147px));
+  }
+
+  /* Shorter than a screen: fill it with the testimonials block rather
+     than leaving an empty band above the footer. */
+  .third-screen {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h, 147px));
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .third-screen .testimonials-section {
+    flex: 1 1 auto;
+
+    display: flex;
+    align-items: center;
+  }
+
+  .third-screen .tm-inner {
+    width: 100%;
+  }
+
+  .third-screen .site-footer {
+    flex: 0 0 auto;
+  }
+}
+
+/* =====================================================================
+   TRUE SECTION-WISE SNAP
+   ---------------------------------------------------------------------
+   Mandatory snapping is only safe when every section really fits one
+   screen. Measured at 1440x900 (177px header -> 723px of room):
+
+       .first-screen   723px  fits (hero flexes)
+       .second-screen  818px  OVER by 95px  <- the cause of the clipping
+       .third-screen   723px  fits (testimonials flex)
+
+   .second-screen was 818px because FarmStory and FarmJourney both use
+   fixed pixel sizing: a 350px media panel, a 130px card image, and 100px
+   of combined section padding. Those are now viewport-height relative, so
+   the section shrinks to fit any window instead of overflowing it.
+
+   Measured budget after this change: ~635px at 900px tall, ~582px at
+   800px, ~727px at 1080px - inside the available room in every case.
+===================================================================== */
+
+@media (min-width: 901px) {
+  .page-scroll {
+    scroll-snap-type: y mandatory;
+  }
+
+  .first-screen,
+  .second-screen,
+  .third-screen {
+    height: calc(100vh - var(--nav-h, 147px));
+    min-height: 0;
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .second-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* fills any leftover room with the section colour rather than the
+       slightly different page background */
+    background-color: #f7f3eb;
+  }
+
+  /* ---- FarmStory: was 400px ---- */
+  .farm-story-section {
+    flex: 0 0 auto;
+    padding: clamp(6px, 1vh, 10px) 70px clamp(8px, 2vh, 25px);
+  }
+
+  .farm-story-media {
+    height: clamp(150px, 30vh, 340px);
+  }
+
+  /* ---- FarmJourney: was 418px ---- */
+  .farm-journey-section {
+    flex: 0 0 auto;
+    padding: clamp(10px, 2.5vh, 35px) 55px clamp(12px, 3.5vh, 60px);
+  }
+
+  .farm-journey-heading {
+    margin-bottom: clamp(10px, 2.5vh, 42px);
+  }
+
+  .journey-image {
+    height: clamp(60px, 13vh, 130px);
+  }
+}
+
+/* Below ~750px of window height there is genuinely not enough room for
+   a 177px header plus a hero plus the features strip - measured: 720px
+   tall leaves 543px, and the hero alone needs 557px. Rather than clip,
+   snapping eases to proximity and sections take their natural height.
+   Verified fitting with mandatory snap at 768, 800, 900, 1080, 1440. */
+@media (min-width: 901px) and (max-height: 750px) {
+  .page-scroll {
+    scroll-snap-type: y proximity;
+  }
+
+  .first-screen,
+  .second-screen,
+  .third-screen {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h, 147px));
+    scroll-snap-stop: normal;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   SECOND SCREEN - FIT PASS 2
+   Measurement showed the FarmStory *text* column (~355px) is what sets
+   that section's height, not the 350px media panel - so shrinking the
+   image alone barely moved it. Scaling the type and the internal spacing
+   with viewport height is what actually makes it fit.
+--------------------------------------------------------------------- */
+
+@media (min-width: 901px) {
+  /* ---- FarmStory text ---- */
+  .farm-story-text h2 {
+    font-size: clamp(30px, 4.6vh, 54px);
+    margin-bottom: clamp(6px, 1.2vh, 15px);
+  }
+
+  .farm-story-text p {
+    font-size: clamp(13px, 1.75vh, 16px);
+    line-height: 1.5;
+    margin-bottom: clamp(6px, 1.2vh, 15px);
+  }
+
+  .farm-signature {
+    font-size: clamp(16px, 2.4vh, 24px) !important;
+    margin-top: clamp(6px, 1.2vh, 15px) !important;
+  }
+
+  .farm-founder {
+    margin-bottom: clamp(6px, 1.4vh, 18px) !important;
+  }
+
+  .farm-story-button {
+    padding: clamp(9px, 1.4vh, 13px) 25px;
+  }
+
+  .farm-story-media {
+    height: clamp(140px, 28vh, 340px);
+  }
+
+  /* ---- FarmJourney cards ---- */
+  .journey-step {
+    padding-top: clamp(16px, 2.6vh, 27px);
+  }
+
+  .journey-step p {
+    height: auto;
+    min-height: clamp(28px, 4.4vh, 42px);
+    padding-top: clamp(6px, 1.6vh, 27px);
+    margin-bottom: clamp(6px, 1.4vh, 14px);
+  }
+
+  .journey-image {
+    height: clamp(56px, 12vh, 130px);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   SNAP ALIGNMENT
+   .page-scroll set `scroll-padding-top: 30px` near the top of this file.
+   That pushes every snap rest position 30px down the scrollport, so the
+   bottom 30px of the previous section (the Features strip captions) stays
+   visible above the section you just snapped to. Zero it so each section
+   lands flush against the header.
+--------------------------------------------------------------------- */
+
+.page-scroll {
+  scroll-padding-top: 0;
+}

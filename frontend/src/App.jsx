@@ -6,6 +6,7 @@ import Story from "./pages/Story";
 import Products from "./pages/Products";
 import YolkReport from "./pages/YolkReport";
 import Contact from "./pages/Contact";
+import Cart from "./pages/Cart";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/our-products" element={<Products />} />
         <Route path="/the-yolk-report" element={<YolkReport />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/cart" element={<Cart />} />
       </Routes>
     </>
   );

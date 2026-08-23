@@ -1,0 +1,231 @@
+/* =====================================================================
+   TESTIMONIALS
+===================================================================== */
+
+.testimonials-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  padding: 34px 3.4%;
+
+  background-color: #17351f;
+}
+
+/* Photo bleeds off the right edge and fades into the green. */
+.tm-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 34%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  /* feather the left edge so there is no hard seam */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+
+  pointer-events: none;
+}
+
+.tm-inner {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: minmax(210px, 0.85fr) minmax(0, 2.6fr);
+  align-items: center;
+  gap: 34px;
+
+  max-width: 1500px;
+  margin: 0 auto;
+
+  /* keep content clear of the photo */
+  padding-right: 26%;
+}
+
+/* ---------- RATING SUMMARY ---------- */
+
+.tm-summary h2 {
+  margin: 0 0 14px;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  line-height: 1.35;
+
+  color: #ffffff;
+}
+
+.tm-score {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.tm-score-value {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(24px, 2.1vw, 34px);
+  font-weight: 800;
+  line-height: 1;
+
+  color: #e2a72e;
+}
+
+.tm-score-out {
+  font-size: 0.5em;
+  font-weight: 700;
+  color: #cbbf9c;
+}
+
+.tm-basedon {
+  margin: 9px 0 0;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10.5px, 0.78vw, 13px);
+
+  color: #b9c4b4;
+}
+
+/* ---------- STARS ---------- */
+
+.tm-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.tm-stars svg {
+  width: 1em;
+  height: 1em;
+
+  fill: #e2a72e;
+}
+
+.tm-score .tm-stars {
+  font-size: clamp(16px, 1.5vw, 24px);
+}
+
+/* ---------- CARDS ---------- */
+
+.tm-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tm-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 15px 17px 14px;
+
+  background-color: #f7f3e9;
+  border-radius: 11px;
+
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.tm-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 9px;
+}
+
+/* Initials rather than a photo - see data/testimonials.js */
+.tm-avatar {
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 2px solid #e2a72e;
+
+  background-color: #17351f;
+
+  font-family: system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+
+  color: #f2efe4;
+}
+
+.tm-card .tm-stars {
+  font-size: 13px;
+}
+
+.tm-quote {
+  flex: 1 1 auto;
+  margin: 0 0 9px;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(11.5px, 0.85vw, 14px);
+  line-height: 1.5;
+
+  color: #3f4a3d;
+}
+
+.tm-attrib {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10.5px, 0.75vw, 12.5px);
+  font-style: normal;
+  font-weight: 700;
+
+  color: #6d6a5c;
+}
+
+/* =====================================================================
+   TABLET
+===================================================================== */
+
+@media (max-width: 1100px) {
+  .tm-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+
+    padding-right: 0;
+  }
+
+  .tm-photo {
+    width: 100%;
+    opacity: 0.16;
+
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* =====================================================================
+   MOBILE
+===================================================================== */
+
+@media (max-width: 760px) {
+  .testimonials-section {
+    padding: 30px 20px 34px;
+  }
+
+  .tm-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tm-summary h2 {
+    font-size: 15px;
+  }
+}

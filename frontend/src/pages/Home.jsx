@@ -2,6 +2,8 @@ import Hero from "../components/Hero";
 import Features from "../components/Features";
 import FarmStory from "../components/FarmStory";
 import FarmJourney from "../components/FarmJourney";
+import Testimonials from "../components/Testimonials";
+import Footer from "../components/Footer";
 import "../styles/Home.css";
 
 function Home() {
@@ -17,9 +19,14 @@ function Home() {
           <FarmStory />
           <FarmJourney />
         </section>
+
+        <section className="third-screen">
+          <Testimonials />
+          <Footer />
+        </section>
       </main>
     </>
   );
 }
 
-export default Home; 
+export default Home;

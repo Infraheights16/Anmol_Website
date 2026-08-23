@@ -222,3 +222,33 @@
     gap: 24px;
   }
 }
+
+/* =====================================================================
+   CREAM VARIANT  -  <Footer variant="cream" />, cart page only.
+   Scoped entirely under .site-footer--cream so the deep-green footer on
+   Home / Contact / Yolk Report is untouched.
+===================================================================== */
+
+.site-footer--cream { background-color: #efe9da; }
+
+.site-footer--cream .ft-col h4 { color: #17351f; }
+
+.site-footer--cream .ft-list li,
+.site-footer--cream .ft-list a { color: #4f5f45; }
+
+.site-footer--cream .ft-list a:hover,
+.site-footer--cream .ft-list a.active { color: #c98216; }
+
+.site-footer--cream .ft-ic { border-color: rgba(23, 53, 31, 0.3); }
+.site-footer--cream .ft-ic svg { stroke: #4a7a45; }
+
+.site-footer--cream .ft-social-icons a { color: #17351f; }
+.site-footer--cream .ft-social-icons a:hover { color: #c98216; }
+
+.site-footer--cream .ft-thanks { color: #5f7040; }
+.site-footer--cream .ft-thanks-swash { stroke: rgba(95, 112, 64, 0.55); }
+
+.site-footer--cream .ft-art { stroke: rgba(23, 53, 31, 0.22); }
+
+.site-footer--cream .ft-legal { border-top-color: rgba(23, 53, 31, 0.14); }
+.site-footer--cream .ft-legal p { color: rgba(23, 53, 31, 0.6); }
