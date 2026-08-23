@@ -5,6 +5,8 @@
   base    = "frontend"
   command = "npm run build"
   publish = "dist"
+  # relative to base, i.e. frontend/netlify/edge-functions
+  edge_functions = "netlify/edge-functions"
 
 [build.environment]
   # Vite 8 needs a modern Node; pin it so local and CI match.
@@ -16,3 +18,11 @@
   from   = "/*"
   to     = "/index.html"
   status = 200
+
+# PRE-LAUNCH ONLY - keeps the site out of Google while it is under review.
+# A header beats a meta tag: it covers images, PDFs and every route.
+# !! DELETE THIS BLOCK BEFORE LAUNCH or the real site will never rank. !!
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

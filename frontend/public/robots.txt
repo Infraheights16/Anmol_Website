@@ -1,0 +1,4 @@
+# PRE-LAUNCH: this site is not ready to be indexed.
+# REMOVE THIS FILE (or change to "Allow: /") BEFORE GOING LIVE.
+User-agent: *
+Disallow: /
