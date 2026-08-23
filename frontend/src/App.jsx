@@ -4,6 +4,8 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Story from "./pages/Story";
 import Products from "./pages/Products";
+import YolkReport from "./pages/YolkReport";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
@@ -14,6 +16,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/our-story" element={<Story />} />
         <Route path="/our-products" element={<Products />} />
+        <Route path="/the-yolk-report" element={<YolkReport />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
     </>
   );

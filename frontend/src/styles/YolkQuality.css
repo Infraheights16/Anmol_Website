@@ -1,0 +1,240 @@
+/* =========================================================
+   THE YOLK REPORT — SCREEN 3 : QUALITY BAND
+   ========================================================= */
+
+.yolk-quality {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  gap: 16px;
+
+  padding: 22px 3% 8px;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   LEFT PANEL — THE FIVE STEPS
+   ========================================================= */
+
+.yq-panel {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 26px 30px;
+
+  background-color: #f8f1e4;
+  border: 1px solid #efe5d0;
+  border-radius: 16px;
+}
+
+.yq-title {
+  margin: 0 0 28px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(14px, 1.12vw, 21px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  color: #1f2a1c;
+}
+
+.yq-flow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.yq-step-wrap {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+
+  min-width: 0;
+}
+
+.yq-step {
+  flex: 1;
+  min-width: 0;
+
+  text-align: center;
+}
+
+.yq-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: clamp(52px, 4.6vw, 86px);
+  margin-bottom: 14px;
+
+  color: #2c3a29;
+}
+
+.yq-step-svg {
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.yq-step h3 {
+  margin: 0 0 8px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(10px, 0.78vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+
+  color: #1f2a1c;
+}
+
+.yq-step p {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(9px, 0.72vw, 14px);
+  line-height: 1.55;
+
+  color: #3b463a;
+}
+
+/* ---------- ARROWS ---------- */
+
+.yq-arrow {
+  flex-shrink: 0;
+
+  width: clamp(20px, 1.8vw, 36px);
+  height: clamp(52px, 4.6vw, 86px);
+
+  fill: none;
+  stroke: #2c3a29;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================================
+   RIGHT PANEL — PHOTO + NOTE
+   ========================================================= */
+
+.yq-photo {
+  position: relative;
+  min-width: 0;
+
+  border-radius: 16px;
+  overflow: hidden;
+
+  background-color: #efe5d0;
+}
+
+.yq-photo img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+}
+
+.yq-note {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+
+  transform: translateY(-50%);
+
+  width: 46%;
+  max-width: 300px;
+
+  padding: 22px 24px 26px;
+
+  background-color: #fdfaf3;
+  border-radius: 14px;
+
+  box-shadow: 0 18px 34px -22px rgba(23, 53, 31, 0.6);
+}
+
+.yq-note h3 {
+  margin: 0 0 14px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(14px, 1.06vw, 20px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+
+  color: #1f2a1c;
+}
+
+.yq-note p {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(11px, 0.82vw, 16px);
+  line-height: 1.85;
+
+  color: #3b463a;
+}
+
+.yq-note-leaf {
+  display: block;
+  margin: 10px 0 0 auto;
+
+  width: 20px;
+  height: 20px;
+
+  color: #2f6b34;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .yolk-quality {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .yq-flow {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 0;
+  }
+
+  .yq-step-wrap {
+    flex: 0 0 33%;
+  }
+
+  .yq-photo {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 700px) {
+  .yq-step-wrap {
+    flex: 0 0 50%;
+  }
+
+  .yq-arrow {
+    display: none;
+  }
+
+  .yq-note {
+    position: static;
+    transform: none;
+
+    width: auto;
+    max-width: none;
+
+    margin: 12px;
+  }
+}

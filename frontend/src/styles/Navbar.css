@@ -190,3 +190,221 @@
   font-weight: 800;
   line-height: 1;
 }
+
+/* =====================================================================
+   HAMBURGER TOGGLE
+   Hidden on desktop, so the desktop navbar layout is unchanged.
+===================================================================== */
+
+.nav-toggle {
+  display: none;
+
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+
+  background-color: transparent;
+  border: 1px solid #e0d8c6;
+  border-radius: 6px;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+
+  border-radius: 2px;
+  background-color: #2b3a2d;
+
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle.is-open .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.is-open .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.is-open .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =====================================================================
+   TABLET / MOBILE NAVBAR
+===================================================================== */
+
+@media (max-width: 900px) {
+  /* The utility strip has 6 items and cannot fit a phone width. The
+     phone number and socials still live in the footer. */
+  .top-bar {
+    display: none;
+  }
+
+  .main-navbar {
+    position: relative;
+    padding: 8px 16px;
+    gap: 10px;
+  }
+
+  /* was a hard 350x92 */
+  .logo {
+    width: auto;
+    height: 52px;
+    max-width: 190px;
+    object-fit: contain;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    margin-left: 0;
+    padding: 6px 0 10px;
+
+    background-color: #fef9ee;
+    border-bottom: 1px solid #eae3d2;
+    box-shadow: 0 14px 26px rgba(23, 45, 29, 0.12);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 15px 20px;
+    font-size: 13px;
+  }
+
+  .nav-links a.active::after {
+    left: 20px;
+    right: auto;
+    bottom: 9px;
+    width: 26px;
+  }
+
+  .buy-btn {
+    padding: 11px 14px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-navbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .logo {
+    height: 44px;
+    max-width: 148px;
+  }
+
+  .buy-btn {
+    padding: 10px 11px;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+    gap: 6px;
+  }
+
+  .cart-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .nav-toggle {
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+  }
+}
+
+/* =====================================================================
+   CLIENT FEEDBACK (desktop only - wrapped in min-width so it cannot
+   leak into the mobile rules above)
+   - bigger logo, undistorted
+   - taller header
+   - larger tab font
+===================================================================== */
+
+@media (min-width: 901px) {
+  .main-navbar {
+    padding: 13px 40px;
+  }
+
+  /* Was a hard 350x92. The logo file is 2.71:1, so 350x92 (3.80:1) was
+     squashing it ~30% vertically. Height-only sizing keeps it correct. */
+  .logo {
+    width: auto;
+    height: 88px;
+    max-width: none;
+    object-fit: contain;
+  }
+
+  .nav-links {
+    gap: 46px;
+    /* the -130px was compensating for the old oversized logo box */
+    margin-left: 0;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-links a.active::after {
+    bottom: -8px;
+  }
+
+  .buy-btn {
+    padding: 12px 22px;
+    font-size: 13px;
+  }
+
+  .cart-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* The header now uses the compact lockup (mark + ANMOL EGG, no tagline),
+   which is 3.94:1 rather than 2.71:1 - so the same 88px height renders
+   the wordmark ~70% larger. Slightly wider box, so the links breathe less. */
+@media (min-width: 901px) {
+  .nav-links {
+    gap: 38px;
+  }
+}
+
+/* Back to the full lockup (tagline + EST. 2014). The tagline is ~15.6% of
+   the logo height, so it needs a taller logo to be readable at all. */
+@media (min-width: 901px) {
+  .logo {
+    height: 120px;
+  }
+
+  .nav-links {
+    gap: 44px;
+  }
+}

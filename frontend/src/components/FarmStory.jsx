@@ -9,24 +9,24 @@ function FarmStory() {
         {/* LEFT SIDE */}
         <div className="farm-story-text">
 
+          {/* Line breaks come from CSS (.fs-line / .fs-copy-line are
+              display:block) rather than hard <br /> tags. Desktop looks
+              identical; on phones the body copy reflows to the screen
+              width instead of breaking at desktop line endings. */}
           <h2>
-            FROM OUR FARM
-            <br />
-            TO YOUR FAMILY
+            <span className="fs-line">FROM OUR FARM</span>
+            <span className="fs-line">TO YOUR FAMILY</span>
           </h2>
 
-          <p>
-            At Anmol, we don't just produce eggs.
-            <br />
-            We care for our birds like family and
-            <br />
-            bring you nature's most perfect food
-            <br />
-            with honesty, care and responsibility.
+          <p className="farm-story-copy">
+            <span className="fs-copy-line">At Anmol, we don&apos;t just produce eggs.</span>
+            <span className="fs-copy-line">We care for our birds like family and</span>
+            <span className="fs-copy-line">bring you nature&apos;s most perfect food</span>
+            <span className="fs-copy-line">with honesty, care and responsibility.</span>
           </p>
 
           <p className="farm-signature">
-            I don't care
+            I don&apos;t care
           </p>
 
           <p className="farm-founder">

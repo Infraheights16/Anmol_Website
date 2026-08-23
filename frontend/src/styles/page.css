@@ -64,3 +64,13 @@
     scroll-snap-type: none;
   }
 }
+
+/* Track the measured header height instead of the hard-coded 105px, so
+   the other pages stay aligned now that the header is taller. */
+:root {
+  --screen-h: calc(100vh - var(--nav-h, 105px));
+}
+
+.snap-page {
+  margin-top: var(--nav-h, 105px);
+}

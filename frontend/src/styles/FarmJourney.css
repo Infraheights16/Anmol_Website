@@ -271,3 +271,43 @@
   }
 
 }
+/* =====================================================================
+   RESPONSIVE FIXES (appended)
+===================================================================== */
+
+@media (max-width: 1000px) {
+  /* p had a hard height:42px. Once the cards narrow, the descriptions
+     run to 3-4 lines and were being clipped. */
+  .journey-step p {
+    height: auto;
+    min-height: 42px;
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .journey-step {
+    padding: 24px 8px 0;
+  }
+
+  .journey-step p {
+    padding-top: 10px;
+    margin-bottom: 12px;
+  }
+
+  .journey-number {
+    top: -14px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .farm-journey-steps {
+    gap: 30px 12px;
+  }
+
+  .journey-image {
+    height: 92px;
+  }
+}

@@ -20,3 +20,142 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+/* =====================================================================
+   TABLET / MOBILE
+   ---------------------------------------------------------------------
+   Mandatory scroll snapping assumes each section fits in one screen.
+   On a phone they are 2-3x taller, so snapping traps content below the
+   fold. Hand scrolling back to the document below 900px.
+   --nav-h is measured live by Navbar.jsx, so this follows the shorter
+   mobile header automatically.
+===================================================================== */
+@media (max-width: 900px) {
+  .page-scroll {
+    height: auto;
+    min-height: 0;
+
+    margin-top: var(--nav-h, 96px);
+    padding-top: 0;
+
+    overflow-y: visible;
+    scroll-snap-type: none;
+  }
+
+  .first-screen,
+  .second-screen {
+    min-height: 0;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+}
+
+/* =====================================================================
+   HEADER OFFSET
+   The 105px above was hard-coded and no longer matches the header, which
+   is now taller. --nav-h is measured live by Navbar.jsx, so the page
+   offset tracks the real header height instead of drifting.
+   Also clears the stale padding-top:120px that Navbar.css sets.
+===================================================================== */
+
+@media (min-width: 901px) {
+  .page-scroll {
+    height: calc(100vh - var(--nav-h, 105px));
+    margin-top: var(--nav-h, 105px);
+    padding-top: 0;
+  }
+
+  .first-screen {
+    min-height: calc(100vh - var(--nav-h, 105px));
+  }
+
+  .second-screen {
+    min-height: calc(100vh - var(--nav-h, 105px) + 80px);
+  }
+}
+
+/* =====================================================================
+   FIRST-SCREEN FIT
+   Hero (675px) + Features (~127px) = ~802px. Once the header grew to
+   ~147px that no longer fit in one screen on a laptop, and because the
+   snap type was `mandatory` the clipped strip became unreachable -
+   scrolling jumped straight past it to .second-screen.
+
+   Two fixes: size the hero so hero+features always equals exactly one
+   screen, and downgrade mandatory -> proximity so nothing can ever be
+   trapped even if the arithmetic is off.
+===================================================================== */
+
+@media (min-width: 901px) {
+  .page-scroll {
+    scroll-snap-type: y proximity;
+  }
+
+  .first-screen,
+  .second-screen {
+    scroll-snap-stop: normal;
+  }
+
+  .hero-container {
+    /* 130px reserves the Features strip. Never shorter than 460px, and
+       never taller than its original 675px design height. */
+    height: clamp(460px, calc(100vh - var(--nav-h, 147px) - 130px), 675px);
+    min-height: 0;
+  }
+}
+
+/* =====================================================================
+   SECTION-WISE SNAP RESTORED
+   Mandatory snapping is fine as long as .first-screen genuinely fits in
+   one screen. Rather than reserving a guessed pixel height for the
+   Features strip, make .first-screen a flex column pinned to exactly one
+   screen and let the hero absorb whatever is left. Self-correcting at any
+   window height and any header height.
+===================================================================== */
+
+@media (min-width: 901px) {
+  .page-scroll {
+    scroll-snap-type: y mandatory;
+  }
+
+  .first-screen {
+    height: calc(100vh - var(--nav-h, 147px));
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .hero-container {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  .features-section {
+    flex: 0 0 auto;
+  }
+
+  .second-screen {
+    scroll-snap-stop: always;
+  }
+}
+
+/* On a short window there is not enough room for hero + features + a
+   120px logo. Snapping there would clip again, so ease off. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .page-scroll {
+    scroll-snap-type: y proximity;
+  }
+
+  .first-screen {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h, 147px));
+  }
+
+  .hero-container {
+    min-height: 430px;
+  }
+}

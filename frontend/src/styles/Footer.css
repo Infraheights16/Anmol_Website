@@ -1,0 +1,224 @@
+/* =====================================================================
+   SITE FOOTER
+===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
+
+.site-footer {
+  position: relative;
+  flex-shrink: 0;
+
+  background-color: #17351f;
+  overflow: hidden;
+}
+
+.ft-inner {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto 1fr;
+  align-items: start;
+
+  gap: 0 4%;
+
+  padding: 32px 3.4% 26px;
+}
+
+/* ---------- BRAND ---------- */
+
+.ft-brand img {
+  width: clamp(150px, 13vw, 240px);
+  height: auto;
+  display: block;
+}
+
+/* ---------- COLUMNS ---------- */
+
+.ft-col h4 {
+  margin: 6px 0 15px;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(11px, 0.8vw, 14px);
+  font-weight: 800;
+  letter-spacing: 0.9px;
+
+  color: #ffffff;
+}
+
+.ft-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ft-list li,
+.ft-list a {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(11px, 0.78vw, 14px);
+  line-height: 1.4;
+
+  color: #e2ddcd;
+  text-decoration: none;
+}
+
+.ft-list a {
+  transition: color 0.2s ease;
+}
+
+.ft-list a:hover,
+.ft-list a.active {
+  color: #e2a72e;
+}
+
+/* ---------- GET IN TOUCH ---------- */
+
+.ft-contact .ft-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.ft-ic {
+  flex-shrink: 0;
+
+  width: 21px;
+  height: 21px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid rgba(226, 167, 46, 0.5);
+}
+
+.ft-ic svg {
+  width: 11px;
+  height: 11px;
+
+  fill: none;
+  stroke: #e2a72e;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- SOCIAL ---------- */
+
+.ft-social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.ft-social-icons a {
+  color: #ffffff;
+  display: inline-flex;
+
+  transition: color 0.2s ease;
+}
+
+.ft-social-icons a:hover {
+  color: #e2a72e;
+}
+
+.ft-social-icons svg {
+  width: clamp(26px, 2vw, 34px);
+  height: clamp(26px, 2vw, 34px);
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.ft-thanks {
+  margin: 18px 0 0;
+
+  font-family: "Kalam", cursive;
+  font-size: clamp(13px, 1.05vw, 18px);
+  line-height: 1.45;
+
+  color: #e2a72e;
+}
+
+.ft-thanks-swash {
+  width: 108px;
+  height: 13px;
+
+  margin-top: 6px;
+
+  fill: none;
+  stroke: rgba(226, 167, 46, 0.55);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+/* ---------- FARM LINE ART ---------- */
+
+.ft-art {
+  width: 100%;
+  height: clamp(80px, 8vw, 150px);
+
+  align-self: end;
+
+  fill: none;
+  stroke: rgba(226, 167, 46, 0.3);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- LEGAL ---------- */
+
+.ft-legal {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 13px 3.4%;
+
+  text-align: center;
+}
+
+.ft-legal p {
+  margin: 0;
+
+  font-family: system-ui, sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.4px;
+
+  color: rgba(232, 228, 214, 0.72);
+}
+
+/* =====================================================================
+   RESPONSIVE
+===================================================================== */
+
+@media (max-width: 1280px) {
+  .ft-inner {
+    grid-template-columns: auto auto auto auto;
+    gap: 30px 5%;
+  }
+
+  .ft-art {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .ft-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 6%;
+
+    padding: 30px 20px 24px;
+  }
+
+  .ft-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .ft-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

@@ -1,0 +1,274 @@
+/* =========================================================
+   THE YOLK REPORT — SCREEN 2 : ANATOMY OF AN ANMOL EGG
+   ========================================================= */
+
+.yolk-anatomy {
+  height: 100%;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 26px 3% 22px;
+  box-sizing: border-box;
+
+  /* inherits #fdf8ee from .yolk-page so the two
+     screens can never drift apart */
+  background-color: transparent;
+}
+
+/* ---------- HEADING ---------- */
+
+.ya-heading {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.ya-heading h2 {
+  margin: 0 0 6px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(20px, 1.7vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  color: #17351f;
+}
+
+.ya-heading p {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(13px, 0.95vw, 18px);
+
+  color: #2f3a2f;
+}
+
+/* =========================================================
+   STAGE
+   ========================================================= */
+
+.ya-stage {
+  position: relative;
+
+  flex: 1 1 auto;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns: 26% 1fr 26%;
+
+  padding: 0 11%;
+
+  align-items: center;
+}
+
+/* ---------- CONNECTOR LINES ---------- */
+
+.ya-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.ya-lines polyline {
+  fill: none;
+  stroke: #6f6a5c;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+
+  /* keeps weight and dashes uniform while the svg stretches */
+  vector-effect: non-scaling-stroke;
+}
+
+.ya-dot {
+  position: absolute;
+  z-index: 4;
+
+  width: 7px;
+  height: 7px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+  background-color: #1f2a1c;
+
+  pointer-events: none;
+}
+
+/* ---------- CALLOUT COLUMNS ---------- */
+
+.ya-col {
+  position: relative;
+  z-index: 2;
+
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+
+  padding: 4% 0;
+}
+
+.ya-item h3 {
+  margin: 0 0 12px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(13px, 1.03vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+
+  color: #1f2a1c;
+}
+
+.ya-item p {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(12px, 0.92vw, 17px);
+  line-height: 1.9;
+
+  color: #33402f;
+}
+
+/* ---------- THE EGG ---------- */
+
+.ya-egg {
+  position: relative;
+  z-index: 1;
+
+  height: 100%;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ya-egg img {
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+}
+
+/* =========================================================
+   PILLAR BAR
+   ========================================================= */
+
+.ya-pillars {
+  flex-shrink: 0;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  margin: 0 8%;
+  padding: 18px 0;
+
+  background-color: #17351f;
+  border-radius: 14px;
+}
+
+.ya-pillar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  padding: 0 14px;
+}
+
+.ya-pillar:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  top: 15%;
+
+  width: 1px;
+  height: 70%;
+
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.ya-pillar-svg {
+  width: clamp(26px, 2vw, 38px);
+  height: clamp(26px, 2vw, 38px);
+
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ya-pillar span {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(11px, 0.95vw, 17px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.4px;
+
+  color: #ffffff;
+}
+
+/* =========================================================
+   RESPONSIVE
+   The connectors only make sense in the three column layout,
+   so below this they are dropped and the callouts stack.
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .ya-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+
+    padding: 0 4%;
+    gap: 20px;
+  }
+
+  .ya-lines,
+  .ya-dot {
+    display: none;
+  }
+
+  .ya-egg {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    min-height: 240px;
+  }
+
+  .ya-col {
+    height: auto;
+    gap: 22px;
+  }
+
+  .ya-pillars {
+    margin: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .ya-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .ya-pillars {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 18px;
+  }
+  .ya-pillar:nth-child(2)::after {
+    display: none;
+  }
+}

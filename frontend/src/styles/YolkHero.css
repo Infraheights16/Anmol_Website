@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&display=swap');
+
+/* =========================================================
+   THE YOLK REPORT — SCREEN 1
+   ========================================================= */
+
+.yolk-hero {
+  position: relative;
+
+  height: 100%;
+  min-height: 0;
+
+  /* inherits #fdf8ee from .yolk-page so the two
+     screens can never drift apart */
+  background-color: transparent;
+
+  overflow: hidden;
+}
+
+/* ---------- PHOTO ---------- */
+
+.yolk-hero-art {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+
+  /* YolkReportEgg.png is 1012x818 (1.237:1) — the aspect ratio keeps it
+     undistorted while top/bottom pin it to the full band height. */
+  aspect-ratio: 1012 / 818;
+
+  background-size: cover;
+  background-position: center;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.3) 9%,
+    rgba(0, 0, 0, 0.8) 19%,
+    rgba(0, 0, 0, 1) 30%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.3) 9%,
+    rgba(0, 0, 0, 0.8) 19%,
+    rgba(0, 0, 0, 1) 30%
+  );
+}
+
+/* ---------- COPY ---------- */
+
+.yolk-hero-copy {
+  position: absolute;
+  top: 50%;
+  left: 4.5%;
+
+  transform: translateY(-50%);
+
+  z-index: 2;
+  max-width: 52%;
+}
+
+.yolk-hero-copy h1 {
+  margin: 0;
+
+  /* Anton — the heavy condensed face used in the mock. Poppins is
+     geometric and far too wide to match it. */
+  font-family: "Anton", "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: clamp(54px, 6.5vw, 124px);
+  line-height: 0.94;
+  letter-spacing: -0.5px;
+
+  color: #17351f;
+}
+
+.yolk-hero-script {
+  margin: 20px 0 0;
+
+  font-family: "Caveat Brush", "Kalam", cursive;
+  font-weight: 400;
+  font-size: clamp(28px, 2.7vw, 52px);
+  line-height: 1.1;
+
+  color: #e0a02a;
+}
+
+/* ---------- LEAF RULE ---------- */
+
+.yolk-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 30px 0 26px;
+
+  max-width: 34vw;
+
+  color: #17351f;
+}
+
+.yolk-rule span {
+  flex: 1;
+  height: 1px;
+
+  background-color: #d8bf85;
+}
+
+.yolk-rule-leaf {
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+}
+
+/* ---------- BODY ---------- */
+
+.yolk-hero-text {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(15px, 1.08vw, 21px);
+  line-height: 1.95;
+
+  color: #2f3a2f;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .yolk-hero-copy {
+    max-width: 58%;
+  }
+
+}
+
+@media (max-width: 700px) {
+  .yolk-hero-art {
+    opacity: 0.28;
+
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .yolk-hero-copy {
+    max-width: 90%;
+    left: 6%;
+  }
+
+}

@@ -10,18 +10,20 @@ function Hero() {
       <div className="hero-overlay"></div>
 
       <div className="hero-left">
+        {/* Line breaks are CSS (.hero-title-line is display:block), not
+            hard <br /> tags, so the headline can reflow on narrow screens
+            while looking identical on desktop. */}
         <h1 className="hero-title">
-          HAR SUBEH,<br />
-          <span className="highlight-text">KUCH ANMOL.</span>
+          <span className="hero-title-line">HAR SUBEH,</span>
+          <span className="hero-title-line highlight-text">KUCH ANMOL.</span>
         </h1>
 
         <p className="hero-tagline">
-        Farm Fresh Eggs.
-        <br />
+        <span className="tagline-lead">Farm Fresh Eggs.</span>
 
         <span className="script-font tagline-line">
             Aashirwad Apka, Zimmedari Hamari.
-            
+
             <svg
             className="tagline-leaf"
             viewBox="0 0 80 50"

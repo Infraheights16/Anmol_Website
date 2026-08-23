@@ -194,3 +194,47 @@
         min-height: 350px;
     }
 }
+/* =====================================================================
+   RESPONSIVE FIXES (appended)
+===================================================================== */
+
+/* Replaces the old hard <br /> tags — identical desktop line breaks. */
+.fs-line {
+  display: block;
+}
+
+.fs-copy-line {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  /* Let the body copy reflow to the phone width instead of breaking at
+     the desktop line endings. ::after supplies the word space that the
+     block-to-inline switch removes. */
+  .fs-copy-line {
+    display: inline;
+  }
+
+  .fs-copy-line::after {
+    content: " ";
+  }
+
+  .farm-story-media {
+    height: auto;
+    min-height: 240px;
+  }
+
+  .farm-story-media img {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .farm-story-text h2 {
+    font-size: 33px;
+  }
+
+  .farm-story-button {
+    width: 100%;
+  }
+}

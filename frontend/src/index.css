@@ -133,3 +133,25 @@ body {
   margin: 0;
   padding: 0;
 }
+/* =====================================================================
+   MOBILE / TABLET — RESTORE NATIVE DOCUMENT SCROLLING
+   ---------------------------------------------------------------------
+   Desktop keeps the fixed-height snap-scroll model exactly as it was.
+   Below 900px that model breaks (sections are far taller than a phone
+   viewport), so the document scrolls normally instead.
+===================================================================== */
+@media (max-width: 900px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  #root {
+    height: auto;
+    min-height: 100%;
+  }
+}

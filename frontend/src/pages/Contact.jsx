@@ -1,0 +1,394 @@
+import { useState } from "react";
+import "../styles/Contact.css";
+import Footer from "../components/Footer";
+import eggBasket from "../assets/EggPic.png";
+
+const SUBJECTS = [
+  "General Enquiry",
+  "Bulk / Retail Order",
+  "Partnership / Distribution",
+  "Product Feedback",
+  "Something Else",
+];
+
+const EMPTY = { name: "", phone: "", email: "", subject: "", message: "" };
+
+/* ------------------------------------------------------------------ */
+/*  ICONS                                                             */
+/* ------------------------------------------------------------------ */
+
+const Leaf = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      d="M21 3C13 3 5 6 5 13c0 4 3 7 7 7 7 0 9-8 9-17Z"
+      fill="currentColor"
+      stroke="none"
+    />
+    <path
+      d="M4 21c3-5 7-9 13-12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const IconPin = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+);
+
+const IconPhone = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const IconWhatsapp = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.5 11.6A8.4 8.4 0 0 1 7.8 19.2L3.5 20.5l1.3-4.2a8.4 8.4 0 1 1 15.7-4.7Z" />
+    <path d="M8.9 8.2c.3-.1.6 0 .8.3l.7 1.2c.1.2.1.5 0 .7l-.5.7c.5 1 1.3 1.8 2.3 2.3l.7-.5c.2-.1.5-.2.7 0l1.2.7c.3.2.4.5.3.8-.2.7-.9 1.2-1.7 1.2-2.7-.2-5.1-2.6-5.4-5.4 0-.8.4-1.5 1.1-1.8Z" />
+  </svg>
+);
+
+const IconMail = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+    <path d="m3 7 9 6 9-6" />
+  </svg>
+);
+
+const IconClock = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5.4l3.4 2" />
+  </svg>
+);
+
+const IconShield = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 2.8 4.5 6v6c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z" />
+    <path d="m8.8 12 2.3 2.3 4.4-4.6" />
+  </svg>
+);
+
+const IconSend = () => (
+  <svg viewBox="0 0 24 24" className="cf-send-icon" aria-hidden="true">
+    <path d="M21.5 2.5 2.8 10.2c-.6.2-.6 1 0 1.2l7.3 2.5 2.5 7.3c.2.6 1 .6 1.2 0Z" />
+    <path d="M21.5 2.5 10.1 13.9" />
+  </svg>
+);
+
+/* Right-hand promise strip */
+const PROMISES = [
+  {
+    title: ["FARM FRESH"],
+    body: "Freshness you can trust.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 3C12 3 5.5 6.5 5.5 13.5c0 3.6 2.6 6.5 6 6.5 6.6 0 8.5-8 8.5-17Z" />
+        <path d="M4 21c2.6-4.6 6.4-8.4 11.5-11" />
+      </svg>
+    ),
+  },
+  {
+    title: ["QUALITY YOU", "CAN TRUST"],
+    body: "Every egg, carefully checked.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.8 4.5 6v6c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z" />
+        <path d="m8.8 12 2.3 2.3 4.4-4.6" />
+      </svg>
+    ),
+  },
+  {
+    title: ["NATURALLY", "NUTRITIOUS"],
+    body: "Packed with protein and goodness.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21c0-6 2.6-10.4 7.5-13" />
+        <path d="M12 21c-3.6 0-6.5-2.9-6.5-6.5S8.4 8 12 8s6.5-3 6.5-3 1 4.5-1 8.5" />
+      </svg>
+    ),
+  },
+  {
+    title: ["MADE FOR", "FAMILIES"],
+    body: "Trusted by families across the country.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20.5S4 15.8 4 10.3A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 8 2.3c0 5.5-8 10.2-8 10.2Z" />
+      </svg>
+    ),
+  },
+];
+
+const DETAILS = [
+  { icon: <IconPin />, label: "VISIT US", lines: ["Local Area,", "India"] },
+  { icon: <IconPhone />, label: "CALL US", lines: ["+91 98765 43210"], href: "tel:+919876543210" },
+  { icon: <IconWhatsapp />, label: "WHATSAPP", lines: ["+91 98765 43210"], href: "https://wa.me/919876543210" },
+  { icon: <IconMail />, label: "EMAIL US", lines: ["hello@anmoleggs.com"], href: "mailto:hello@anmoleggs.com" },
+  {
+    icon: <IconClock />,
+    label: "BUSINESS HOURS",
+    lines: ["Mon - Sat : 8:00 AM - 7:00 PM", "Sunday : 9:00 AM - 2:00 PM"],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+
+function Contact() {
+  const [form, setForm] = useState(EMPTY);
+  const [sent, setSent] = useState(false);
+
+  const update = (field) => (e) =>
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    /* TODO(backend): POST this to /api/contact once the API exists.
+       There is no backend yet, so nothing is actually delivered. */
+    console.warn(
+      "[Anmol] Contact form is NOT connected to a backend - this enquiry was not delivered.",
+      form
+    );
+
+    setSent(true);
+  };
+
+  return (
+    <main className="contact-page">
+      <section className="contact-band">
+
+        {/* ============ LEFT : INFO ============ */}
+        <div className="contact-info">
+          <h1 className="ci-title">CONTACT US</h1>
+
+          <p className="ci-script-gold">
+            We&apos;d love to hear from you!
+            <Leaf className="ci-leaf" />
+          </p>
+
+          <div className="ci-rule" aria-hidden="true">
+            <span />
+          </div>
+
+          <p className="ci-intro">
+            Whether you&apos;re a customer, retailer, partner or just have a
+            question &ndash; we&apos;re here for you.
+          </p>
+
+          <p className="ci-script-green">
+            Aashirwad Apka, Zimmedari Hamari.
+            <Leaf className="ci-leaf ci-leaf-green" />
+          </p>
+
+          <ul className="ci-details">
+            {DETAILS.map((d) => (
+              <li key={d.label}>
+                <span className="ci-badge">{d.icon}</span>
+
+                <div className="ci-detail-text">
+                  <span className="ci-label">{d.label}</span>
+
+                  {d.href ? (
+                    <a className="ci-value" href={d.href}>
+                      {d.lines[0]}
+                    </a>
+                  ) : (
+                    d.lines.map((line) => (
+                      <span className="ci-value" key={line}>
+                        {line}
+                      </span>
+                    ))
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* ============ MIDDLE : FORM ============ */}
+        <div className="contact-form-card">
+          <div className="cf-head">
+            <Leaf className="cf-head-leaf" />
+            <h2>SEND US A MESSAGE</h2>
+          </div>
+
+          <p className="cf-sub">
+            Fill out the form and we&apos;ll get back to you shortly.
+          </p>
+
+          {sent ? (
+            <div className="cf-sent" role="status">
+              <IconShield />
+              <h3>Thank you!</h3>
+              <p>
+                Your message has been received. We&apos;ll get back to you
+                shortly.
+              </p>
+              <button
+                type="button"
+                className="cf-reset"
+                onClick={() => {
+                  setForm(EMPTY);
+                  setSent(false);
+                }}
+              >
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <form className="cf-form" onSubmit={handleSubmit} noValidate={false}>
+              <div className="cf-row">
+                <div className="cf-field">
+                  <label htmlFor="cf-name">Full Name*</label>
+                  <input
+                    id="cf-name"
+                    type="text"
+                    required
+                    placeholder="Enter your name"
+                    value={form.name}
+                    onChange={update("name")}
+                  />
+                </div>
+
+                <div className="cf-field">
+                  <label htmlFor="cf-phone">Phone Number*</label>
+                  <input
+                    id="cf-phone"
+                    type="tel"
+                    required
+                    placeholder="Enter your phone number"
+                    value={form.phone}
+                    onChange={update("phone")}
+                  />
+                </div>
+              </div>
+
+              <div className="cf-field">
+                <label htmlFor="cf-email">Email Address*</label>
+                <input
+                  id="cf-email"
+                  type="email"
+                  required
+                  placeholder="Enter your email"
+                  value={form.email}
+                  onChange={update("email")}
+                />
+              </div>
+
+              <div className="cf-field">
+                <label htmlFor="cf-subject">Subject*</label>
+                <select
+                  id="cf-subject"
+                  required
+                  value={form.subject}
+                  onChange={update("subject")}
+                >
+                  <option value="">Select a subject</option>
+                  {SUBJECTS.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="cf-field">
+                <label htmlFor="cf-message">Message*</label>
+                <textarea
+                  id="cf-message"
+                  rows="5"
+                  required
+                  placeholder="Type your message here..."
+                  value={form.message}
+                  onChange={update("message")}
+                />
+              </div>
+
+              <button type="submit" className="cf-submit">
+                SEND MESSAGE
+                <IconSend />
+              </button>
+            </form>
+          )}
+
+          <p className="cf-privacy">
+            <IconShield />
+            Your information is safe with us. We respect your privacy.
+          </p>
+        </div>
+
+        {/* ============ RIGHT : VISUAL ============ */}
+        <div className="contact-visual">
+          <div className="cv-photo">
+            <img src={eggBasket} alt="Basket of fresh Anmol eggs" />
+
+            <div className="cv-copy">
+              <h2>
+                <span>ALWAYS FRESH,</span>
+                <span>ALWAYS ANMOL.</span>
+              </h2>
+
+              <p className="cv-script">With care in every egg.</p>
+
+              <span className="cv-swash" aria-hidden="true" />
+            </div>
+
+            <svg className="cv-stamp" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="cvArcTop" d="M60,60 m-42,0 a42,42 0 1,1 84,0" />
+                <path id="cvArcBottom" d="M60,60 m-40,0 a40,40 0 1,0 80,0" />
+              </defs>
+
+              <circle className="cv-stamp-disc" cx="60" cy="60" r="58" />
+              <circle className="cv-stamp-ring" cx="60" cy="60" r="53" />
+
+              <text className="cv-stamp-text">
+                <textPath href="#cvArcTop" startOffset="50%" textAnchor="middle">
+                  FRESH EGGS
+                </textPath>
+              </text>
+
+              <text className="cv-stamp-text">
+                <textPath href="#cvArcBottom" startOffset="50%" textAnchor="middle">
+                  PURE &amp; NATURAL
+                </textPath>
+              </text>
+
+              <g className="cv-stamp-mark">
+                <path d="M76 44c-14 0-25 6-25 18 0 6 4 11 11 11 11 0 14-14 14-29Z" />
+                <path d="M47 79c5-8 11-14 20-19" />
+              </g>
+            </svg>
+          </div>
+
+          <ul className="cv-promises">
+            {PROMISES.map((p) => (
+              <li key={p.title.join(" ")}>
+                <span className="cv-promise-icon">{p.icon}</span>
+
+                <span className="cv-promise-title">
+                  {p.title.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </span>
+
+                <span className="cv-promise-body">{p.body}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+      </section>
+
+      <Footer />
+    </main>
+  );
+}
+
+export default Contact;

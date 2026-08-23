@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import logo from "../assets/ANMOL LOGO.png";
+import { useEffect, useRef, useState } from "react";
+import logo from "../assets/anmol-logo.png";
 import "../styles/Navbar.css";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
@@ -17,12 +17,24 @@ const navItems = [
     name: "OUR PRODUCTS",
     path: "/our-products",
   },
+  {
+    name: "THE YOLK REPORT",
+    path: "/the-yolk-report",
+  },
+  {
+    name: "CONTACT",
+    path: "/contact",
+  },
 ];
 
 function Navbar() {
   const navigate = useNavigate();
   const { totalItems } = useCart();
   const headerRef = useRef(null);
+
+  /* Mobile drawer. Hidden entirely above 900px via CSS, so this state
+     has no effect on the desktop navbar. */
+  const [menuOpen, setMenuOpen] = useState(false);
 
   /* The header is position:fixed, so pages need to know exactly how tall it
      is to offset their scroll container. Measure it instead of hard-coding
@@ -45,6 +57,7 @@ function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+
   return (
     <header className="header-wrapper" ref={headerRef}>
       {/* Top Dark Green Bar */}
@@ -65,7 +78,7 @@ function Navbar() {
               <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.12 2 7 0 6-4 11-10 11z"/>
               <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
             </svg>
-            PURE & NATURAL
+            PURE &amp; NATURAL
           </span>
           <span className="separator">|</span>
 
@@ -123,12 +136,16 @@ function Navbar() {
       <nav className="main-navbar">
         <img src={logo} alt="Anmol Egg Logo" className="logo" />
 
-        <ul className="nav-links">
+        <ul
+          id="primary-nav"
+          className={menuOpen ? "nav-links is-open" : "nav-links"}
+        >
         {navItems.map((item) => (
             <li key={item.name}>
             <NavLink
                 to={item.path}
                 className={({ isActive }) => (isActive ? "active" : "")}
+                onClick={() => setMenuOpen(false)}
             >
                 {item.name}
             </NavLink>
@@ -137,7 +154,7 @@ function Navbar() {
         </ul>
 
         <div className="nav-buttons">
-          <button className="buy-btn" onClick={() => navigate("/our-products")}>
+          <button className="buy-btn" onClick={() => { setMenuOpen(false); navigate("/our-products"); }}>
             BUY ANMOL
             {/* Cart Outline Icon */}
             <svg className="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -151,6 +168,20 @@ function Navbar() {
             )}
           </button>
         </div>
+
+        {/* Mobile only - hidden above 900px in Navbar.css */}
+        <button
+          type="button"
+          className={menuOpen ? "nav-toggle is-open" : "nav-toggle"}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="nav-toggle-bar" />
+          <span className="nav-toggle-bar" />
+          <span className="nav-toggle-bar" />
+        </button>
       </nav>
     </header>
   );
