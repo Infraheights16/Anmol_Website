@@ -1,10 +1,20 @@
+import { Fragment } from "react";
 import { useCart } from "../context/CartContext";
 import { packs } from "../data/products";
 import "../styles/Products.css";
 
 import heroImage from "../assets/OurProductMain.png";
-/* PLACEHOLDER — the three packaging renders still need real art. */
-import basketImage from "../assets/EggPic.png";
+
+/* Journey photos. Steps 1-2 reuse existing product/basket shots; 3-5 are
+   the closest available stand-ins. The prototype's own photography
+   (pack, wooden bowl, cracked yolk, pan, plated meal) should replace
+   these when the client sends it. */
+import packShot from "../assets/Twelve.png";
+import basketShot from "../assets/EggPic.png";
+import yolkBowlShot from "../assets/YolkReportEgg.png";
+import cookedShot from "../assets/YolkHalf.png";
+import servedShot from "../assets/FinalOml.png";
+import basketImage from "../assets/OurProductFooter.png";
 
 /* ---------------- icons ---------------- */
 
@@ -64,12 +74,86 @@ const CartIcon = () => (
   </svg>
 );
 
+const IconBox = () => (
+  <svg viewBox="0 0 24 24" className="pp-step-glyph">
+    <path d="M12 3 3.5 7.2v9.6L12 21l8.5-4.2V7.2Z" />
+    <path d="M3.5 7.2 12 11.4l8.5-4.2M12 11.4V21" />
+  </svg>
+);
+
+const IconVan = () => (
+  <svg viewBox="0 0 24 24" className="pp-step-glyph">
+    <path d="M2 16V6h11v10" />
+    <path d="M13 9.5h4l3.5 4V16H13" />
+    <circle cx="7" cy="17.5" r="1.8" />
+    <circle cx="17" cy="17.5" r="1.8" />
+  </svg>
+);
+
+const IconCracked = () => (
+  <svg viewBox="0 0 24 24" className="pp-step-glyph">
+    <path d="M12 3c3.2 0 5.8 5 5.8 8.9A5.8 5.8 0 0 1 12 18a5.8 5.8 0 0 1-5.8-6.1C6.2 8 8.8 3 12 3Z" />
+    <path d="M9 11.2l2-1.6 1.4 2 2.2-1.4" />
+  </svg>
+);
+
+const IconPan = () => (
+  <svg viewBox="0 0 24 24" className="pp-step-glyph">
+    <ellipse cx="10" cy="13" rx="7" ry="5" />
+    <path d="M17 13h5" />
+    <circle cx="10" cy="13" r="1.9" />
+  </svg>
+);
+
+const IconServe = () => (
+  <svg viewBox="0 0 24 24" className="pp-step-glyph">
+    <path d="M3.5 16h17" />
+    <path d="M5.5 16a6.5 6.5 0 0 1 13 0" />
+    <path d="M12 6.6V9.5" />
+  </svg>
+);
+
+const ArrowCurve = () => (
+  <svg viewBox="0 0 34 18" className="pp-arrow-glyph" aria-hidden="true">
+    <path d="M2 13C8 3 22 3 30 9" />
+    <path d="M25.5 9.5 30.5 9l-1.5 4.8" />
+  </svg>
+);
+
+const PLATE_STEPS = [
+  { icon: <IconBox />,     title: ["CAREFULLY", "PACKED"],   image: packShot,     alt: "Anmol egg pack" },
+  { icon: <IconVan />,     title: ["FRESHLY", "DELIVERED"],  image: basketShot,   alt: "Basket of fresh eggs" },
+  { icon: <IconCracked />, title: ["CRACKED", "WITH CARE"],  image: yolkBowlShot, alt: "Fresh yolk in a bowl" },
+  { icon: <IconPan />,     title: ["COOKED", "TO PERFECTION"], image: cookedShot, alt: "Cooked egg" },
+  { icon: <IconServe />,   title: ["SERVED", "WITH LOVE"],   image: servedShot,   alt: "Plated egg breakfast" },
+];
+
 const TRUST = [
-  { icon: <IconSunField />, label: ["FARM FRESH"] },
-  { icon: <IconEgg />, label: ["HIGH IN PROTEIN"] },
-  { icon: <IconLeaves />, label: ["NATURALLY", "NUTRITIOUS"] },
-  { icon: <IconShield />, label: ["HYGIENICALLY", "PACKED"] },
-  { icon: <IconRosette />, label: ["QUALITY CHECKED"] },
+  {
+    icon: <IconSunField />,
+    label: ["FARM FRESH"],
+    body: "Laid by healthy hens on our trusted farms.",
+  },
+  {
+    icon: <IconEgg />,
+    label: ["HIGH IN PROTEIN"],
+    body: "A natural source of high quality protein.",
+  },
+  {
+    icon: <IconLeaves />,
+    label: ["NATURALLY", "NUTRITIOUS"],
+    body: "Essential nutrients for a healthy you.",
+  },
+  {
+    icon: <IconShield />,
+    label: ["HYGIENICALLY", "PACKED"],
+    body: "Packed with care to ensure maximum hygiene.",
+  },
+  {
+    icon: <IconRosette />,
+    label: ["QUALITY CHECKED"],
+    body: "Each egg is carefully checked for purity.",
+  },
 ];
 
 const PROMISES = [
@@ -159,19 +243,67 @@ function Products() {
       {/* ==================== SCREEN 2 ==================== */}
       <section className="pp-screen pp-screen-two">
 
+      {/* ============ FROM OUR PACK TO YOUR PLATE ============ */}
+      <section className="pp-plate">
+        <div className="pp-plate-intro">
+          <h2>
+            FROM OUR PACK
+            <span>TO YOUR PLATE</span>
+          </h2>
+
+          <span className="pp-plate-swash" aria-hidden="true" />
+
+          <p>
+            Carefully packed to protect, perfectly fresh to enjoy, made for
+            your healthy lifestyle.
+          </p>
+        </div>
+
+        <ol className="pp-plate-steps">
+          {PLATE_STEPS.map((step, i) => (
+            <Fragment key={step.title.join(" ")}>
+              <li className="pp-step">
+                <div className="pp-step-head">
+                  <span className="pp-step-badge">{step.icon}</span>
+
+                  <span className="pp-step-label">
+                    {step.title.map((line) => (
+                      <em key={line}>{line}</em>
+                    ))}
+                  </span>
+                </div>
+
+                <img className="pp-step-photo" src={step.image} alt={step.alt} />
+              </li>
+
+              {i < PLATE_STEPS.length - 1 && (
+                <li className="pp-step-sep" aria-hidden="true">
+                  <ArrowCurve />
+                </li>
+              )}
+            </Fragment>
+          ))}
+        </ol>
+      </section>
+
       {/* ================= TRUST STRIP ================= */}
       <section className="pp-trust">
         <div className="pp-trust-items">
           {TRUST.map((t) => (
             <div className="pp-trust-item" key={t.label.join(" ")}>
               {t.icon}
-              <span>
-                {t.label.map((l, i) => (
-                  <em key={l}>
-                    {l}
-                    {i < t.label.length - 1 && <br />}
-                  </em>
-                ))}
+
+              <span className="pp-trust-text">
+                <span className="pp-trust-title">
+                  {t.label.map((l, i) => (
+                    <em key={l}>
+                      {l}
+                      {i < t.label.length - 1 && <br />}
+                    </em>
+                  ))}
+                </span>
+
+                <span className="pp-trust-body">{t.body}</span>
               </span>
             </div>
           ))}

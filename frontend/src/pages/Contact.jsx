@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "../styles/Contact.css";
 import Footer from "../components/Footer";
-import eggBasket from "../assets/EggPic.png";
+import contactVisual from "../assets/ContactVisual.png";
 
 const SUBJECTS = [
   "General Enquiry",
@@ -326,7 +326,7 @@ function Contact() {
         {/* ============ RIGHT : VISUAL ============ */}
         <div className="contact-visual">
           <div className="cv-photo">
-            <img src={eggBasket} alt="Basket of fresh Anmol eggs" />
+            <img src={contactVisual} alt="Basket of fresh Anmol eggs - always fresh, always Anmol" />
 
             <div className="cv-copy">
               <h2>
@@ -339,32 +339,6 @@ function Contact() {
               <span className="cv-swash" aria-hidden="true" />
             </div>
 
-            <svg className="cv-stamp" viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <path id="cvArcTop" d="M60,60 m-42,0 a42,42 0 1,1 84,0" />
-                <path id="cvArcBottom" d="M60,60 m-40,0 a40,40 0 1,0 80,0" />
-              </defs>
-
-              <circle className="cv-stamp-disc" cx="60" cy="60" r="58" />
-              <circle className="cv-stamp-ring" cx="60" cy="60" r="53" />
-
-              <text className="cv-stamp-text">
-                <textPath href="#cvArcTop" startOffset="50%" textAnchor="middle">
-                  FRESH EGGS
-                </textPath>
-              </text>
-
-              <text className="cv-stamp-text">
-                <textPath href="#cvArcBottom" startOffset="50%" textAnchor="middle">
-                  PURE &amp; NATURAL
-                </textPath>
-              </text>
-
-              <g className="cv-stamp-mark">
-                <path d="M76 44c-14 0-25 6-25 18 0 6 4 11 11 11 11 0 14-14 14-29Z" />
-                <path d="M47 79c5-8 11-14 20-19" />
-              </g>
-            </svg>
           </div>
 
           <ul className="cv-promises">

@@ -763,3 +763,282 @@ a.ci-value:hover {
     overflow: visible;
   }
 }
+
+/* =====================================================================
+   VISUAL PANEL - matches the supplied artwork
+   ---------------------------------------------------------------------
+   ContactVisual.png is a composed 850x426 banner with the headline,
+   script line and stamp baked in. `cover` on a taller panel cropped the
+   left edge and cut the headline in half, so the panel now takes the
+   image's own aspect ratio and shows the composition whole.
+===================================================================== */
+
+@media (min-width: 1181px) {
+  .cv-photo {
+    flex: 0 0 auto;
+
+    aspect-ratio: 850 / 426;
+    min-height: 0;
+    height: auto;
+  }
+}
+
+.cv-photo img {
+  object-position: center center;
+}
+
+@media (max-width: 1180px) {
+  .cv-photo {
+    aspect-ratio: 850 / 426;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .cv-photo {
+    aspect-ratio: 850 / 470;
+  }
+}
+
+/* =====================================================================
+   VISUAL PANEL - live text over the artwork
+   ---------------------------------------------------------------------
+   ContactVisual.png now ships without the baked headline, so the copy is
+   real HTML sitting on the photo's cream area via z-index. Sizes are in
+   `cqw` (percent of THIS panel's width) rather than vw, so the overlay
+   scales with the panel instead of with the browser window - the two are
+   not proportional once the grid columns start flexing.
+
+   The panel also stretches to the form's height now, so the image is
+   `cover` rather than a fixed aspect ratio.
+===================================================================== */
+
+.contact-visual {
+  height: 100%;
+}
+
+.cv-photo {
+  position: relative;
+
+  flex: 1 1 auto;
+  min-height: 260px;
+
+  container-type: inline-size;
+}
+
+.cv-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+}
+
+.cv-copy {
+  position: absolute;
+  z-index: 2;
+
+  top: 5cqw;
+  left: 4.5cqw;
+
+  width: 46cqw;
+  max-width: none;
+}
+
+.cv-copy h2 {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 4.1cqw;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+
+  color: #17351f;
+}
+
+.cv-script {
+  margin: 1.4cqw 0 0;
+
+  font-family: "Kalam", cursive;
+  font-size: 2.5cqw;
+  line-height: 1.2;
+
+  color: #2f4a34;
+}
+
+.cv-swash {
+  display: block;
+
+  width: 20cqw;
+  height: 0.45cqw;
+
+  margin-top: 1cqw;
+  border-radius: 3px;
+
+  background: linear-gradient(to right, #d99a2b, rgba(217, 154, 43, 0.08));
+}
+
+/* ---- the form loses a little height so the two columns meet ---- */
+
+@media (min-width: 1181px) {
+  .contact-form-card {
+    padding: 22px 24px 18px;
+  }
+
+  .cf-form {
+    gap: 12px;
+  }
+
+  .cf-field textarea {
+    min-height: 86px;
+  }
+
+  .cf-sub {
+    margin-bottom: 16px;
+  }
+}
+
+/* =====================================================================
+   PANEL FINAL - photo fills the column, KPI card floats over it
+   ---------------------------------------------------------------------
+   Previously the card sat below the photo and pushed the column past the
+   form. Now the photo occupies the whole column and the card is absolutely
+   positioned over its lower edge, exactly as in the reference.
+
+   object-position is anchored LEFT so the cream area the headline sits on
+   is never the part that gets cropped - readability of the live text wins
+   over the right-hand cloth.
+===================================================================== */
+
+@media (min-width: 1181px) {
+  .contact-visual {
+    position: relative;
+    height: 100%;
+    display: block;
+  }
+
+  .cv-photo {
+    position: absolute;
+    inset: 0;
+
+    aspect-ratio: auto;
+    min-height: 0;
+    height: auto;
+
+    border-radius: 16px 0 0 16px;
+    overflow: hidden;
+  }
+
+  .cv-photo img {
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  .cv-promises {
+    position: absolute;
+    z-index: 3;
+
+    left: 3.4%;
+    right: 3.4%;
+    bottom: 3.4%;
+
+    margin: 0;
+
+    background-color: rgba(253, 250, 244, 0.95);
+    box-shadow: 0 8px 30px rgba(40, 35, 25, 0.16);
+  }
+
+  /* form tightened so the two columns finish level */
+  .contact-form-card {
+    padding: 20px 22px 16px;
+  }
+
+  .cf-form {
+    gap: 11px;
+  }
+
+  .cf-field textarea {
+    min-height: 74px;
+  }
+
+  .cf-sub {
+    margin: 6px 0 14px;
+  }
+
+  .cf-privacy {
+    margin-top: 14px;
+  }
+}
+
+/* The row height is set by the left info column, and the form card was
+   `align-self: start`, so it finished ~35px above the visual. Stretch it
+   so the form and the photo panel end on the same line. */
+@media (min-width: 1181px) {
+  .contact-form-card {
+    align-self: stretch;
+  }
+}
+
+/* =====================================================================
+   PANEL - WHOLE IMAGE, NOTHING CROPPED
+   ---------------------------------------------------------------------
+   The artwork is 850x426 (2:1). The column is roughly 641x573 (1.1:1),
+   so `cover` had to throw away ~40% of the width - which is what removed
+   the FRESH EGGS / PURE & NATURAL stamp on the right.
+
+   Instead the photo keeps its own aspect ratio and shows in full, and the
+   KPI card flexes to absorb whatever height is left, so the column still
+   finishes level with the form.
+===================================================================== */
+
+@media (min-width: 1181px) {
+  .contact-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .cv-photo {
+    position: static;
+    inset: auto;
+
+    flex: 0 0 auto;
+    aspect-ratio: 850 / 426;
+    height: auto;
+    min-height: 0;
+  }
+
+  .cv-photo img {
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .cv-promises {
+    position: static;
+    inset: auto;
+
+    flex: 1 1 auto;
+    align-items: center;
+
+    margin: -44px 3.4% 0;
+
+    background-color: #fffdf8;
+    box-shadow: 0 8px 30px rgba(40, 35, 25, 0.14);
+  }
+
+  .cv-promises li {
+    align-self: center;
+  }
+}
+
+/* KPI card sits below the photo, no overlap. */
+@media (min-width: 1181px) {
+  .cv-promises {
+    margin: 14px 0 0;
+  }
+}

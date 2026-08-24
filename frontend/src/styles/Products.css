@@ -655,3 +655,262 @@
     transform: none;
   }
 }
+
+/* =====================================================================
+   FROM OUR PACK TO YOUR PLATE
+   First band of screen two, above the trust strip and bottom bar.
+   .pp-screen-two is a fixed-height flex column, so this takes a
+   percentage basis like its siblings (34% + 26% + 20% + gaps fits).
+===================================================================== */
+
+.pp-plate {
+  flex: 0 0 34%;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 12px 18px;
+
+  background-color: #f8f2e6;
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+/* ---------------- intro ---------------- */
+
+.pp-plate-intro {
+  flex: 0 0 clamp(150px, 14vw, 215px);
+}
+
+.pp-plate-intro h2 {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(14px, 1.25vw, 21px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+
+  color: #17351f;
+}
+
+.pp-plate-intro h2 span {
+  color: #d99a2b;
+}
+
+.pp-plate-swash {
+  display: block;
+  width: 34px;
+  height: 2px;
+
+  margin: 7px 0 8px;
+  border-radius: 2px;
+
+  background: linear-gradient(to right, #d99a2b, rgba(217, 154, 43, 0.12));
+}
+
+.pp-plate-intro p {
+  margin: 0;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10px, 0.72vw, 12.5px);
+  line-height: 1.55;
+
+  color: #6b6b5f;
+}
+
+/* ---------------- steps ---------------- */
+
+.pp-plate-steps {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.pp-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.pp-step-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  flex-shrink: 0;
+}
+
+.pp-step-badge {
+  width: clamp(26px, 2.2vw, 36px);
+  height: clamp(26px, 2.2vw, 36px);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid #d9ab52;
+  border-radius: 50%;
+}
+
+.pp-step-glyph {
+  width: 55%;
+  height: 55%;
+
+  fill: none;
+  stroke: #17351f;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pp-step-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(8px, 0.6vw, 10.5px);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.3;
+
+  color: #17351f;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pp-step-label em {
+  font-style: normal;
+}
+
+.pp-step-photo {
+  height: clamp(52px, 6.4vw, 96px);
+  width: auto;
+  max-width: clamp(70px, 8.5vw, 128px);
+
+  object-fit: contain;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.pp-step-sep {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.pp-arrow-glyph {
+  width: clamp(18px, 1.7vw, 30px);
+  height: auto;
+
+  fill: none;
+  stroke: #17351f;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =====================================================================
+   TABLET / MOBILE
+   The page drops its fixed-height snap model below 900px, so the band
+   simply stacks and the journey scrolls sideways instead of squashing.
+===================================================================== */
+
+@media (max-width: 900px) {
+  .pp-plate {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+
+    padding: 16px;
+  }
+
+  .pp-plate-intro {
+    flex: 0 0 auto;
+  }
+
+  .pp-plate-steps {
+    justify-content: flex-start;
+    gap: 6px;
+
+    overflow-x: auto;
+    padding-bottom: 4px;
+
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   TRUST STRIP - title + supporting line, per the prototype
+--------------------------------------------------------------------- */
+
+.pp-trust-item {
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  padding: 0 14px;
+}
+
+.pp-trust-item .pp-icon {
+  margin-top: 1px;
+}
+
+.pp-trust-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.pp-trust-title {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(9.5px, 0.72vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.3;
+
+  color: #17351f;
+}
+
+.pp-trust-body {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(8.5px, 0.62vw, 11px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+
+  color: #6f6f61;
+}
+
+/* the shared bold rule above must not re-bold the body line */
+.pp-trust-item span.pp-trust-body {
+  font-weight: 400;
+}
+
+/* a touch more room now each cell carries two lines of copy */
+.pp-trust {
+  flex: 0 0 29%;
+}
+
+.pp-trust-photo {
+  flex: 0 0 21%;
+}
