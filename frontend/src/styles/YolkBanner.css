@@ -1,0 +1,115 @@
+/* =====================================================================
+   RICH YOLK / STRONG SHELL / NATURALLY BETTER
+   A photo banner with the headline reversed out over a dark scrim, and
+   a button through to the Yolk Report.
+===================================================================== */
+
+.yolk-banner {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 190px;
+
+  display: flex;
+  align-items: center;
+
+  background-color: #17351f;
+}
+
+.yb-photo {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+/* Scrim: without it the white headline sits on a pale yolk and vanishes.
+   Left-weighted so the yolk itself stays visible on the right. */
+.yolk-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to right,
+    rgba(12, 26, 15, 0.9) 0%,
+    rgba(12, 26, 15, 0.72) 42%,
+    rgba(12, 26, 15, 0.15) 78%,
+    rgba(12, 26, 15, 0) 100%
+  );
+}
+
+.yb-copy {
+  position: relative;
+  z-index: 2;
+
+  padding: 22px 18px;
+  max-width: 74%;
+}
+
+.yb-copy h2 {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0 0 14px;
+
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(17px, 5.2vw, 30px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.2px;
+
+  color: #ffffff;
+}
+
+.yb-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 18px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+
+  color: #ffffff;
+  background-color: #1f4a2a;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.yb-cta:hover {
+  background-color: #2b6339;
+}
+
+.yb-cta svg {
+  width: 15px;
+  height: 15px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+@media (min-width: 901px) {
+  .yolk-banner { min-height: 300px; }
+
+  .yb-copy {
+    padding: 40px 4%;
+    max-width: 620px;
+  }
+
+  .yb-copy h2 { margin-bottom: 20px; }
+
+  .yb-cta { padding: 13px 24px; font-size: 12.5px; }
+}

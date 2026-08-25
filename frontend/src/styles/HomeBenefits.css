@@ -1,0 +1,114 @@
+/* =====================================================================
+   BENEFITS  —  five reasons, with the basket photo alongside
+   Mock: the list sits on a pale card with the photo bleeding off the
+   right edge behind it.
+===================================================================== */
+
+.home-benefits {
+  position: relative;
+  overflow: hidden;
+
+  background-color: #f6efe0;
+}
+
+.hb-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 46%;
+}
+
+.hb-photo img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hb-list {
+  position: relative;
+  z-index: 2;
+
+  list-style: none;
+  margin: 0;
+  padding: 20px 16px;
+
+  width: 62%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  background-color: #fffdf7;
+  border-radius: 0 16px 16px 0;
+  box-shadow: 0 6px 26px rgba(40, 35, 25, 0.08);
+}
+
+.home-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.hb-icon svg {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: #17351f;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hb-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.hb-text strong {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+
+  color: #17351f;
+}
+
+.hb-text span {
+  font-family: system-ui, sans-serif;
+  font-size: 10.5px;
+  line-height: 1.4;
+
+  color: #7a7a6e;
+}
+
+/* very narrow phones: let the card take more room */
+@media (max-width: 380px) {
+  .hb-list { width: 68%; padding: 18px 13px; }
+  .hb-photo { width: 40%; }
+}
+
+@media (min-width: 901px) {
+  .hb-list {
+    width: 58%;
+    max-width: 760px;
+    margin-left: 3%;
+    padding: 30px 34px;
+    gap: 20px;
+    border-radius: 16px;
+  }
+
+  .hb-text strong { font-size: 14px; }
+  .hb-text span   { font-size: 12.5px; }
+  .hb-icon svg    { width: 30px; height: 30px; }
+}

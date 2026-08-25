@@ -75,6 +75,44 @@ const IconShield = () => (
   </svg>
 );
 
+/* Leading glyphs for the form fields and the contact rows. They only
+   show on phones - see the media block in Contact.css. */
+
+const FieldIcon = ({ d, circle }) => (
+  <span className="cf-ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      {circle}
+      <path d={d} />
+    </svg>
+  </span>
+);
+
+const IconUser = () => (
+  <FieldIcon circle={<circle cx="12" cy="8" r="3.6" />} d="M5 19.5c1.2-3.2 4-4.8 7-4.8s5.8 1.6 7 4.8" />
+);
+
+const IconPhoneField = () => (
+  <FieldIcon d="M7.2 3.6h3l1.4 3.6-2 1.3a11 11 0 0 0 5 5l1.3-2 3.6 1.4v3a1.7 1.7 0 0 1-1.9 1.7A15.6 15.6 0 0 1 5.5 5.5 1.7 1.7 0 0 1 7.2 3.6Z" />
+);
+
+const IconMailField = () => (
+  <FieldIcon d="M3.4 6.4h17.2v11.2H3.4zM3.4 6.9l8.6 6 8.6-6" />
+);
+
+const IconTag = () => (
+  <FieldIcon d="M4.2 12.6 11.4 5.4h7.2v7.2l-7.2 7.2zM16 8.6h.01" />
+);
+
+const IconChat = () => (
+  <FieldIcon d="M4 5.4h16v10.4H9.6L5.4 19.4v-3.6H4z" />
+);
+
+const ChevronRight = () => (
+  <svg className="ci-chev" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m9.5 6 6 6-6 6" />
+  </svg>
+);
+
 const IconSend = () => (
   <svg viewBox="0 0 24 24" className="cf-send-icon" aria-hidden="true">
     <path d="M21.5 2.5 2.8 10.2c-.6.2-.6 1 0 1.2l7.3 2.5 2.5 7.3c.2.6 1 .6 1.2 0Z" />
@@ -85,8 +123,8 @@ const IconSend = () => (
 /* Right-hand promise strip */
 const PROMISES = [
   {
-    title: ["FARM FRESH"],
-    body: "Freshness you can trust.",
+    title: ["100% FARM", "FRESH"],
+    body: "Always fresh, never compromised.",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 3C12 3 5.5 6.5 5.5 13.5c0 3.6 2.6 6.5 6 6.5 6.6 0 8.5-8 8.5-17Z" />
@@ -120,6 +158,17 @@ const PROMISES = [
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 20.5S4 15.8 4 10.3A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 8 2.3c0 5.5-8 10.2-8 10.2Z" />
+      </svg>
+    ),
+  },
+  {
+    title: ["SUSTAINABLY", "PRODUCED"],
+    body: "Better for you, better for the planet.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.2" />
+        <path d="M2.9 12h18.2" />
+        <path d="M12 2.8a14.5 14.5 0 0 1 0 18.4 14.5 14.5 0 0 1 0-18.4Z" />
       </svg>
     ),
   },
@@ -165,7 +214,9 @@ function Contact() {
 
         {/* ============ LEFT : INFO ============ */}
         <div className="contact-info">
-          <h1 className="ci-title">CONTACT US</h1>
+          <h1 className="ci-title">
+            CONTACT <span>US</span>
+          </h1>
 
           <p className="ci-script-gold">
             We&apos;d love to hear from you!
@@ -206,6 +257,10 @@ function Contact() {
                     ))
                   )}
                 </div>
+
+                {/* the mock shows a chevron on every row; only put one on
+                    rows that actually lead somewhere */}
+                {d.href && <ChevronRight />}
               </li>
             ))}
           </ul>
@@ -246,11 +301,12 @@ function Contact() {
               <div className="cf-row">
                 <div className="cf-field">
                   <label htmlFor="cf-name">Full Name*</label>
+                  <IconUser />
                   <input
                     id="cf-name"
                     type="text"
                     required
-                    placeholder="Enter your name"
+                    placeholder="Your Name*"
                     value={form.name}
                     onChange={update("name")}
                   />
@@ -258,11 +314,12 @@ function Contact() {
 
                 <div className="cf-field">
                   <label htmlFor="cf-phone">Phone Number*</label>
+                  <IconPhoneField />
                   <input
                     id="cf-phone"
                     type="tel"
                     required
-                    placeholder="Enter your phone number"
+                    placeholder="Phone Number*"
                     value={form.phone}
                     onChange={update("phone")}
                   />
@@ -271,11 +328,12 @@ function Contact() {
 
               <div className="cf-field">
                 <label htmlFor="cf-email">Email Address*</label>
+                <IconMailField />
                 <input
                   id="cf-email"
                   type="email"
                   required
-                  placeholder="Enter your email"
+                  placeholder="Email Address*"
                   value={form.email}
                   onChange={update("email")}
                 />
@@ -283,6 +341,7 @@ function Contact() {
 
               <div className="cf-field">
                 <label htmlFor="cf-subject">Subject*</label>
+                <IconTag />
                 <select
                   id="cf-subject"
                   required
@@ -300,11 +359,12 @@ function Contact() {
 
               <div className="cf-field">
                 <label htmlFor="cf-message">Message*</label>
+                <IconChat />
                 <textarea
                   id="cf-message"
                   rows="5"
                   required
-                  placeholder="Type your message here..."
+                  placeholder="Your Message*"
                   value={form.message}
                   onChange={update("message")}
                 />

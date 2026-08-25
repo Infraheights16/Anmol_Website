@@ -1,0 +1,107 @@
+/* =====================================================================
+   STATS STRIP  —  "20,000+ HAPPY HENS" etc.
+   Mobile-first: five items wrap onto rows; on wider screens they sit on
+   one line with hairline separators, matching the mock.
+===================================================================== */
+
+.home-stats {
+  width: 100%;
+  background-color: #fffdf7;
+
+  border-top: 1px solid #ece5d6;
+  border-bottom: 1px solid #ece5d6;
+}
+
+.home-stats ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 16px 10px;
+
+  max-width: 1400px;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px 0;
+}
+
+.home-stats li {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  padding: 0 6px;
+  text-align: center;
+}
+
+.hs-icon {
+  width: clamp(20px, 6vw, 30px);
+  height: clamp(20px, 6vw, 30px);
+
+  fill: none;
+  stroke: #c98216;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hs-value {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(12px, 3.4vw, 20px);
+  font-weight: 800;
+  line-height: 1.1;
+
+  color: #17351f;
+}
+
+.hs-label {
+  display: flex;
+  flex-direction: column;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(7.5px, 2.1vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.25;
+
+  color: #7a7a6e;
+}
+
+.hs-label em {
+  font-style: normal;
+}
+
+@media (min-width: 901px) {
+  .home-stats ul {
+    padding: 22px 24px;
+  }
+
+  .home-stats li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 14%;
+
+    width: 1px;
+    height: 72%;
+
+    background-color: #ece5d6;
+  }
+}
+
+/* "3 MILLION+" is the longest value and was wrapping to two lines at
+   390px, knocking the five columns out of alignment. Keep every value on
+   one line and let the type shrink instead. */
+.hs-value {
+  white-space: nowrap;
+  font-size: clamp(10px, 3vw, 20px);
+  letter-spacing: -0.3px;
+}
+
+@media (max-width: 400px) {
+  .home-stats ul { padding: 14px 4px; }
+  .home-stats li { padding: 0 3px; }
+  .hs-label { font-size: 7px; letter-spacing: 0.2px; }
+}

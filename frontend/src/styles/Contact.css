@@ -574,7 +574,9 @@ a.ci-value:hover {
   padding: 20px 8px;
 
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* five since the client's mock added SUSTAINABLY PRODUCED - at four the
+     fifth wrapped onto a lonely second row */
+  grid-template-columns: repeat(5, 1fr);
 
   background-color: #fffdf8;
   border-radius: 14px;
@@ -1040,5 +1042,265 @@ a.ci-value:hover {
 @media (min-width: 1181px) {
   .cv-promises {
     margin: 14px 0 0;
+  }
+}
+
+
+/* =====================================================================
+   PHONE  (<= 900px)
+   ---------------------------------------------------------------------
+   The overflow bug first: .contact-band is a grid, and grid items carry
+   `min-width: auto`, so they cannot shrink below their content's
+   min-content width. One of the panels floors at ~470px, that became the
+   track width, and all three panels then stretched to 470 inside a 390px
+   screen - which is why the form fields and the promise row ran off the
+   right edge. `min-width: 0` lets them shrink to the track.
+===================================================================== */
+
+.ci-chev,
+.cf-ico {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .contact-band > * {
+    min-width: 0;
+  }
+
+  .contact-band {
+    padding: 20px 14px 24px;
+    gap: 18px;
+  }
+
+  /* ---------- heading ---------- */
+
+  .contact-info,
+  .ci-title,
+  .ci-script-gold,
+  .ci-script-green {
+    text-align: center;
+  }
+
+  /* both script lines are flex rows (text + leaf), so text-align alone
+     leaves them pinned left */
+  .ci-script-gold,
+  .ci-script-green {
+    justify-content: center;
+  }
+
+  .ci-title {
+    font-size: clamp(21px, 6.8vw, 32px);
+  }
+
+  /* the mock splits the colour across the two words */
+  .ci-title span {
+    color: #e0a02a;
+  }
+
+  .ci-script-gold {
+    font-size: clamp(12px, 3.7vw, 17px);
+  }
+
+  /* full width, this reads as a divider across the page rather than the
+     short ornament the mock has under the subtitle */
+  .ci-rule {
+    justify-content: center;
+
+    max-width: 190px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ci-intro {
+    max-width: 92%;
+    margin-left: auto;
+    margin-right: auto;
+
+    font-size: clamp(10px, 3.05vw, 13.5px);
+    line-height: 1.55;
+  }
+
+  .ci-script-green {
+    font-size: clamp(11px, 3.3vw, 15px);
+  }
+
+  /* ---------- contact rows become tappable cards ---------- */
+
+  .ci-details {
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .ci-details li {
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    background-color: #fffdf7;
+    border: 1px solid #ece4d3;
+    border-radius: 12px;
+
+    text-align: left;
+  }
+
+  .ci-badge {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .ci-detail-text {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .ci-label {
+    font-size: clamp(9px, 2.7vw, 12px);
+  }
+
+  .ci-value {
+    font-size: clamp(9.5px, 2.85vw, 12.5px);
+    line-height: 1.45;
+  }
+
+  .ci-chev {
+    display: block;
+
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-left: auto;
+
+    fill: none;
+    stroke: #9aa691;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- form ---------- */
+
+  .contact-form-card {
+    padding: 18px 14px 16px;
+  }
+
+  .cf-head {
+    justify-content: center;
+  }
+
+  .cf-sub {
+    text-align: center;
+    font-size: clamp(9.5px, 2.85vw, 12.5px);
+  }
+
+  .cf-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-field {
+    position: relative;
+  }
+
+  /* The mock has no visible labels - the placeholder carries the field
+     name. The label stays in the DOM for screen readers rather than
+     being deleted, which is why this hides it visually instead. */
+  .cf-field > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cf-ico {
+    display: block;
+
+    position: absolute;
+    left: 13px;
+    top: 13px;
+    z-index: 2;
+
+    width: 17px;
+    height: 17px;
+
+    pointer-events: none;
+  }
+
+  .cf-ico svg {
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+    stroke: #7c8873;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cf-field input,
+  .cf-field select,
+  .cf-field textarea {
+    padding-left: 40px;
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+
+  .cf-submit {
+    width: 100%;
+    align-self: stretch;
+    justify-content: center;
+
+    padding: 14px 0;
+  }
+
+  .cf-privacy {
+    justify-content: center;
+    text-align: center;
+
+    font-size: clamp(8.5px, 2.5vw, 11px);
+  }
+
+  /* ---------- photo band + promises ---------- */
+
+  .cv-photo {
+    aspect-ratio: 850 / 470;
+    min-height: 0;
+    border-radius: 12px;
+  }
+
+  /* the mock sets the promise strip below the photo, not lapping over it */
+  .cv-promises {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+
+    margin: 12px 0 0;
+    padding: 14px 4px;
+  }
+
+  .cv-promises li {
+    padding: 0 5px;
+    text-align: center;
+  }
+
+  .cv-promises li:nth-child(2)::after {
+    display: block;
+  }
+
+  .cv-promise-icon {
+    width: clamp(19px, 5.8vw, 30px);
+    height: clamp(19px, 5.8vw, 30px);
+
+    margin: 0 auto 6px;
+  }
+
+  .cv-promise-title {
+    font-size: clamp(6.5px, 1.98vw, 9.5px);
+    line-height: 1.3;
+  }
+
+  .cv-promise-body {
+    font-size: clamp(6px, 1.82vw, 9px);
+    line-height: 1.35;
   }
 }

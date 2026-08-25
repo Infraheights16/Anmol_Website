@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "../styles/Footer.css";
 import { NavLink } from "react-router-dom";
 import logoLight from "../assets/anmol-logo-light.png";
@@ -53,7 +54,36 @@ const IconWhatsapp = () => (
  * renders <Footer /> with no prop is unaffected by the cream styles.
  * variant "cream"          - dark logo on cream. Cart page only.
  */
+/* ---- accordion furniture (phone only; hidden by CSS above 900px) ---- */
+
+const IconLink = () => (
+  <svg className="ft-sec-ic" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M10.2 13.4a4.6 4.6 0 0 0 6.9.5l2-2a4.6 4.6 0 0 0-6.5-6.5l-1.1 1.1" />
+    <path d="M13.8 10.6a4.6 4.6 0 0 0-6.9-.5l-2 2a4.6 4.6 0 0 0 6.5 6.5l1.1-1.1" />
+  </svg>
+);
+
+const IconHelpCircle = () => (
+  <svg className="ft-sec-ic" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9.3" />
+    <path d="M9.7 9.4A2.4 2.4 0 0 1 14.4 10c0 1.7-2.4 2-2.4 3.5" />
+    <path d="M12 17h.01" />
+  </svg>
+);
+
+const Chevron = () => (
+  <svg className="ft-chev" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m6 9.5 6 6 6-6" />
+  </svg>
+);
+
 function Footer({ variant = "dark" }) {
+  /* Phone only: the three link columns collapse to one row each. Above
+     900px the CSS shows every list regardless of this value. */
+  const [open, setOpen] = useState(null);
+  const toggle = (key) => setOpen((cur) => (cur === key ? null : key));
+  const cls = (key, base) => (open === key ? base + " is-open" : base);
+
   const cream = variant === "cream";
   const logo = cream ? logoDark : logoLight;
 
@@ -67,8 +97,19 @@ function Footer({ variant = "dark" }) {
         </div>
 
         {/* ---------- QUICK LINKS ---------- */}
-        <nav className="ft-col">
-          <h4>QUICK LINKS</h4>
+        <nav className={cls("links", "ft-col")}>
+          <h4>
+            <button
+              type="button"
+              className="ft-toggle"
+              onClick={() => toggle("links")}
+              aria-expanded={open === "links"}
+            >
+              <IconLink />
+              QUICK LINKS
+              <Chevron />
+            </button>
+          </h4>
 
           <ul className="ft-list">
             {QUICK_LINKS.map((l) => (
@@ -80,8 +121,19 @@ function Footer({ variant = "dark" }) {
         </nav>
 
         {/* ---------- HELP ---------- */}
-        <div className="ft-col">
-          <h4>HELP</h4>
+        <div className={cls("help", "ft-col")}>
+          <h4>
+            <button
+              type="button"
+              className="ft-toggle"
+              onClick={() => toggle("help")}
+              aria-expanded={open === "help"}
+            >
+              <IconHelpCircle />
+              HELP
+              <Chevron />
+            </button>
+          </h4>
 
           <ul className="ft-list">
             {HELP_LINKS.map((l) => (
@@ -94,8 +146,19 @@ function Footer({ variant = "dark" }) {
         </div>
 
         {/* ---------- GET IN TOUCH ---------- */}
-        <div className="ft-col ft-contact">
-          <h4>GET IN TOUCH</h4>
+        <div className={cls("touch", "ft-col ft-contact")}>
+          <h4>
+            <button
+              type="button"
+              className="ft-toggle"
+              onClick={() => toggle("touch")}
+              aria-expanded={open === "touch"}
+            >
+              <span className="ft-sec-ic"><IconPin /></span>
+              GET IN TOUCH
+              <Chevron />
+            </button>
+          </h4>
 
           <ul className="ft-list">
             <li>

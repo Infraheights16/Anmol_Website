@@ -14,6 +14,10 @@ const navItems = [
     path: "/our-story",
   },
   {
+    name: "OUR PROCESS",
+    path: "/our-process",
+  },
+  {
     name: "OUR PRODUCTS",
     path: "/our-products",
   },

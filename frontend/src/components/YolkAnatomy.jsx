@@ -98,9 +98,9 @@ function YolkAnatomy() {
           <div className="ya-item">
             <h3>STRONG SHELL</h3>
             <p>
-              Naturally strong shell
+              Naturally strong shell{" "}
               <br />
-              that protects the
+              that protects the{" "}
               <br />
               goodness inside.
             </p>
@@ -109,9 +109,9 @@ function YolkAnatomy() {
           <div className="ya-item">
             <h3>THICK ALBUMEN</h3>
             <p>
-              The thick egg white
+              The thick egg white{" "}
               <br />
-              which is a sign of
+              which is a sign of{" "}
               <br />
               freshness.
             </p>
@@ -128,9 +128,9 @@ function YolkAnatomy() {
           <div className="ya-item">
             <h3>RICH YOLK</h3>
             <p>
-              Naturally vibrant yolk
+              Naturally vibrant yolk{" "}
               <br />
-              packed with essential
+              packed with essential{" "}
               <br />
               nutrients.
             </p>
@@ -139,9 +139,9 @@ function YolkAnatomy() {
           <div className="ya-item">
             <h3>FRESHNESS MATTERS</h3>
             <p>
-              From farm to table,
+              From farm to table,{" "}
               <br />
-              we ensure superior
+              we ensure superior{" "}
               <br />
               freshness always.
             </p>
@@ -156,7 +156,7 @@ function YolkAnatomy() {
           <div className="ya-pillar" key={p.label.join(" ")}>
             {p.icon}
             <span>
-              {p.label[0]}
+              {p.label[0]}{" "}
               <br />
               {p.label[1]}
             </span>

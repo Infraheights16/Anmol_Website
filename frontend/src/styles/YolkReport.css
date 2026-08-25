@@ -57,3 +57,32 @@
 
   overflow: hidden;
 }
+
+
+/* =====================================================================
+   PHONE  (<= 900px)
+   ---------------------------------------------------------------------
+   The three screens are fixed at 100vh with `overflow: hidden`, and the
+   container snaps between them. On a phone that clips every band: the
+   anatomy panel alone needs ~880px against roughly 780 of usable height,
+   and mandatory snapping then refuses to rest anywhere in between. The
+   page becomes a normal document scroll and each screen sizes to its
+   own content.
+===================================================================== */
+
+@media (max-width: 900px) {
+  .yolk-page {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h, 96px));
+
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .yolk-first-screen,
+  .yolk-second-screen,
+  .yolk-third-screen {
+    height: auto;
+    overflow: visible;
+  }
+}

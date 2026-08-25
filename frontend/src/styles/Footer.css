@@ -252,3 +252,182 @@
 
 .site-footer--cream .ft-legal { border-top-color: rgba(23, 53, 31, 0.14); }
 .site-footer--cream .ft-legal p { color: rgba(23, 53, 31, 0.6); }
+
+
+/* =====================================================================
+   ACCORDION  (phone only)
+   ---------------------------------------------------------------------
+   Fully expanded, this footer runs ~870px on a 390px screen - roughly a
+   whole screen of footer under every page. On phones the three link
+   columns collapse to one tappable row each, per the client's mock.
+
+   Above 900px .ft-toggle is styled back into a plain heading and every
+   list is forced open, so the `open` state in Footer.jsx has no visible
+   effect on desktop.
+===================================================================== */
+
+.ft-toggle {
+  display: inline;
+
+  margin: 0;
+  padding: 0;
+
+  background: none;
+  border: none;
+
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+
+  cursor: default;
+}
+
+.ft-sec-ic,
+.ft-chev {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .ft-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+
+    padding: 0 0 18px;
+  }
+
+  /* logo and thank-you sit below the collapsed rows in the mock */
+  .ft-brand {
+    order: 5;
+    grid-column: 1 / -1;
+
+    padding: 22px 20px 0;
+  }
+
+  .ft-col {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  }
+
+  .ft-col h4 {
+    margin: 0;
+  }
+
+  .ft-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 15px 20px;
+
+    cursor: pointer;
+  }
+
+  .ft-sec-ic {
+    display: block;
+
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: #e2a72e;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* GET IN TOUCH reuses the shared pin, which is an svg inside the span */
+  span.ft-sec-ic svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ft-chev {
+    display: block;
+
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: #cfd8c6;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform 0.22s ease;
+  }
+
+  .ft-col.is-open .ft-chev {
+    transform: rotate(180deg);
+  }
+
+  /* max-height rather than display, so the list keeps its flex gap */
+  .ft-list {
+    max-height: 0;
+    overflow: hidden;
+
+    padding: 0 20px 0 49px;
+
+    transition: max-height 0.25s ease, padding-bottom 0.25s ease;
+  }
+
+  .ft-col.is-open .ft-list {
+    max-height: 420px;
+    padding-bottom: 16px;
+  }
+
+  /* ---- social row: no chevron, icons inline ---- */
+
+  .ft-social {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 13px 20px;
+  }
+
+  .ft-social { flex-wrap: wrap; }
+
+  /* kept for screen readers, but the row reads as icons in the mock */
+  .ft-social h4 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ft-social-icons {
+    margin: 0;
+  }
+
+  /* .ft-thanks is a child of .ft-social, so it wraps onto its own line
+     here rather than being reordered out of the row */
+  .ft-thanks {
+    flex: 1 1 100%;
+    margin: 10px 0 0;
+  }
+
+  .ft-thanks-swash {
+    flex: 0 0 auto;
+    margin: 4px 0 0;
+  }
+
+  .ft-art {
+    display: block;
+
+    order: 7;
+    grid-column: 1 / -1;
+
+    width: 62%;
+    max-width: 260px;
+    height: auto;
+
+    margin: -46px 16px 0 auto;
+    opacity: 0.55;
+  }
+}

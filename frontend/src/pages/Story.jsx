@@ -2,6 +2,7 @@ import StoryHero from "../components/StoryHero";
 import StoryJourney from "../components/StoryJourney";
 import StoryFarm from "../components/StoryFarm";
 import StoryThanks from "../components/StoryThanks";
+import Footer from "../components/Footer";
 import "../styles/OurStory.css";
 
 function Story() {
@@ -30,6 +31,8 @@ function Story() {
         <StoryThanks />
 
       </section>
+
+      <Footer />
 
     </div>
   );

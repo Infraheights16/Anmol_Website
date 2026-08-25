@@ -1,7 +1,10 @@
+import { useNavigate } from "react-router-dom";
 import "../styles/Hero.css";
 import heroBg from "../assets/New.jpeg";
 
 function Hero() {
+  const navigate = useNavigate();
+
   return (
     <section
       className="hero-container"
@@ -70,8 +73,12 @@ function Hero() {
         </div> */}
 
         <div className="hero-buttons">
-          <button className="btn-primary">SHOP EGGS →</button>
-          <button className="btn-secondary">EXPLORE OUR FARM →</button>
+          <button className="btn-primary" onClick={() => navigate("/our-products")}>
+            SHOP EGGS →
+          </button>
+          <button className="btn-secondary" onClick={() => navigate("/our-story")}>
+            EXPLORE OUR FARM →
+          </button>
         </div>
       </div>
     </section>

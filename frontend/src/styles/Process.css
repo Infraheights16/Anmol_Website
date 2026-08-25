@@ -1,0 +1,735 @@
+/* =====================================================================
+   OUR PROCESS
+   ---------------------------------------------------------------------
+   Built mobile-first and as a normal scrolling page. It deliberately does
+   NOT use the snap model the older pages inherit - that model is what
+   made Our Story and the Yolk Report clip on phones, and there is no
+   reason to take it on for a new page.
+
+   index.css still disables document scrolling above 900px, so on desktop
+   this page supplies its own scroll container, the same way Contact and
+   Cart do.
+===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Kalam:wght@400;700&display=swap');
+
+.process-page {
+  margin-top: var(--nav-h, 96px);
+  background-color: #fdfaf3;
+
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--nav-h, 96px));
+}
+
+@media (min-width: 901px) {
+  .process-page {
+    height: calc(100vh - var(--nav-h, 147px));
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+.process-shell {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+
+  padding: 20px 14px 0;
+}
+
+/* =====================================================================
+   HEADING
+===================================================================== */
+
+.pr-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  margin-bottom: 20px;
+}
+
+.pr-head-text {
+  text-align: center;
+  min-width: 0;
+}
+
+.pr-head h1 {
+  margin: 0;
+
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(24px, 7.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+
+  color: #17351f;
+}
+
+/* decorative olive branches either side of the title */
+.pr-sprig {
+  width: clamp(34px, 11vw, 66px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.pr-sprig-stem {
+  fill: none;
+  stroke: #5b7a30;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.pr-sprig-leaves {
+  fill: #6f8f42;
+}
+
+.pr-sprig-leaves path:nth-child(even) {
+  fill: #85a052;
+}
+
+.pr-sprig-flip {
+  transform: scaleX(-1);
+}
+
+/* gold rule with a diamond in the middle */
+.pr-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  margin: 7px 0 9px;
+
+  color: #c98216;
+}
+
+.pr-rule i {
+  width: clamp(18px, 6vw, 34px);
+  height: 1px;
+
+  background-color: #dcc9a4;
+}
+
+.pr-rule b {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.pr-flourish {
+  width: 20px;
+  height: auto;
+
+  fill: #c9982e;
+}
+
+.pr-flourish-alt { fill: #e2b558; }
+
+.pr-flourish-stem {
+  fill: none;
+  stroke: #c9982e;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.pr-rule-sm i { width: 16px; }
+
+.pr-head p {
+  margin: 0;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10.5px, 3vw, 14px);
+  line-height: 1.55;
+
+  color: #5f6b5c;
+}
+
+/* =====================================================================
+   STEPS
+   Each row: number, photo, icon, copy, chevron. The dotted spine runs
+   behind the numbers via a pseudo-element on the list.
+===================================================================== */
+
+.pr-steps {
+  position: relative;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* the vertical dotted connector linking the numbers */
+.pr-steps::before {
+  content: "";
+
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 15px;
+
+  border-left: 2px dashed #dcd2bd;
+  z-index: 0;
+}
+
+.pr-step {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: 30px auto auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 8px 10px 0;
+
+  background-color: #fffdf8;
+  border: 1px solid #ece5d6;
+  border-radius: 12px;
+
+  box-shadow: 0 2px 10px rgba(40, 35, 25, 0.04);
+}
+
+/* number badge sits ON the dotted spine, so it needs the page background
+   behind it rather than the card's */
+.pr-num {
+  width: 30px;
+  height: 30px;
+
+  margin-left: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background-color: #17351f;
+
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+
+  color: #ffffff;
+}
+
+.pr-photo {
+  width: clamp(44px, 13vw, 66px);
+  height: clamp(44px, 13vw, 66px);
+
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+
+  display: block;
+}
+
+.pr-photo img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+}
+
+.pr-icon {
+  width: clamp(30px, 8.5vw, 44px);
+  height: clamp(30px, 8.5vw, 44px);
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid #e2d8bf;
+  border-radius: 50%;
+}
+
+.pr-icon svg {
+  width: 52%;
+  height: 52%;
+
+  fill: none;
+  stroke: #17351f;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.pr-copy strong {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(10px, 2.9vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+
+  color: #17351f;
+}
+
+.pr-copy span {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(8.5px, 2.4vw, 12px);
+  line-height: 1.45;
+
+  color: #77776a;
+}
+
+/* on phones this is a plain row chevron; the shaft is desktop-only */
+.pr-arrow-shaft { display: none; }
+
+.pr-chevron {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: #d9a94a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =====================================================================
+   CLOSING BAND
+===================================================================== */
+
+.pr-closing {
+  position: relative;
+  overflow: hidden;
+
+  padding: 34px 16px 30px;
+
+  display: flex;
+  justify-content: center;
+}
+
+.pr-closing-bg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ---------------------------------------------------------------------
+   CURVE + HEART
+   The heart badge and (on desktop) the dashed arc that links the step row
+   to the closing band. They sit in one wrapper between the two, so the
+   heart is positioned relative to the arc rather than guessed at from
+   inside the closing section.
+--------------------------------------------------------------------- */
+
+.pr-curve-wrap {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  justify-content: center;
+
+  /* the badge straddles the top edge of the closing band */
+  margin: 18px 0 -17px;
+}
+
+/* the arc itself is desktop-only scaffolding */
+.pr-curve { display: none; }
+
+.pr-heart {
+  width: 34px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background-color: #17351f;
+}
+
+.pr-heart svg {
+  width: 17px;
+  height: 17px;
+
+  fill: #ffffff;
+  stroke: none;
+}
+
+.pr-closing-card {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 480px;
+
+  margin-top: 16px;
+  padding: 22px 18px 20px;
+
+  background-color: #fffdf6;
+  border-radius: 14px;
+
+  box-shadow: 0 10px 34px rgba(20, 30, 18, 0.22);
+
+  text-align: center;
+}
+
+.pr-closing-card h2 {
+  margin: 0;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(15px, 4.4vw, 23px);
+  font-weight: 700;
+  line-height: 1.4;
+
+  color: #17351f;
+}
+
+.pr-script-leaf {
+  font-size: 0.78em;
+  margin-left: 4px;
+}
+
+.pr-closing-card p {
+  margin: 10px 0 0;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10px, 2.8vw, 13px);
+  line-height: 1.6;
+
+  color: #5f6b5c;
+}
+
+.pr-script {
+  font-family: "Kalam", cursive !important;
+  font-size: clamp(12px, 3.6vw, 17px) !important;
+  color: #d9a02b !important;
+
+  margin-top: 14px !important;
+}
+
+/* =====================================================================
+   DESKTOP
+   Same single column, just roomier - the step list reads as a timeline
+   and does not benefit from becoming a grid.
+===================================================================== */
+
+@media (min-width: 901px) {
+  .process-shell { padding: 34px 20px 40px; }
+
+  .pr-head {
+    gap: clamp(14px, 3vw, 46px);
+    margin-bottom: 30px;
+  }
+
+  .pr-head h1 { font-size: clamp(34px, 3.8vw, 56px); }
+
+  .pr-head p { font-size: clamp(13px, 1.2vw, 17px); }
+
+  .pr-sprig {
+    width: clamp(48px, 5.8vw, 88px);
+
+    /* .pr-head centres on the whole block, which includes the tall h1;
+       this drops the branches to the divider line where the mock has them */
+    margin-top: 34px;
+  }
+
+  /* the divider stretches to the width of the subtitle beneath it */
+  .pr-head .pr-rule {
+    width: 100%;
+    gap: 13px;
+    margin: 12px 0 12px;
+  }
+
+  .pr-head .pr-rule i {
+    flex: 1 1 auto;
+    width: auto;
+    height: 1.5px;
+
+    background-color: #cbb27c;
+  }
+
+  .pr-head .pr-flourish { width: 24px; }
+
+  .pr-steps { gap: 14px; }
+
+  .pr-steps::before { left: 21px; }
+
+  .pr-step {
+    grid-template-columns: 42px auto auto 1fr auto;
+    gap: 16px;
+    padding: 14px 16px 14px 0;
+  }
+
+  .pr-num { width: 42px; height: 42px; font-size: 13px; }
+
+  .pr-chevron { width: 19px; height: 19px; }
+
+  .pr-closing { padding: 54px 20px 50px; }
+  .pr-closing-card { padding: 30px 34px 28px; }
+}
+
+/* =====================================================================
+   DESKTOP LAYOUT
+   ---------------------------------------------------------------------
+   A completely different arrangement from mobile: the six steps become a
+   single near-full-width row of cards - number badge straddling the card's
+   top edge, a portrait photo, the circular icon centred on the photo's
+   bottom edge, copy beneath, gold arrows sitting in the gaps. Below the
+   row a dashed arc dips to the heart badge and rises again.
+
+   Only the CSS changes; the JSX is identical at both sizes. That is the
+   whole point of the flex reorder - one DOM, two layouts.
+===================================================================== */
+
+@media (min-width: 901px) {
+  .process-shell {
+    max-width: 1560px;
+    padding: 22px 2% 0;
+  }
+
+  /* ---- the row ---- */
+
+  .pr-steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px;
+
+    /* room above the cards for the number badges */
+    padding-top: 22px;
+    overflow: visible;
+  }
+
+  /* the vertical dotted spine is a mobile device */
+  .pr-steps::before {
+    display: none;
+  }
+
+  .pr-step {
+    position: relative;
+    overflow: visible;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 0 0 18px;
+    gap: 0;
+
+    background-color: #fffdf8;
+    border: 1px solid #ede6d8;
+    border-radius: 13px;
+
+    box-shadow: 0 4px 16px rgba(40, 35, 25, 0.05);
+  }
+
+  /* number badge straddles the top edge, mostly outside the card */
+  .pr-num {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+
+    width: 36px;
+    height: 36px;
+
+    font-size: 12px;
+
+    border: 3px solid #fdfaf3;
+    box-sizing: content-box;
+  }
+
+  /* the photo becomes the card header. aspect-ratio rather than a fixed
+     height, so it stays the mock's portrait 4:5 at every screen width */
+  .pr-photo {
+    order: 1;
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    max-height: 320px;
+
+    border-radius: 12px 12px 0 0;
+  }
+
+  /* The icon stays in normal flow and is pulled up by half its height, so
+     it always lands centred on the photo's bottom edge. Absolute offsets
+     would have to be re-tuned every time the photo height changed. */
+  .pr-step {
+    /* one source of truth for the icon size, because the negative margin
+       that lifts it onto the photo edge has to be exactly half of it */
+    --pr-icon: clamp(52px, 5.4vw, 82px);
+  }
+
+  .pr-icon {
+    order: 2;
+    position: relative;
+    z-index: 3;
+
+    width: var(--pr-icon);
+    height: var(--pr-icon);
+
+    margin: calc(var(--pr-icon) / -2) auto 0;
+
+    background-color: #fffdf8;
+    border-color: #e8e0cf;
+    box-shadow: 0 3px 10px rgba(40, 35, 25, 0.12);
+  }
+
+  .pr-icon svg {
+    width: 52%;
+    height: 52%;
+  }
+
+  .pr-copy {
+    order: 3;
+
+    align-items: center;
+    text-align: center;
+
+    padding: 14px 15px 0;
+    gap: 8px;
+  }
+
+  .pr-copy strong {
+    font-size: clamp(11px, 0.95vw, 15px);
+    letter-spacing: 0.5px;
+  }
+
+  .pr-copy span {
+    font-size: clamp(9.5px, 0.8vw, 12.5px);
+    line-height: 1.55;
+  }
+
+  /* the chevron becomes the gold arrow in the gap between two cards,
+     level with the middle of the photos */
+  .pr-chevron {
+    position: absolute;
+    top: 33%;
+    right: -22px;
+    transform: translateY(-50%);
+    z-index: 4;
+
+    width: 22px;
+    height: 22px;
+
+    stroke: #ef9c1f;
+    stroke-width: 3.1;
+  }
+
+  /* the shaft turns the row chevron into a between-cards arrow */
+  .pr-arrow-shaft { display: inline; }
+
+  .pr-step:last-child .pr-chevron {
+    display: none;
+  }
+
+  /* ---- the dashed arc and the heart at its lowest point ---- */
+
+  .pr-curve-wrap {
+    display: block;
+    margin: 6px 0 0;
+  }
+
+  .pr-curve {
+    display: block;
+
+    width: 100%;
+    height: 64px;
+
+    fill: none;
+    stroke: #cdc2a9;
+    stroke-width: 1.7;
+    stroke-dasharray: 5 8;
+    stroke-linecap: round;
+  }
+
+  /* -14px so the badge just bites into the top of the farm band, the way
+     the mock has it, instead of resting exactly on the seam */
+  .pr-heart {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+
+    width: 56px;
+    height: 56px;
+  }
+
+  .pr-heart svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  /* ---- closing band ---- */
+
+  /* .process-page is a fixed-height flex column here, so its children are
+     shrinkable by default - which squashed the closing band and clipped
+     the card inside it. Pin every section to its natural height instead. */
+  .process-page > * {
+    flex: 0 0 auto;
+  }
+
+  .pr-closing {
+    padding: 14px 20px 32px;
+  }
+
+  .pr-closing-card {
+    max-width: 545px;
+
+    margin-top: 0;
+    padding: 18px 38px 16px;
+  }
+
+  /* the headline fits on one line at this width */
+  .pr-br {
+    display: none;
+  }
+
+  /* =====================================================================
+     SNAP SCROLL
+     Two rest positions, and the card row is deliberately visible in both:
+
+       position 1 - page top: heading, subtitle and the six cards
+       position 2 - the card row pinned to the top, then the arc, the
+                    closing band and the footer below it
+
+     `proximity` rather than `mandatory`: everything below the cards is
+     taller than one screen, and mandatory snapping refuses to rest inside
+     an oversized section - which is exactly what made content unreachable
+     on the homepage and Our Story. Proximity still snaps to both positions
+     but never traps the footer.
+  ===================================================================== */
+
+  .process-page {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+  }
+
+  .pr-head {
+    scroll-snap-align: start;
+    scroll-margin-top: 26px;
+  }
+
+  .pr-steps {
+    scroll-snap-align: start;
+    scroll-margin-top: 16px;
+  }
+
+}

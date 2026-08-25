@@ -1,0 +1,176 @@
+/* =====================================================================
+   SCAN. TRACE. TRUST.
+   Dark green panel, QR on the left, a CSS-drawn phone on the right.
+===================================================================== */
+
+.scan-trace {
+  position: relative;
+  overflow: hidden;
+
+  background-color: #17351f;
+}
+
+/* Photo sits behind everything at low opacity so the panel is not flat. */
+.st-bg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  opacity: 0.18;
+}
+
+.st-inner {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+
+  padding: 20px 16px;
+}
+
+.st-copy h2 {
+  margin: 0 0 8px;
+
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(15px, 4.6vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+
+  color: #ffffff;
+}
+
+.st-copy p {
+  margin: 0 0 14px;
+  max-width: 30ch;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10px, 2.9vw, 14px);
+  line-height: 1.5;
+
+  color: #cfd8cc;
+}
+
+.st-qr {
+  width: clamp(78px, 23vw, 130px);
+
+  padding: 6px;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.st-qr img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- CSS phone ---------- */
+
+.st-phone {
+  position: relative;
+
+  width: clamp(96px, 27vw, 168px);
+  aspect-ratio: 9 / 17;
+
+  padding: 8px 7px;
+
+  background-color: #fffdf8;
+  border: 3px solid #0e2413;
+  border-radius: 16px;
+
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.st-phone-notch {
+  width: 30%;
+  height: 4px;
+
+  margin: 0 auto 6px;
+
+  background-color: #0e2413;
+  border-radius: 3px;
+}
+
+.st-phone-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.st-phone-brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(6.5px, 1.9vw, 10px);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+
+  color: #17351f;
+}
+
+.st-phone-mark {
+  width: 8px;
+  height: 10px;
+
+  background-color: #e59a16;
+  border-radius: 50% 50% 45% 45%;
+}
+
+.st-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.st-rows li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 4px 5px;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(5.5px, 1.7vw, 9px);
+  font-weight: 600;
+
+  color: #2f4a34;
+
+  background-color: #f4f0e4;
+  border-radius: 4px;
+}
+
+.st-tick {
+  width: clamp(7px, 2vw, 11px);
+  height: clamp(7px, 2vw, 11px);
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: #4a7a45;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 901px) {
+  .st-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 46px 3%;
+    gap: 40px;
+  }
+
+  .st-copy p { margin-bottom: 20px; }
+}

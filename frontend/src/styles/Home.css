@@ -420,3 +420,27 @@
 .page-scroll {
   scroll-padding-top: 0;
 }
+
+/* =====================================================================
+   MOBILE-ONLY SECTIONS
+   ---------------------------------------------------------------------
+   Benefits, the yolk banner, stats, pick-your-pack and scan/trace come
+   from the client's mobile design. Desktop still runs the three-screen
+   snap model, which these would break, so they are hidden there.
+
+   `display: none` means they contribute no height on desktop, so
+   .second-screen's careful one-screen fit is untouched.
+
+   When desktop adopts the same content, delete this rule and retire the
+   snap model - do not try to run both.
+===================================================================== */
+
+.home-mobile-only {
+  display: block;
+}
+
+@media (min-width: 901px) {
+  .home-mobile-only {
+    display: none;
+  }
+}

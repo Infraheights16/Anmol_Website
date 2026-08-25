@@ -142,3 +142,56 @@
 
   color: #343b35;
 }
+/* =====================================================================
+   MOBILE
+   The mock keeps all five milestones on one row at phone width, so the
+   columns shrink rather than stack - five stacked milestones would cost
+   five screens of scroll for five short facts.
+
+   At 390px each column is roughly 70px, so the circles, years and captions
+   all step down, and the dashed connector is re-anchored to match the
+   smaller circles.
+===================================================================== */
+
+@media (max-width: 900px) {
+  .story-journey {
+    height: auto;
+    padding: 16px 3% 18px;
+    overflow: visible;
+  }
+
+  .journey-heading h2 {
+    font-size: clamp(13px, 3.8vw, 18px);
+  }
+
+  .journey-icon {
+    width: clamp(38px, 11vw, 56px);
+    height: clamp(38px, 11vw, 56px);
+    margin-bottom: 3px;
+  }
+
+  .journey-icon svg {
+    width: 58%;
+    height: 58%;
+  }
+
+  /* The connector was pinned at 95px, which is below the circles once they
+     shrink. Half the circle height plus the heading block keeps it centred. */
+  .journey-line {
+    top: calc(38px + clamp(19px, 5.5vw, 28px));
+    left: 12%;
+    right: 12%;
+  }
+
+  .journey-item h3 {
+    margin: 2px 0 3px;
+    font-size: clamp(10px, 2.9vw, 14px);
+  }
+
+  .journey-item p {
+    max-width: none;
+    padding: 0 2px;
+    font-size: clamp(7px, 2.1vw, 10px);
+    line-height: 1.3;
+  }
+}

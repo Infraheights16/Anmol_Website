@@ -1,0 +1,143 @@
+/* =====================================================================
+   PICK YOUR PACK  —  three pack cards straight from data/products.js
+   Cards are a 3-up grid even on a phone, as in the mock; they narrow
+   rather than stack, which keeps the comparison side by side.
+===================================================================== */
+
+.pick-your-pack {
+  padding: 22px 12px 26px;
+  background-color: #fdfbf4;
+}
+
+.pyp-heading {
+  margin: 0 0 16px;
+
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(14px, 4.2vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+
+  color: #17351f;
+  text-align: center;
+}
+
+.pyp-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+
+  max-width: 1300px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.pyp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  padding: 10px 7px 12px;
+
+  background-color: #fffdf7;
+  border: 1px solid #ece5d6;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.pyp-media {
+  width: 100%;
+  height: clamp(56px, 17vw, 130px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 4px;
+}
+
+.pyp-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.pyp-name {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(9px, 2.6vw, 14px);
+  font-weight: 800;
+  line-height: 1.2;
+
+  color: #17351f;
+}
+
+.pyp-count {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(8px, 2.2vw, 12px);
+  font-weight: 700;
+
+  color: #55554c;
+}
+
+.pyp-pitch {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(7.5px, 2vw, 11px);
+  line-height: 1.35;
+
+  color: #8a8778;
+  min-height: 2.7em;
+}
+
+.pyp-buy {
+  width: 100%;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  margin-top: 4px;
+  padding: 8px 6px;
+
+  font-family: system-ui, sans-serif;
+  font-size: clamp(8px, 2.2vw, 11.5px);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+
+  color: #ffffff;
+  background-color: #17351f;
+
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pyp-buy:hover:not(:disabled) { background-color: #235030; }
+
+.pyp-buy:disabled {
+  background-color: #9a9a8e;
+  cursor: not-allowed;
+}
+
+.pyp-cart {
+  width: 12px;
+  height: 12px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 901px) {
+  .pick-your-pack { padding: 40px 3% 46px; }
+  .pyp-grid { gap: 22px; }
+  .pyp-card { padding: 20px 16px 22px; gap: 6px; }
+  .pyp-buy { padding: 12px 10px; margin-top: 10px; }
+}

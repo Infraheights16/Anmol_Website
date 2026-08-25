@@ -151,3 +151,76 @@
   }
 
 }
+
+
+/* =====================================================================
+   PHONE  (<= 900px)
+   Supersedes the 700px block above, which faded the photo to 28% behind
+   the copy. That was a workaround for the real problem: the art is
+   pinned right at a fixed 1012:818 ratio, so in a tall narrow box it
+   renders ~870px wide and swallows the whole screen. Here it fills the
+   band and keeps the mock's photo-right / copy-left split.
+===================================================================== */
+
+@media (max-width: 900px) {
+  .yolk-hero {
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+    aspect-ratio: 31 / 20;
+  }
+
+  .yolk-hero-art {
+    inset: 0;
+
+    width: 100%;
+    aspect-ratio: auto;
+    opacity: 1;
+
+    background-position: 78% center;
+
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.08) 38%,
+      rgba(0, 0, 0, 0.8) 60%,
+      rgba(0, 0, 0, 1) 72%
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.08) 38%,
+      rgba(0, 0, 0, 0.8) 60%,
+      rgba(0, 0, 0, 1) 72%
+    );
+  }
+
+  .yolk-hero-copy {
+    left: 6%;
+    max-width: 53%;
+  }
+
+  .yolk-hero-copy h1 {
+    font-size: clamp(24px, 7.6vw, 42px);
+    line-height: 0.98;
+  }
+
+  .yolk-hero-script {
+    margin: 8px 0 0;
+    font-size: clamp(13px, 4.2vw, 23px);
+  }
+
+  .yolk-rule {
+    margin: 9px 0 8px;
+    gap: 7px;
+    max-width: 100%;
+  }
+
+  .yolk-rule-leaf { width: 14px; height: 14px; }
+
+  .yolk-hero-text {
+    font-size: clamp(9px, 2.85vw, 13px);
+    line-height: 1.6;
+  }
+}

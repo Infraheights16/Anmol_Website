@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import Footer from "../components/Footer";
 import promoImage from "../assets/EggPic.png";
@@ -118,6 +118,7 @@ const BENEFITS = [
 /* ==================================================================== */
 
 function Cart() {
+  const navigate = useNavigate();
   const { items, subtotal, updateQuantity, removeItem } = useCart();
 
   const [coupon, setCoupon] = useState("");
@@ -351,8 +352,9 @@ function Cart() {
                   type="button"
                   className="cs-checkout"
                   onClick={() => {
-                    /* TODO(backend): Phase 3 - address, pincode check, payment. */
-                    flash("Checkout is not connected yet.");
+                    /* The checkout page exists but cannot take an order yet -
+                       it says so on the page. See Checkout.jsx. */
+                    navigate("/checkout");
                   }}
                 >
                   PROCEED TO CHECKOUT &rarr;

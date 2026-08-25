@@ -93,3 +93,100 @@
 
   color: #303830;
 }
+/* =====================================================================
+   MOBILE
+   The hero is a full-bleed photo with an absolutely-positioned text
+   overlay, sized by `height: 100%`. Once the page stops pinning heights
+   that collapses to nothing, so the hero needs a height of its own and
+   the overlay has to come back into normal flow.
+===================================================================== */
+
+/* `object-fit: inherit` resolves to `fill` - the parent never sets it -
+   which stretches the photo instead of cropping it. */
+.story-hero-image {
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .story-hero {
+    height: auto;
+    min-height: 430px;
+
+    display: flex;
+    align-items: center;
+  }
+
+  /* Anchor the photo to its right so the family stays in frame while the
+     copy sits over the paler left side. */
+  .story-hero-image {
+    object-position: 72% center;
+  }
+
+  /* A scrim under the text: at 390px the copy overlaps parts of the photo
+     that are too busy to read against. */
+  .story-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+      to right,
+      rgba(253, 250, 243, 0.96) 0%,
+      rgba(253, 250, 243, 0.9) 42%,
+      rgba(253, 250, 243, 0.45) 72%,
+      rgba(253, 250, 243, 0) 100%
+    );
+  }
+
+  .story-overlay {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+
+    width: auto;
+    max-width: 74%;
+
+    padding: 26px 18px;
+  }
+
+  .story-subtitle {
+    margin-bottom: 10px;
+    font-size: 24px;
+  }
+
+  .story-overlay h1 {
+    font-size: clamp(26px, 8vw, 40px);
+    line-height: 1.08;
+  }
+
+  .story-description {
+    margin-top: 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 420px) {
+  .story-overlay { max-width: 82%; padding: 22px 15px; }
+  .story-description { font-size: 12px; }
+}
+
+/* "TO YOUR FAMILY." was overrunning the right edge at 390px: 8vw gives
+   ~31px, and 15 characters of Poppins 800 at that size needs ~285px
+   against a 252px column. Scale the headline to the column instead. */
+@media (max-width: 900px) {
+  .story-overlay {
+    max-width: 80%;
+    padding: 24px 16px;
+  }
+
+  .story-overlay h1 {
+    font-size: clamp(20px, 6.3vw, 38px);
+  }
+
+  .story-subtitle {
+    font-size: clamp(18px, 5.6vw, 30px);
+  }
+}

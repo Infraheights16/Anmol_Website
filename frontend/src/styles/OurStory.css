@@ -104,3 +104,66 @@
 .story-third-screen .thanks-strip {
   margin-top: auto;
 }
+
+/* =====================================================================
+   MOBILE / TABLET
+   ---------------------------------------------------------------------
+   This file previously had NO media queries at all. The page shell and
+   all three screens were pinned to `height: calc(100vh - var(--nav-h))`
+   with `overflow: hidden` and `scroll-snap-type: y mandatory` at EVERY
+   width - so on a phone, where each section is two to three screens of
+   content, everything past the first viewport was clipped and could not
+   be reached.
+
+   Neither existing escape hatch reached this page: `page.css` targets
+   `.snap-page` (this page uses `.story-page`), and the `index.css` rule
+   below 900px cannot help while the page keeps its own fixed height.
+
+   Below 900px the page now flows normally and every section takes its
+   natural height.
+===================================================================== */
+
+@media (max-width: 900px) {
+  .story-page {
+    height: auto;
+    min-height: 0;
+
+    margin-top: var(--nav-h, 96px);
+
+    overflow-y: visible;
+    scroll-snap-type: none;
+  }
+
+  .story-first-screen,
+  .story-second-screen,
+  .story-third-screen {
+    height: auto;
+    min-height: 0;
+
+    overflow: visible;
+    scroll-snap-align: none;
+  }
+
+  /* The hero was `flex: 1 1 auto` so it could absorb leftover height in a
+     fixed-height screen. With no fixed height to absorb, it must size to
+     its own content instead. */
+  .story-first-screen .story-hero {
+    flex: 0 0 auto;
+  }
+
+  .story-second-screen .story-farm,
+  .story-third-screen .story-thanks {
+    height: auto;
+  }
+
+  /* Screen 3's desktop tuning assumed a full viewport to fill. */
+  .story-third-screen .thanks-heading { padding-top: 24px; }
+
+  .story-third-screen .thanks-cards {
+    max-height: none;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .story-third-screen .thanks-strip { margin-top: 18px; }
+}

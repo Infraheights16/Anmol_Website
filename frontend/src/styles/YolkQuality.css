@@ -257,3 +257,125 @@
   object-fit: contain;
   display: block;
 }
+
+
+/* =====================================================================
+   PHONE  (<= 900px)
+   The 700px block above wrapped the flow two-per-row and dropped the
+   arrows. The mock keeps all five in one row with the arrows, and puts
+   the photo and its note side by side rather than stacked.
+===================================================================== */
+
+@media (max-width: 900px) {
+  .yolk-quality {
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    padding: 12px 11px 14px;
+  }
+
+  /* ---- five steps in one row ---- */
+
+  .yq-panel {
+    padding: 14px 10px 16px;
+    border-radius: 14px;
+  }
+
+  .yq-title {
+    margin: 0 0 13px;
+
+    font-size: clamp(10.5px, 3.3vw, 15px);
+    text-align: center;
+  }
+
+  .yq-flow {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .yq-step-wrap { flex: 1 1 0; }
+
+  .yq-step-icon {
+    height: clamp(32px, 9.6vw, 52px);
+    margin-bottom: 6px;
+  }
+
+  .yq-arrow {
+    display: block;
+
+    width: clamp(9px, 2.8vw, 18px);
+    height: clamp(32px, 9.6vw, 52px);
+  }
+
+  .yq-step h3 {
+    margin: 0 0 3px;
+    font-size: clamp(6.5px, 2vw, 9.5px);
+    letter-spacing: 0.1px;
+  }
+
+  .yq-step p {
+    font-size: clamp(6px, 1.82vw, 9px);
+    line-height: 1.35;
+  }
+
+  /* ---- photo beside its note, not behind it ---- */
+
+  .yq-photo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-height: 0;
+    padding: 10px;
+    overflow: visible;
+
+    background-color: #f8f1e4;
+    border: 1px solid #efe5d0;
+    border-radius: 14px;
+  }
+
+  .yq-photo img {
+    flex: 0 0 auto;
+
+    width: 44%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+
+    border-radius: 10px;
+  }
+
+  .yq-note {
+    position: static;
+    transform: none;
+
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: none;
+    box-shadow: none;
+  }
+
+  .yq-note h3 {
+    margin: 0 0 6px;
+    font-size: clamp(9.5px, 2.9vw, 13px);
+    line-height: 1.3;
+  }
+
+  .yq-note p {
+    font-size: clamp(8px, 2.4vw, 11px);
+    line-height: 1.55;
+  }
+
+  .yq-note-leaf {
+    width: 14px;
+    height: 14px;
+    margin-top: 6px;
+  }
+
+  /* the headline fits on one line at this size */
+  .yq-br { display: none; }
+}

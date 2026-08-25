@@ -1,5 +1,7 @@
 import { Fragment } from "react";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import Footer from "../components/Footer";
 import { packs } from "../data/products";
 import "../styles/Products.css";
 
@@ -12,11 +14,19 @@ import heroImage from "../assets/OurProductMain.png";
 import packShot from "../assets/Twelve.png";
 import basketShot from "../assets/EggPic.png";
 import yolkBowlShot from "../assets/YolkReportEgg.png";
-import cookedShot from "../assets/YolkHalf.png";
-import servedShot from "../assets/FinalOml.png";
+import pureShot from "../assets/YolkHalf.png";
+import cookedShot from "../assets/FinalOml.png";
+import servedShot from "../assets/OmletteYolk.png";
 import basketImage from "../assets/OurProductFooter.png";
 
 /* ---------------- icons ---------------- */
+
+const IconLeafPure = () => (
+  <svg viewBox="0 0 24 24" className="pp-step-glyph" aria-hidden="true">
+    <path d="M20 4C12 4 5 7.2 5 13.4A5.6 5.6 0 0 0 10.6 19C16.8 19 20 11.6 20 4Z" />
+    <path d="M4.5 20.5c2.4-4.3 6-7.9 10.7-10.4" />
+  </svg>
+);
 
 const IconSunField = () => (
   <svg viewBox="0 0 48 48" className="pp-icon">
@@ -121,11 +131,12 @@ const ArrowCurve = () => (
 );
 
 const PLATE_STEPS = [
-  { icon: <IconBox />,     title: ["CAREFULLY", "PACKED"],   image: packShot,     alt: "Anmol egg pack" },
-  { icon: <IconVan />,     title: ["FRESHLY", "DELIVERED"],  image: basketShot,   alt: "Basket of fresh eggs" },
-  { icon: <IconCracked />, title: ["CRACKED", "WITH CARE"],  image: yolkBowlShot, alt: "Fresh yolk in a bowl" },
-  { icon: <IconPan />,     title: ["COOKED", "TO PERFECTION"], image: cookedShot, alt: "Cooked egg" },
-  { icon: <IconServe />,   title: ["SERVED", "WITH LOVE"],   image: servedShot,   alt: "Plated egg breakfast" },
+  { icon: <IconBox />,     title: ["CAREFULLY", "PACKED"],        image: packShot,     alt: "Anmol egg pack" },
+  { icon: <IconVan />,     title: ["FRESHLY", "DELIVERED"],       image: basketShot,   alt: "Basket of fresh eggs" },
+  { icon: <IconCracked />, title: ["CRACKED", "WITH CARE"],       image: yolkBowlShot, alt: "Fresh yolk in a bowl" },
+  { icon: <IconLeafPure />,title: ["PURE & NATURAL", "GOODNESS"], image: pureShot,     alt: "Bright natural yolk" },
+  { icon: <IconPan />,     title: ["COOKED", "TO PERFECTION"],    image: cookedShot,   alt: "Eggs cooking in a pan" },
+  { icon: <IconServe />,   title: ["SERVE HEALTH,", "SHARE HAPPINESS"], image: servedShot, alt: "Plated egg breakfast" },
 ];
 
 const TRUST = [
@@ -164,6 +175,7 @@ const PROMISES = [
 ];
 
 function Products() {
+  const navigate = useNavigate();
   const { addItem } = useCart();
 
   return (
@@ -208,11 +220,22 @@ function Products() {
             <br />
             can trust, every single day.
           </p>
+
+          {/* phone-only: the mock puts a BUY ANMOL button under the hero
+              copy. Hidden above 900px so the desktop hero is unchanged. */}
+          <button className="pp-hero-cta" onClick={() => navigate("/cart")}>
+            BUY ANMOL
+            <CartIcon />
+          </button>
         </div>
 
       </section>
 
       {/* ================= 3 PACKS ================= */}
+
+      {/* phone-only heading; on desktop the packs need no label */}
+      <h2 className="pp-packs-head">CHOOSE YOUR PACK</h2>
+
       <section className="pp-packs">
         {packs.map((pack) => (
           <article className="pp-pack" key={pack.id}>
@@ -225,6 +248,9 @@ function Products() {
             <div className="pp-pack-media">
               <img src={pack.image} alt={`Anmol ${pack.packLabel} pack`} />
             </div>
+
+            {/* phone-only: the mock shows a price on each card */}
+            <p className="pp-pack-price">&#8377;{pack.price}.00</p>
 
             <button
               className="pp-buy"
@@ -356,6 +382,8 @@ function Products() {
       </section>
 
       </section>
+
+      <Footer />
 
     </main>
   );

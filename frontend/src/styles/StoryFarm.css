@@ -309,3 +309,91 @@
     display: none;
   }
 }
+
+/* =====================================================================
+   MOBILE
+   Desktop lays this out as a 2x2 quad: photo | pride-text, promise | basket.
+   That cannot survive 390px, so it becomes a single column in the order
+   the mock shows: the five-icon strip, then the promise list beside the
+   basket photo.
+===================================================================== */
+
+/* `object-fit: inherit` resolves to `fill`, stretching both photos. */
+.farm-cell-photo img,
+.farm-cell-basket img {
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .story-farm {
+    display: flex;
+    flex-direction: column;
+
+    height: auto;
+    min-height: 0;
+  }
+
+  /* The wide landscape photo earns its space on desktop; on a phone it is
+     a 200px band between two blocks of content. */
+  .farm-cell-photo {
+    display: none;
+  }
+
+  .farm-cell-pride {
+    padding: 22px 16px 18px;
+  }
+
+  .farm-pride-title {
+    font-size: clamp(18px, 5.4vw, 26px);
+  }
+
+  .farm-pride-text {
+    margin-bottom: 20px;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* Five columns retained, per the mock - they shrink instead of stacking. */
+  .farm-features {
+    gap: 0;
+  }
+
+  .farm-feature {
+    padding: 0 5px;
+  }
+
+  .farm-feature-svg {
+    width: clamp(24px, 7vw, 40px);
+    height: clamp(24px, 7vw, 40px);
+  }
+
+  .farm-feature-icon {
+    margin-bottom: 8px;
+  }
+
+  .farm-feature h3 {
+    margin-bottom: 5px;
+    font-size: clamp(8px, 2.3vw, 12px);
+    line-height: 1.25;
+  }
+
+  .farm-feature p {
+    font-size: clamp(7px, 2vw, 10.5px);
+    line-height: 1.4;
+  }
+
+  /* Promise list and the basket sit side by side, as in the mock. */
+  .farm-cell-promise {
+    padding: 20px 14px;
+  }
+
+  .farm-cell-basket {
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 380px) {
+  .farm-feature { padding: 0 3px; }
+  .farm-feature h3 { font-size: 7.5px; }
+  .farm-feature p { font-size: 6.5px; }
+}

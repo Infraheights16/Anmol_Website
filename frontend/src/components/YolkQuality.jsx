@@ -64,8 +64,8 @@ function YolkQuality() {
 
         <aside className="yq-note">
           <h3>
-            GOODNESS YOU
-            <br />
+            GOODNESS YOU{" "}
+            <br className="yq-br" />
             CAN SEE
           </h3>
 
