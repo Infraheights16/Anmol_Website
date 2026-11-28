@@ -34,3 +34,8 @@ Thumbs.db
 logs
 *.log
 npm-debug.log*
+
+# client/design documents - shared outside the repo, never committed
+*.docx
+*.xlsx
+*.pdf

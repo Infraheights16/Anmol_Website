@@ -18,4 +18,11 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // Edge functions run on Netlify's Deno runtime, which provides `Netlify`.
+    files: ['netlify/edge-functions/**/*.js'],
+    languageOptions: {
+      globals: { ...globals.browser, Netlify: 'readonly' },
+    },
+  },
 ])
