@@ -1,6 +1,7 @@
 // A message sent from the website's Contact form.
 
 const mongoose = require("mongoose");
+const validator = require("validator"); // Day 7: npm install validator
 
 // Must match the SUBJECTS list in frontend/src/pages/Contact.jsx.
 // The backend checks it too, because anyone can send any text with Postman.
@@ -37,9 +38,13 @@ const enquirySchema = new mongoose.Schema(
     phone: {
       type: String,
       required: [true, "Please enter your phone number"],
-      set: normalisePhone, // runs BEFORE validation, on every assignment
-      // Indian mobile: 10 digits starting with 6, 7, 8 or 9
-      match: [/^[6-9]\d{9}$/, "Please enter a valid 10-digit mobile number"],
+      set: normalisePhone, // sanitizer: runs BEFORE validation, on every assignment
+      validate: {
+        // After normalising it must be exactly 10 digits, AND a real Indian
+        // mobile number (starts with 6-9) according to the validator package.
+        validator: (v) => /^\d{10}$/.test(v) && validator.isMobilePhone(v, "en-IN"),
+        message: "Please enter a valid 10-digit mobile number",
+      },
     },
 
     email: {
@@ -48,8 +53,10 @@ const enquirySchema = new mongoose.Schema(
       trim: true,
       lowercase: true,
       maxlength: [120, "Email is too long"],
-      // Simple sanity check: something@something.something
-      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email address"],
+      validate: {
+        validator: (v) => validator.isEmail(v), // same check as Day 7's userSchema
+        message: "Please enter a valid email address",
+      },
     },
 
     subject: {
