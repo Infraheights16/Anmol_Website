@@ -39,3 +39,6 @@ npm-debug.log*
 *.docx
 *.xlsx
 *.pdf
+
+# local Claude Code tooling (dev server launch config)
+.claude/

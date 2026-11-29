@@ -8,6 +8,7 @@ Express 5 + MongoDB (Mongoose). Serves the API the React frontend calls under `/
 cd backend
 npm install
 cp .env.example .env     # then put your MongoDB Atlas URI in .env
+npm run seed             # load the 3 packs (safe to re-run)
 npm run dev              # http://localhost:4000, restarts on save
 ```
 
@@ -30,6 +31,12 @@ src/
   utils/HttpError.js  throw new HttpError(404, "...") from any route
 ```
 
+## Seeding
+
+`npm run seed` creates any packs from `src/seed/products.js` that don't exist yet and never
+overwrites existing ones (so it's safe on the live database). `npm run seed -- --reset`
+overwrites them with the seed data - development only.
+
 ## Error format
 
 Every error response looks like:
@@ -43,7 +50,8 @@ Every error response looks like:
 | Method | Path | Status |
 |---|---|---|
 | GET | `/api/health` | done |
-| GET | `/api/products` | next |
+| GET | `/api/products` | done |
+| GET | `/api/products/:slug` | done |
 | POST | `/api/contact` | planned |
 | POST | `/api/orders` | planned |
 | - | `/api/admin/*` | planned |

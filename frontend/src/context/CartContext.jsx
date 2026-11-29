@@ -2,7 +2,9 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const CartContext = createContext(null);
 
-const STORAGE_KEY = "anmol_cart_v1";
+// v2: product ids are now MongoDB ids, so carts saved with the old numeric
+// ids (v1) are dropped instead of showing packs that no longer match.
+const STORAGE_KEY = "anmol_cart_v2";
 
 function loadCart() {
   try {

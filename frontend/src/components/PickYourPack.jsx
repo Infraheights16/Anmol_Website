@@ -1,5 +1,6 @@
 import { useCart } from "../context/CartContext";
-import { packs } from "../data/products";
+import { useProducts } from "../hooks/useProducts";
+import ProductsStatus from "./ProductsStatus";
 import "../styles/PickYourPack.css";
 
 const CartIcon = () => (
@@ -12,12 +13,15 @@ const CartIcon = () => (
 
 function PickYourPack() {
   const { addItem } = useCart();
+  const { products: packs, loading, error } = useProducts();
 
   return (
     <section className="pick-your-pack">
       <h2 className="pyp-heading">PICK YOUR PACK</h2>
 
       <ul className="pyp-grid">
+        <ProductsStatus as="li" loading={loading} error={error} />
+
         {packs.map((pack) => (
           <li className="pyp-card" key={pack.id}>
             <div className="pyp-media">

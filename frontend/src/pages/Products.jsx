@@ -2,7 +2,8 @@ import { Fragment } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import Footer from "../components/Footer";
-import { packs } from "../data/products";
+import { useProducts } from "../hooks/useProducts";
+import ProductsStatus from "../components/ProductsStatus";
 import "../styles/Products.css";
 
 import heroImage from "../assets/OurProductMain.png";
@@ -177,6 +178,11 @@ const PROMISES = [
 function Products() {
   const navigate = useNavigate();
   const { addItem } = useCart();
+  const { products: packs, loading, error } = useProducts();
+
+  // The "BUY ANMOL EGGS" button adds the best seller (the dozen), found by
+  // slug so it doesn't depend on display order.
+  const featured = packs.find((p) => p.slug === "anmol-dozen") ?? packs[0];
 
   return (
     <main className="products-page">
@@ -237,6 +243,8 @@ function Products() {
       <h2 className="pp-packs-head">CHOOSE YOUR PACK</h2>
 
       <section className="pp-packs">
+        <ProductsStatus loading={loading} error={error} />
+
         {packs.map((pack) => (
           <article className="pp-pack" key={pack.id}>
             <h2 className="pp-pack-title">
@@ -373,7 +381,11 @@ function Products() {
           ))}
         </div>
 
-        <button className="pp-cta" onClick={() => addItem(packs[1], 1)}>
+        <button
+          className="pp-cta"
+          onClick={() => addItem(featured, 1)}
+          disabled={!featured?.inStock}
+        >
           BUY ANMOL EGGS
           <svg viewBox="0 0 24 24" className="pp-cta-arrow">
             <path d="M4 12h15M13 6l6 6-6 6" />

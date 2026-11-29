@@ -155,3 +155,17 @@ body {
     min-height: 100%;
   }
 }
+
+/* Loading / error message shown in place of the packs (ProductsStatus.jsx) */
+.products-status {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 48px 16px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  opacity: 0.75;
+}
+.products-status.is-error { opacity: 1; }
+.products-status a { text-decoration: underline; font-weight: 600; }

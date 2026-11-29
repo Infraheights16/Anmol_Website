@@ -1,18 +1,11 @@
-import SixPack from "../assets/Six.png";
-import TwelvePack from "../assets/Twelve.png";
-import ThirtyPack from "../assets/Thirty.png";
+// Starting product catalogue. Loaded into MongoDB by `npm run seed`.
+//
+// PRICES ARE PLACEHOLDERS until the client confirms the final list
+// (see ANMOL_Backend_Requirements_Information_Checklist). After launch,
+// prices are changed in the admin panel, not here.
 
-/**
- * ANMOL PACKS
- * One egg, three pack sizes - as per the BIZ-BUZ design ("PICK YOUR PACK").
- *
- * PRICES ARE PLACEHOLDERS. Replace with the final list from the client
- * (see ANMOL_Backend_Requirements_Information_Checklist).
- * This shape is what the backend API will return later.
- */
-export const packs = [
+module.exports = [
   {
-    id: 1,
     slug: "anmol-six",
     name: "ANMOL SIX",
     eggCount: 6,
@@ -20,16 +13,16 @@ export const packs = [
     pitch: "Small pack. Big protein energy.",
     description:
       "Perfect for small families and single users. Convenient, cute and handy - all the freshness of a full tray, none of the leftovers.",
-    tagColour: "#3b7fb5", // blue tag
+    image: "/images/packs/anmol-six.png",
+    tagColour: "#3b7fb5",
     tagName: "Blue tag",
-    image: SixPack,
     badge: null,
-    inStock: true,
     price: 66,
     mrp: 78,
+    inStock: true,
+    sortOrder: 1,
   },
   {
-    id: 2,
     slug: "anmol-dozen",
     name: "ANMOL DOZEN",
     eggCount: 12,
@@ -37,16 +30,16 @@ export const packs = [
     pitch: "The everyday essential.",
     description:
       "Our most ordered pack. A dozen Class A eggs, hand-checked and hygienically packed - enough for a week of breakfasts without a second thought.",
-    tagColour: "#2f7d32", // green tag
+    image: "/images/packs/anmol-dozen.png",
+    tagColour: "#2f7d32",
     tagName: "Green tag",
-    image: TwelvePack,
     badge: "BEST SELLER",
-    inStock: true,
     price: 125,
     mrp: 150,
+    inStock: true,
+    sortOrder: 2,
   },
   {
-    id: 3,
     slug: "anmol-30",
     name: "ANMOL 30",
     eggCount: 30,
@@ -54,16 +47,13 @@ export const packs = [
     pitch: "More eggs. Fewer restocks.",
     description:
       "The full crate. Built for big families, meal preppers and anyone who is tired of running out. Best value per egg.",
-    tagColour: "#e0a72c", // yellow tag
+    image: "/images/packs/anmol-30.png",
+    tagColour: "#e0a72c",
     tagName: "Yellow tag",
-    image: ThirtyPack,
     badge: "BEST VALUE",
-    inStock: true,
     price: 299,
     mrp: 360,
+    inStock: true,
+    sortOrder: 3,
   },
 ];
-
-export const getPackBySlug = (slug) => packs.find((p) => p.slug === slug);
-
-export const pricePerEgg = (pack) => (pack.price / pack.eggCount).toFixed(2);

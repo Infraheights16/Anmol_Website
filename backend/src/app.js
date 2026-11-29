@@ -5,6 +5,7 @@
 const express = require("express");
 
 const healthRoutes = require("./routes/health");
+const productRoutes = require("./routes/products");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -23,6 +24,7 @@ app.use(express.json({ limit: "20kb" }));
 
 // ---- Routes ----
 app.use("/api/health", healthRoutes);
+app.use("/api/products", productRoutes);
 
 // ---- Must come last ----
 app.use(notFound);
