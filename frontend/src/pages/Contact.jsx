@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "../styles/Contact.css";
 import Footer from "../components/Footer";
+import { api } from "../api/client";
 import contactVisual from "../assets/ContactVisual.png";
 
 const SUBJECTS = [
@@ -11,7 +12,16 @@ const SUBJECTS = [
   "Something Else",
 ];
 
-const EMPTY = { name: "", phone: "", email: "", subject: "", message: "" };
+// "website" is the honeypot: hidden from people, filled in by spam bots.
+const EMPTY = { name: "", phone: "", email: "", subject: "", message: "", website: "" };
+
+// One red line under a field, linked to it for screen readers.
+const FieldError = ({ id, message }) =>
+  message ? (
+    <p className="cf-error" id={id}>
+      {message}
+    </p>
+  ) : null;
 
 /* ------------------------------------------------------------------ */
 /*  ICONS                                                             */
@@ -191,21 +201,33 @@ const DETAILS = [
 function Contact() {
   const [form, setForm] = useState(EMPTY);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [errors, setErrors] = useState({});     // { phone: "Please enter..." } from the API
+  const [formError, setFormError] = useState(""); // network / rate-limit / server errors
 
-  const update = (field) => (e) =>
+  const update = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    // Clear that field's error as soon as the customer edits it.
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sending) return; // ignore double-clicks
 
-    /* TODO(backend): POST this to /api/contact once the API exists.
-       There is no backend yet, so nothing is actually delivered. */
-    console.warn(
-      "[Anmol] Contact form is NOT connected to a backend - this enquiry was not delivered.",
-      form
-    );
+    setSending(true);
+    setErrors({});
+    setFormError("");
 
-    setSent(true);
+    try {
+      await api.post("/contact", form);
+      setSent(true); // only AFTER the backend confirms it saved the message
+    } catch (err) {
+      if (err.details) setErrors(err.details); // 400: show which fields are wrong
+      else setFormError(err.message);          // 429, offline, 500...
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -309,7 +331,10 @@ function Contact() {
                     placeholder="Your Name*"
                     value={form.name}
                     onChange={update("name")}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "cf-name-error" : undefined}
                   />
+                  <FieldError id="cf-name-error" message={errors.name} />
                 </div>
 
                 <div className="cf-field">
@@ -322,7 +347,10 @@ function Contact() {
                     placeholder="Phone Number*"
                     value={form.phone}
                     onChange={update("phone")}
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? "cf-phone-error" : undefined}
                   />
+                  <FieldError id="cf-phone-error" message={errors.phone} />
                 </div>
               </div>
 
@@ -336,7 +364,10 @@ function Contact() {
                   placeholder="Email Address*"
                   value={form.email}
                   onChange={update("email")}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "cf-email-error" : undefined}
                 />
+                  <FieldError id="cf-email-error" message={errors.email} />
               </div>
 
               <div className="cf-field">
@@ -347,6 +378,8 @@ function Contact() {
                   required
                   value={form.subject}
                   onChange={update("subject")}
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={errors.subject ? "cf-subject-error" : undefined}
                 >
                   <option value="">Select a subject</option>
                   {SUBJECTS.map((s) => (
@@ -355,6 +388,7 @@ function Contact() {
                     </option>
                   ))}
                 </select>
+                <FieldError id="cf-subject-error" message={errors.subject} />
               </div>
 
               <div className="cf-field">
@@ -367,11 +401,33 @@ function Contact() {
                   placeholder="Your Message*"
                   value={form.message}
                   onChange={update("message")}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "cf-message-error" : undefined}
                 />
+                  <FieldError id="cf-message-error" message={errors.message} />
               </div>
 
-              <button type="submit" className="cf-submit">
-                SEND MESSAGE
+              {/* Honeypot: off-screen, skipped by keyboard and screen readers.
+                  A human never fills it; a spam bot fills everything. */}
+              <input
+                className="cf-honeypot"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.website}
+                onChange={update("website")}
+              />
+
+              {formError && (
+                <p className="cf-error cf-form-error" role="alert">
+                  {formError}
+                </p>
+              )}
+
+              <button type="submit" className="cf-submit" disabled={sending}>
+                {sending ? "SENDING..." : "SEND MESSAGE"}
                 <IconSend />
               </button>
             </form>

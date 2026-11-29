@@ -15,8 +15,22 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+// Email is OPTIONAL. With MAIL_USER + MAIL_APP_PASSWORD set, the owner is
+// emailed about each enquiry; without them, enquiries are still saved and
+// show up in the admin panel.
+const mail = {
+  host: process.env.MAIL_HOST || "smtp.gmail.com",
+  port: Number(process.env.MAIL_PORT) || 465,
+  user: process.env.MAIL_USER || "",
+  pass: process.env.MAIL_APP_PASSWORD || "",
+  // Where enquiry alerts go. Defaults to the sending account itself.
+  to: process.env.MAIL_TO || process.env.MAIL_USER || "",
+};
+mail.enabled = Boolean(mail.user && mail.pass);
+
 module.exports = {
   NODE_ENV: process.env.NODE_ENV || "development",
   PORT: Number(process.env.PORT) || 4000,
   MONGODB_URI: process.env.MONGODB_URI,
+  MAIL: mail,
 };

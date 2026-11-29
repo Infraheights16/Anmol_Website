@@ -1304,3 +1304,37 @@ a.ci-value:hover {
     line-height: 1.35;
   }
 }
+
+/* ---------- Form feedback (connected to POST /api/contact) ---------- */
+
+.cf-error {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: #b3261e;
+}
+
+.cf-form-error {
+  padding: 10px 12px;
+  background: #fdecea;
+  border-radius: 7px;
+}
+
+.cf-field input[aria-invalid="true"],
+.cf-field select[aria-invalid="true"],
+.cf-field textarea[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.cf-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Honeypot: in the page for bots, invisible and unreachable for people. */
+.cf-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

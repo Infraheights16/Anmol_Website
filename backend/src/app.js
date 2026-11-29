@@ -6,6 +6,7 @@ const express = require("express");
 
 const healthRoutes = require("./routes/health");
 const productRoutes = require("./routes/products");
+const contactRoutes = require("./routes/contact");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -18,6 +19,17 @@ app.disable("x-powered-by");
 // visitor's real IP, which the rate limiter will need later.
 app.set("trust proxy", 1);
 
+// Request logger: prints one line per request once the response is sent,
+//   GET /api/products 200 41ms
+// Proof, in the terminal, that a request really reached port 4000.
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on("finish", () => {
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`);
+  });
+  next();
+});
+
 // Parse JSON bodies (Day 3: without this, req.body is undefined).
 // The size limit stops someone posting a 50 MB "contact message".
 app.use(express.json({ limit: "20kb" }));
@@ -25,6 +37,7 @@ app.use(express.json({ limit: "20kb" }));
 // ---- Routes ----
 app.use("/api/health", healthRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/contact", contactRoutes);
 
 // ---- Must come last ----
 app.use(notFound);

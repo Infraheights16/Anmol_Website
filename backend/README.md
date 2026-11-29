@@ -27,7 +27,10 @@ src/
   config/db.js        mongoose connect / disconnect
   routes/             one file per resource (health, products, orders...)
   models/             mongoose schemas
-  middleware/         notFound, errorHandler, (auth later)
+  middleware/         notFound, errorHandler, rateLimit, (auth later)
+  services/mailer.js  sends email via SMTP (optional)
+  scripts/seed.js     loads starting data (npm run seed)
+  seed/               the starting data itself
   utils/HttpError.js  throw new HttpError(404, "...") from any route
 ```
 
@@ -36,6 +39,12 @@ src/
 `npm run seed` creates any packs from `src/seed/products.js` that don't exist yet and never
 overwrites existing ones (so it's safe on the live database). `npm run seed -- --reset`
 overwrites them with the seed data - development only.
+
+## Email (optional)
+
+Set `MAIL_USER`, `MAIL_APP_PASSWORD` (and optionally `MAIL_TO`) in `.env` to email the
+owner about each contact enquiry. Left empty, enquiries are still saved and the server logs
+`[mail] Not configured` at startup. See `.env.example` for Gmail / Brevo settings.
 
 ## Error format
 
@@ -52,6 +61,6 @@ Every error response looks like:
 | GET | `/api/health` | done |
 | GET | `/api/products` | done |
 | GET | `/api/products/:slug` | done |
-| POST | `/api/contact` | planned |
+| POST | `/api/contact` | done - saves enquiry, emails owner if mail is configured |
 | POST | `/api/orders` | planned |
 | - | `/api/admin/*` | planned |
