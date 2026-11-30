@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useProducts } from "../hooks/useProducts";
@@ -200,6 +200,27 @@ function Checkout() {
   const [formError, setFormError] = useState("");
   const [placing, setPlacing] = useState(false);
 
+  // Instant "do we deliver here?" check, as soon as 6 digits are typed.
+  // The answer is stored WITH the pincode it was for, so a stale answer
+  // (customer kept typing) is simply not shown.
+  const [pinCheck, setPinCheck] = useState(null); // { pincode, deliverable, message }
+  const pin = form.pincode.trim();
+
+  useEffect(() => {
+    if (!/^\d{6}$/.test(pin)) return;
+    let active = true;
+    api
+      .get(`/delivery/${pin}`)
+      .then((result) => active && setPinCheck(result))
+      .catch(() => {}); // if the check fails, the server still checks on PLACE ORDER
+    return () => {
+      active = false;
+    };
+  }, [pin]);
+
+  const pinResult = pinCheck && pinCheck.pincode === pin ? pinCheck : null;
+  const pinBlocked = pinResult?.deliverable === false;
+
   // The cart remembers the price from when the pack was added. Show TODAY'S
   // price from the API instead (the server charges today's price anyway).
   const current = new Map(products.map((p) => [p.id, p]));
@@ -367,6 +388,15 @@ function Checkout() {
                       {...a11y("pincode")}
                     />
                     <FieldError id="co-pincode-error" message={errors.pincode} />
+                    {!errors.pincode && pinResult && (
+                      <p
+                        className={pinResult.deliverable ? "co-pin-ok" : "co-error"}
+                        role="status"
+                      >
+                        {pinResult.deliverable ? "✓ " : ""}
+                        {pinResult.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="co-field">
@@ -585,7 +615,7 @@ function Checkout() {
                 className="co-place"
                 type="submit"
                 form="co-form"
-                disabled={placing || lines.length === 0 || blocked}
+                disabled={placing || lines.length === 0 || blocked || pinBlocked}
               >
                 {placing ? "PLACING ORDER..." : "PLACE ORDER"}
                 <IconArrow />

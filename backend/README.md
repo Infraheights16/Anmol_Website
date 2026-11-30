@@ -65,4 +65,5 @@ Every error response looks like:
 | GET | `/api/products/:slug` | done |
 | POST | `/api/contact` | done - saves enquiry, emails owner if mail is configured |
 | POST | `/api/orders` | done - COD order, priced on the server, ANM-1001 numbering |
+| GET | `/api/delivery/:pincode` | done - instant "do we deliver here?" check |
 | - | `/api/admin/*` | planned |

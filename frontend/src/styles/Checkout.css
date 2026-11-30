@@ -1119,3 +1119,12 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* Instant pincode check: "✓ We deliver to 313001" */
+.co-pin-ok {
+  margin: 5px 0 0;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2f6b31;
+}

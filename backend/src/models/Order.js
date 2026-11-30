@@ -3,6 +3,7 @@
 const mongoose = require("mongoose");
 const validator = require("validator");
 const { phoneField } = require("../utils/phone");
+const { isValidPincode, isServiceable, notServiceableMessage } = require("../services/delivery");
 const shop = require("../config/shop");
 
 // The order's journey. "cancelled" is allowed only before it leaves.
@@ -94,14 +95,15 @@ const orderSchema = new mongoose.Schema(
         type: String,
         required: [true, "Please enter your pincode"],
         trim: true,
+        // Same rules as the instant check on checkout (services/delivery.js).
         validate: [
           {
-            validator: (v) => validator.isPostalCode(v, "IN"), // 6 digits, not starting with 0
+            validator: isValidPincode, // 6 digits, not starting with 0
             message: "Please enter a valid 6-digit pincode",
           },
           {
-            validator: (v) => !shop.SERVICEABLE_PINCODES || shop.SERVICEABLE_PINCODES.includes(v),
-            message: "Sorry, we don't deliver to this pincode yet",
+            validator: isServiceable, // in shop.SERVICEABLE_PINCODES (or no list)
+            message: notServiceableMessage, // a function: Mongoose calls it for the text
           },
         ],
       },
