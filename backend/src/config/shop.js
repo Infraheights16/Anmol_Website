@@ -22,5 +22,5 @@ module.exports = {
 
   // Pincodes we deliver to. null = accept any valid Indian pincode.
   // When the client sends their list, put it here, e.g. ["313001", "313002"].
-  SERVICEABLE_PINCODES: null,
+  SERVICEABLE_PINCODES: ["313001"],
 };
