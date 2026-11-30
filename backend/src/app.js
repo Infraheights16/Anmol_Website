@@ -3,12 +3,14 @@
 // loaded on its own (for tests, or scripts) without starting a server.
 
 const express = require("express");
+const cookieParser = require("cookie-parser");
 
 const healthRoutes = require("./routes/health");
 const productRoutes = require("./routes/products");
 const contactRoutes = require("./routes/contact");
 const orderRoutes = require("./routes/orders");
 const deliveryRoutes = require("./routes/delivery");
+const adminRoutes = require("./routes/admin");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -36,12 +38,16 @@ app.use((req, res, next) => {
 // The size limit stops someone posting a 50 MB "contact message".
 app.use(express.json({ limit: "20kb" }));
 
+// Reads the Cookie header into req.cookies (the admin login lives there).
+app.use(cookieParser());
+
 // ---- Routes ----
 app.use("/api/health", healthRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/delivery", deliveryRoutes);
+app.use("/api/admin", adminRoutes);
 
 // ---- Must come last ----
 app.use(notFound);

@@ -5,10 +5,11 @@
 const { rateLimit } = require("express-rate-limit");
 
 // Builds a limiter that answers in our usual { error: { message } } shape.
-function limiter({ windowMinutes, max, message }) {
+function limiter({ windowMinutes, max, message, skipSuccessfulRequests = false }) {
   return rateLimit({
     windowMs: windowMinutes * 60 * 1000,
     limit: max,
+    skipSuccessfulRequests,
     standardHeaders: "draft-8", // sends RateLimit headers so clients know the limit
     legacyHeaders: false,
     handler: (req, res) => {
@@ -33,4 +34,14 @@ const orderLimiter = limiter({
   message: "Too many orders from your network. Please try again in a few minutes, or call us.",
 });
 
-module.exports = { contactLimiter, orderLimiter };
+// Admin login: 5 WRONG passwords per IP per 15 minutes. Successful logins
+// don't count, so the owner is never locked out for logging in often.
+// Without this, a script could try thousands of passwords a minute.
+const loginLimiter = limiter({
+  windowMinutes: 15,
+  max: 5,
+  skipSuccessfulRequests: true,
+  message: "Too many wrong tries. The login is paused for 15 minutes.",
+});
+
+module.exports = { contactLimiter, orderLimiter, loginLimiter };

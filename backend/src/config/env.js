@@ -4,7 +4,7 @@
 
 require("dotenv").config({ quiet: true });
 
-const REQUIRED = ["MONGODB_URI"];
+const REQUIRED = ["MONGODB_URI", "JWT_SECRET"];
 
 const missing = REQUIRED.filter((key) => !process.env[key]);
 if (missing.length > 0) {
@@ -12,6 +12,13 @@ if (missing.length > 0) {
     `[config] Missing required environment variable(s): ${missing.join(", ")}\n` +
       "         Copy backend/.env.example to backend/.env and fill it in."
   );
+  process.exit(1);
+}
+
+// The key that signs admin login tokens. Anyone who knows it can forge a
+// login, so it must be long and random - never a word like "secret".
+if (process.env.JWT_SECRET.length < 32) {
+  console.error("[config] JWT_SECRET must be at least 32 characters. See .env.example.");
   process.exit(1);
 }
 
@@ -32,5 +39,6 @@ module.exports = {
   NODE_ENV: process.env.NODE_ENV || "development",
   PORT: Number(process.env.PORT) || 4000,
   MONGODB_URI: process.env.MONGODB_URI,
+  JWT_SECRET: process.env.JWT_SECRET,
   MAIL: mail,
 };

@@ -43,7 +43,17 @@ const productSchema = new mongoose.Schema(
     mrp: {
       type: Number,
       min: 0,
-      validate: { validator: Number.isInteger, message: "MRP must be whole rupees" },
+      validate: [
+        { validator: Number.isInteger, message: "MRP must be whole rupees" },
+        {
+          // Needs to see the price too, so it uses `this` (the document).
+          // Runs on save(); that's why the admin route loads -> changes -> saves.
+          validator: function (v) {
+            return v == null || v >= this.price;
+          },
+          message: "MRP must be at least the price",
+        },
+      ],
     },
 
     inStock: { type: Boolean, default: true },

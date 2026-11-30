@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 
 import Home from "./pages/Home";
@@ -11,7 +12,24 @@ import Process from "./pages/Process";
 import Checkout from "./pages/Checkout";
 import OrderPlaced from "./pages/OrderPlaced";
 
+// The admin panel is a separate chunk of JavaScript, downloaded only when
+// someone opens /admin. Customers never load it.
+const AdminApp = lazy(() => import("./admin/AdminApp"));
+
 function App() {
+  const { pathname } = useLocation();
+
+  // /admin has its own layout (sidebar), without the website's navbar.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return (
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/admin/*" element={<AdminApp />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
   return (
     <>
       <Navbar />

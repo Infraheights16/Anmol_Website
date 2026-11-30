@@ -29,7 +29,10 @@ src/
   services/pricing.js prices an order from the DB (never trusts browser prices)
   routes/             one file per resource (health, products, orders...)
   models/             mongoose schemas
-  middleware/         notFound, errorHandler, rateLimit, (auth later)
+  middleware/         notFound, errorHandler, rateLimit, requireAdmin
+  routes/admin/       admin API: login, orders, enquiries, products
+  services/orderFlow.js which order status may follow which
+  scripts/create-admin.js  creates the admin / resets its password
   services/mailer.js  sends email via SMTP (optional)
   scripts/seed.js     loads starting data (npm run seed)
   seed/               the starting data itself
@@ -41,6 +44,19 @@ src/
 `npm run seed` creates any packs from `src/seed/products.js` that don't exist yet and never
 overwrites existing ones (so it's safe on the live database). `npm run seed -- --reset`
 overwrites them with the seed data - development only.
+
+## Admin panel
+
+The owner logs in at `/admin` (frontend). One admin, no sign-up page:
+
+```bash
+# in .env: JWT_SECRET (random, 32+ chars), ADMIN_EMAIL, ADMIN_PASSWORD (10+ chars)
+npm run create-admin     # creates the admin, or resets the password if it exists
+```
+
+Then remove `ADMIN_PASSWORD` from `.env`. Running the script again with a new password resets a
+forgotten one, and signs out every logged-in device. The login is an httpOnly cookie valid for 7 days;
+5 wrong passwords pause the login for 15 minutes.
 
 ## Email (optional)
 
@@ -66,4 +82,12 @@ Every error response looks like:
 | POST | `/api/contact` | done - saves enquiry, emails owner if mail is configured |
 | POST | `/api/orders` | done - COD order, priced on the server, ANM-1001 numbering |
 | GET | `/api/delivery/:pincode` | done - instant "do we deliver here?" check |
-| - | `/api/admin/*` | planned |
+| POST | `/api/admin/login` · `/logout` | done - sets / clears the httpOnly login cookie |
+| GET | `/api/admin/me` · `/summary` | done - who is logged in · "new" counts for the sidebar |
+| GET | `/api/admin/orders?status=&q=&page=` | done - list, search by order no. / phone / name |
+| GET | `/api/admin/orders/:id` | done - full order + allowed next statuses |
+| PATCH | `/api/admin/orders/:id/status` | done - `{ status, note }`, only allowed moves; cancel needs a note |
+| GET / PATCH | `/api/admin/enquiries` · `/:id` | done - list by status · change status |
+| GET / PATCH | `/api/admin/products` · `/:id` | done - price, mrp, inStock, isActive |
+
+Every `/api/admin/*` route except login/logout needs the login cookie (401 otherwise).
