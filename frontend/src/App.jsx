@@ -9,6 +9,7 @@ import Contact from "./pages/Contact";
 import Cart from "./pages/Cart";
 import Process from "./pages/Process";
 import Checkout from "./pages/Checkout";
+import OrderPlaced from "./pages/OrderPlaced";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/our-process" element={<Process />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-placed/:orderNumber" element={<OrderPlaced />} />
       </Routes>
     </>
   );

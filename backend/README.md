@@ -25,6 +25,8 @@ src/
   app.js              express app: middleware + routes (no listen, no DB)
   config/env.js       reads and validates .env
   config/db.js        mongoose connect / disconnect
+  config/shop.js      delivery fee, free-delivery threshold, slots, pincodes (placeholders)
+  services/pricing.js prices an order from the DB (never trusts browser prices)
   routes/             one file per resource (health, products, orders...)
   models/             mongoose schemas
   middleware/         notFound, errorHandler, rateLimit, (auth later)
@@ -62,5 +64,5 @@ Every error response looks like:
 | GET | `/api/products` | done |
 | GET | `/api/products/:slug` | done |
 | POST | `/api/contact` | done - saves enquiry, emails owner if mail is configured |
-| POST | `/api/orders` | planned |
+| POST | `/api/orders` | done - COD order, priced on the server, ANM-1001 numbering |
 | - | `/api/admin/*` | planned |

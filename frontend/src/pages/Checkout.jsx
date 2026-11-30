@@ -1,34 +1,62 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { useProducts } from "../hooks/useProducts";
+import { api } from "../api/client";
+import {
+  DELIVERY_FEE,
+  FREE_DELIVERY_ABOVE,
+  ORDER_PHONE,
+  ORDER_PHONE_HREF,
+  deliveryFeeFor,
+} from "../config/shop";
 import Footer from "../components/Footer";
 import promoImage from "../assets/EggPic.png";
 import "../styles/Checkout.css";
 
 /* ---------------------------------------------------------------------
-   ⚠️  ORDERING IS NOT LIVE
-   There is no backend, no order store and no payment gateway. This page
-   is the checkout UI only: nothing typed here is saved or transmitted,
-   and the PLACE ORDER button is deliberately disabled with a notice
-   pointing at the phone number instead. Do not enable it until an order
-   endpoint exists - a customer who fills in an address and taps a button
-   that silently does nothing believes they have placed an order.
+   Cash-on-delivery checkout -> POST /api/orders.
 
-   ⚠️  PLACEHOLDER BUSINESS RULES
-   Delivery fee and the free-delivery threshold are invented and must
-   match Cart.jsx. The client's mock contradicts itself here: the
-   Standard Delivery card reads "Free on orders above ₹250" while the
-   summary shows ₹25 away from free delivery on a ₹375 subtotal, i.e. a
-   ₹400 threshold. ₹400 is used, matching Cart.jsx. Confirm with client.
+   The browser sends only WHICH packs and HOW MANY. The server looks up
+   every price and the delivery fee itself, so the total shown here is a
+   preview; the confirmation page shows the server's numbers.
+
+   Delivery fee / free-delivery threshold are placeholders (config/shop.js).
+   The client's mock contradicts itself ("free above 250" vs a 400
+   threshold in its summary); 400 is used. Confirm with client.
 --------------------------------------------------------------------- */
 
 const PRODUCT_TITLE = "ANMOL White Eggs";
 
-const DELIVERY_FEE = 40;
-const FREE_DELIVERY_ABOVE = 400;
+// Last used address, remembered in this browser only (no customer accounts in v1).
+const ADDRESS_KEY = "anmol_address_v1";
 
-const ORDER_PHONE = "+91 98765 43210";
-const ORDER_PHONE_HREF = "tel:+919876543210";
+const EMPTY_FORM = { name: "", phone: "", pincode: "", city: "", line1: "", landmark: "" };
+
+function loadSavedAddress() {
+  try {
+    return { ...EMPTY_FORM, ...JSON.parse(localStorage.getItem(ADDRESS_KEY) || "{}") };
+  } catch {
+    return EMPTY_FORM;
+  }
+}
+
+// API error paths -> form field names
+const FIELD_FOR_PATH = {
+  "customer.name": "name",
+  "customer.phone": "phone",
+  "address.pincode": "pincode",
+  "address.city": "city",
+  "address.line1": "line1",
+  "address.landmark": "landmark",
+};
+
+const FieldError = ({ id, message }) =>
+  message ? (
+    <p className="co-error" id={id}>
+      {message}
+    </p>
+  ) : null;
 
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -123,7 +151,7 @@ const SLOTS = [
   {
     id: "standard",
     name: "Standard Delivery",
-    price: 0,
+    price: null, // depends on the subtotal: shown as FREE or the fee
     lines: ["2 - 3 Working Days", `Free on orders above ${inrPlain.format(FREE_DELIVERY_ABOVE)}`],
   },
   {
@@ -134,11 +162,12 @@ const SLOTS = [
   },
 ];
 
+// v1 takes cash on delivery only; the others stay visible as "coming soon".
 const PAYMENTS = [
-  { id: "upi", name: "UPI", body: "Pay using any UPI app" },
-  { id: "card", name: "Cards", body: "Visa, Mastercard, Rupay" },
-  { id: "netbanking", name: "Net Banking", body: "All major banks" },
-  { id: "cod", name: "COD", body: "Cash on delivery" },
+  { id: "cod", name: "COD", body: "Cash on delivery", available: true },
+  { id: "upi", name: "UPI", body: "Coming soon", available: false },
+  { id: "card", name: "Cards", body: "Coming soon", available: false },
+  { id: "netbanking", name: "Net Banking", body: "Coming soon", available: false },
 ];
 
 const PERKS = [
@@ -159,17 +188,91 @@ const PROMISES = [
 /* ================================================================== */
 
 function Checkout() {
-  const { items, totalItems, subtotal } = useCart();
+  const navigate = useNavigate();
+  const { items, clearCart } = useCart();
+  const { products, loading: productsLoading } = useProducts();
 
+  const [form, setForm] = useState(loadSavedAddress);
+  const [saveAddress, setSaveAddress] = useState(() => Boolean(localStorage.getItem(ADDRESS_KEY)));
   const [slot, setSlot] = useState("standard");
-  const [payment, setPayment] = useState("upi");
+  const [payment, setPayment] = useState("cod");
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
+  const [placing, setPlacing] = useState(false);
 
-  const qualifiesFree = subtotal >= FREE_DELIVERY_ABOVE;
-  const delivery =
-    items.length === 0 || (slot === "standard" && qualifiesFree) ? 0 : DELIVERY_FEE;
+  // The cart remembers the price from when the pack was added. Show TODAY'S
+  // price from the API instead (the server charges today's price anyway).
+  const current = new Map(products.map((p) => [p.id, p]));
+  const lines = items.map((i) => {
+    const p = current.get(i.id);
+    return {
+      ...i,
+      price: p ? p.price : i.price,
+      unavailable: !productsLoading && products.length > 0 && !p,
+      outOfStock: Boolean(p && !p.inStock),
+    };
+  });
+  const blocked = lines.some((l) => l.unavailable || l.outOfStock);
+
+  const totalItems = lines.reduce((n, l) => n + l.quantity, 0);
+  const subtotal = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
+  const delivery = deliveryFeeFor(subtotal, slot);
   const total = subtotal + delivery;
   const awayFromFree = Math.max(0, FREE_DELIVERY_ABOVE - subtotal);
   const progress = Math.min(100, (subtotal / FREE_DELIVERY_ABOVE) * 100);
+  // What Standard costs for THIS cart: FREE above the threshold, else the fee.
+  const standardFee = subtotal >= FREE_DELIVERY_ABOVE ? 0 : DELIVERY_FEE;
+
+  const update = (field) => (e) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
+
+  // aria wiring for one field: marks it invalid and links its error text
+  const a11y = (field) => ({
+    "aria-invalid": Boolean(errors[field]),
+    "aria-describedby": errors[field] ? `co-${field}-error` : undefined,
+  });
+
+  const placeOrder = async (e) => {
+    e.preventDefault();
+    if (placing || items.length === 0) return;
+
+    setPlacing(true);
+    setErrors({});
+    setFormError("");
+
+    try {
+      const { order } = await api.post("/orders", {
+        customer: { name: form.name, phone: form.phone },
+        address: { line1: form.line1, landmark: form.landmark, city: form.city, pincode: form.pincode },
+        slot,
+        paymentMethod: payment,
+        // Only ids and quantities - never prices. The server prices it.
+        items: items.map((i) => ({ productId: i.id, quantity: i.quantity })),
+      });
+
+      if (saveAddress) localStorage.setItem(ADDRESS_KEY, JSON.stringify(form));
+      else localStorage.removeItem(ADDRESS_KEY);
+
+      clearCart();
+      navigate(`/order-placed/${order.orderNumber}`, { state: { order }, replace: true });
+    } catch (err) {
+      if (err.details) {
+        const fieldErrors = {};
+        const other = [];
+        for (const [path, message] of Object.entries(err.details)) {
+          if (FIELD_FOR_PATH[path]) fieldErrors[FIELD_FOR_PATH[path]] = message;
+          else other.push(message);
+        }
+        setErrors(fieldErrors);
+        if (other.length) setFormError(other.join(" "));
+      } else {
+        setFormError(err.message); // empty/changed cart, out of stock, rate limit, offline
+      }
+      setPlacing(false);
+    }
+  };
 
   return (
     <main className="checkout-page">
@@ -203,13 +306,11 @@ function Checkout() {
           </li>
         </ol>
 
-        {/* Ordering is not wired up. This says so before anyone types an
-            address, not after they press a button that does nothing. */}
         <p className="co-alert">
           <IconInfo />
           <span>
-            <strong>Online ordering isn&rsquo;t live yet.</strong> Have a look
-            around, but to place an order today please call or WhatsApp{" "}
+            <strong>Cash on delivery only, for now.</strong> Pay when your eggs
+            arrive. Questions? Call or WhatsApp{" "}
             <a href={ORDER_PHONE_HREF}>{ORDER_PHONE}</a>.
           </span>
         </p>
@@ -217,7 +318,7 @@ function Checkout() {
         <div className="co-grid">
 
           {/* ================= LEFT : THE FORM ================= */}
-          <div className="co-main">
+          <form id="co-form" className="co-main" onSubmit={placeOrder} noValidate={false}>
 
             <section className="co-card">
               <h2 className="co-card-head">
@@ -230,13 +331,27 @@ function Checkout() {
                   <div className="co-field">
                     <label htmlFor="co-name">Full Name*</label>
                     <span className="co-fico"><IconUser /></span>
-                    <input id="co-name" type="text" placeholder="Full Name*" disabled />
+                    <input
+                      id="co-name"
+                      type="text" placeholder="Full Name*" autoComplete="name" required
+                      value={form.name}
+                      onChange={update("name")}
+                      {...a11y("name")}
+                    />
+                    <FieldError id="co-name-error" message={errors.name} />
                   </div>
 
                   <div className="co-field">
                     <label htmlFor="co-phone">Phone Number*</label>
                     <span className="co-fico"><IconPhone /></span>
-                    <input id="co-phone" type="tel" placeholder="Phone Number*" disabled />
+                    <input
+                      id="co-phone"
+                      type="tel" placeholder="Phone Number*" autoComplete="tel" required
+                      value={form.phone}
+                      onChange={update("phone")}
+                      {...a11y("phone")}
+                    />
+                    <FieldError id="co-phone-error" message={errors.phone} />
                   </div>
                 </div>
 
@@ -244,31 +359,63 @@ function Checkout() {
                   <div className="co-field">
                     <label htmlFor="co-pin">Pincode*</label>
                     <span className="co-fico"><IconPin /></span>
-                    <input id="co-pin" type="text" placeholder="Pincode*" disabled />
+                    <input
+                      id="co-pin"
+                      type="text" inputMode="numeric" maxLength={6} placeholder="Pincode*" autoComplete="postal-code" required
+                      value={form.pincode}
+                      onChange={update("pincode")}
+                      {...a11y("pincode")}
+                    />
+                    <FieldError id="co-pincode-error" message={errors.pincode} />
                   </div>
 
                   <div className="co-field">
                     <label htmlFor="co-city">City*</label>
                     <span className="co-fico"><IconPin /></span>
-                    <input id="co-city" type="text" placeholder="City*" disabled />
+                    <input
+                      id="co-city"
+                      type="text" placeholder="City*" autoComplete="address-level2" required
+                      value={form.city}
+                      onChange={update("city")}
+                      {...a11y("city")}
+                    />
+                    <FieldError id="co-city-error" message={errors.city} />
                   </div>
                 </div>
 
                 <div className="co-field">
                   <label htmlFor="co-addr">Address*</label>
                   <span className="co-fico"><IconPin /></span>
-                  <input id="co-addr" type="text" placeholder="Address*" disabled />
+                  <input
+                      id="co-addr"
+                      type="text" placeholder="House / flat, street, area*" autoComplete="street-address" required
+                      value={form.line1}
+                      onChange={update("line1")}
+                      {...a11y("line1")}
+                    />
+                    <FieldError id="co-line1-error" message={errors.line1} />
                 </div>
 
                 <div className="co-field">
                   <label htmlFor="co-landmark">Landmark (Optional)</label>
                   <span className="co-fico"><IconPin /></span>
-                  <input id="co-landmark" type="text" placeholder="Landmark (Optional)" disabled />
+                  <input
+                      id="co-landmark"
+                      type="text" placeholder="Landmark (Optional)"
+                      value={form.landmark}
+                      onChange={update("landmark")}
+                      {...a11y("landmark")}
+                    />
+                    <FieldError id="co-landmark-error" message={errors.landmark} />
                 </div>
 
                 <label className="co-check">
-                  <input type="checkbox" disabled />
-                  Save this address for future orders
+                  <input
+                    type="checkbox"
+                    checked={saveAddress}
+                    onChange={(e) => setSaveAddress(e.target.checked)}
+                  />
+                  Remember this address on this device
                 </label>
               </div>
             </section>
@@ -295,7 +442,7 @@ function Checkout() {
                     <span className="co-choice-body">
                       <span className="co-choice-top">
                         <b>{s.name}</b>
-                        <em>{s.price === 0 ? "FREE" : inr.format(s.price)}</em>
+                        <em>{(s.id === "standard" ? standardFee : s.price) === 0 ? "FREE" : inr.format(s.id === "standard" ? standardFee : s.price)}</em>
                       </span>
 
                       {s.lines.map((l) => (
@@ -322,13 +469,17 @@ function Checkout() {
               <div className="co-choices co-choices-grid">
                 {PAYMENTS.map((p) => (
                   <label
-                    className={payment === p.id ? "co-choice is-on" : "co-choice"}
+                    className={
+                      (payment === p.id ? "co-choice is-on" : "co-choice") +
+                      (p.available ? "" : " is-disabled")
+                    }
                     key={p.id}
                   >
                     <input
                       type="radio"
                       name="co-pay"
                       checked={payment === p.id}
+                      disabled={!p.available}
                       onChange={() => setPayment(p.id)}
                     />
 
@@ -342,10 +493,10 @@ function Checkout() {
 
               <p className="co-note">
                 <IconShield />
-                100% Secure Payments. Your details are safe with us.
+                Pay in cash when your order arrives. Online payment is coming soon.
               </p>
             </section>
-          </div>
+          </form>
 
           {/* ================= RIGHT : SUMMARY ================= */}
           <aside className="co-side">
@@ -356,7 +507,7 @@ function Checkout() {
                 <Leaf className="co-head-leaf" />
               </h2>
 
-              {items.length === 0 ? (
+              {lines.length === 0 ? (
                 <p className="co-empty">
                   Your cart is empty.{" "}
                   <Link to="/our-products">Browse the packs</Link> to get started.
@@ -364,7 +515,7 @@ function Checkout() {
               ) : (
                 <>
                   <ul className="co-lines">
-                    {items.map((i) => (
+                    {lines.map((i) => (
                       <li key={i.id}>
                         <span className="co-line-img">
                           {i.image ? <img src={i.image} alt="" aria-hidden="true" /> : null}
@@ -374,6 +525,8 @@ function Checkout() {
                           <b>{PRODUCT_TITLE}</b>
                           <span>Pack of {i.packLabel ? parseInt(i.packLabel, 10) : i.quantity}</span>
                           <em>{inr.format(i.price)}</em>
+                          {i.unavailable && <span className="co-line-warn">No longer available. Please remove it from the cart.</span>}
+                          {i.outOfStock && <span className="co-line-warn">Out of stock right now</span>}
                         </span>
 
                         <span className="co-line-qty">{i.quantity}</span>
@@ -422,14 +575,25 @@ function Checkout() {
                 </>
               )}
 
-              <button className="co-place" type="button" disabled>
-                PLACE ORDER
+              {formError && (
+                <p className="co-error co-form-error" role="alert">
+                  {formError}
+                </p>
+              )}
+
+              <button
+                className="co-place"
+                type="submit"
+                form="co-form"
+                disabled={placing || lines.length === 0 || blocked}
+              >
+                {placing ? "PLACING ORDER..." : "PLACE ORDER"}
                 <IconArrow />
               </button>
 
               <p className="co-place-note">
-                Ordering online isn&rsquo;t available yet &mdash; call{" "}
-                <a href={ORDER_PHONE_HREF}>{ORDER_PHONE}</a> to order.
+                {lines.length > 0 && <>You&rsquo;ll pay {inr.format(total)} in cash on delivery. </>}
+                Need help? Call <a href={ORDER_PHONE_HREF}>{ORDER_PHONE}</a>.
               </p>
             </section>
 

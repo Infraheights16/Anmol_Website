@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import Footer from "../components/Footer";
 import promoImage from "../assets/EggPic.png";
+import { DELIVERY_FEE, FREE_DELIVERY_ABOVE } from "../config/shop";
 import "../styles/Cart.css";
 
 /* ---------------------------------------------------------------------
@@ -15,8 +16,6 @@ import "../styles/Cart.css";
    size underneath - one product, three variants. */
 const PRODUCT_TITLE = "ANMOL White Eggs";
 
-const DELIVERY_FEE = 40;
-const FREE_DELIVERY_ABOVE = 400;
 
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",

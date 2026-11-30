@@ -2,6 +2,7 @@
 
 const mongoose = require("mongoose");
 const validator = require("validator"); // Day 7: npm install validator
+const { phoneField } = require("../utils/phone");
 
 // Must match the SUBJECTS list in frontend/src/pages/Contact.jsx.
 // The backend checks it too, because anyone can send any text with Postman.
@@ -15,16 +16,6 @@ const SUBJECTS = [
 
 const STATUSES = ["new", "replied", "closed"];
 
-// Accepts what people actually type - "98765 43210", "+91-98765-43210",
-// "09876543210" - and stores one clean format: "9876543210".
-function normalisePhone(value) {
-  if (typeof value !== "string") return value;
-  let digits = value.replace(/\D/g, ""); // keep digits only
-  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
-  if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
-  return digits;
-}
-
 const enquirySchema = new mongoose.Schema(
   {
     name: {
@@ -35,17 +26,8 @@ const enquirySchema = new mongoose.Schema(
       maxlength: [80, "Name is too long"],
     },
 
-    phone: {
-      type: String,
-      required: [true, "Please enter your phone number"],
-      set: normalisePhone, // sanitizer: runs BEFORE validation, on every assignment
-      validate: {
-        // After normalising it must be exactly 10 digits, AND a real Indian
-        // mobile number (starts with 6-9) according to the validator package.
-        validator: (v) => /^\d{10}$/.test(v) && validator.isMobilePhone(v, "en-IN"),
-        message: "Please enter a valid 10-digit mobile number",
-      },
-    },
+    // Cleaned to 10 digits, then checked as an Indian mobile (utils/phone.js).
+    phone: phoneField,
 
     email: {
       type: String,

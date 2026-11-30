@@ -25,4 +25,12 @@ const contactLimiter = limiter({
   message: "Too many messages from your network. Please try again in 15 minutes, or call us.",
 });
 
-module.exports = { contactLimiter };
+// Placing orders: 10 per IP per 15 minutes. Generous for a family
+// ordering a few times; stops a script flooding the shop with fake orders.
+const orderLimiter = limiter({
+  windowMinutes: 15,
+  max: 10,
+  message: "Too many orders from your network. Please try again in a few minutes, or call us.",
+});
+
+module.exports = { contactLimiter, orderLimiter };
