@@ -84,6 +84,7 @@ Every error response looks like:
 | GET | `/api/delivery/:pincode` | done - instant "do we deliver here?" check |
 | POST | `/api/admin/login` · `/logout` | done - sets / clears the httpOnly login cookie |
 | GET | `/api/admin/me` · `/summary` | done - who is logged in · "new" counts for the sidebar |
+| GET | `/api/admin/stats?days=14` | done - dashboard numbers: per-day orders and value, packs sold, statuses |
 | GET | `/api/admin/orders?status=&q=&page=` | done - list, search by order no. / phone / name |
 | GET | `/api/admin/orders/:id` | done - full order + allowed next statuses |
 | PATCH | `/api/admin/orders/:id/status` | done - `{ status, note }`, only allowed moves; cancel needs a note |

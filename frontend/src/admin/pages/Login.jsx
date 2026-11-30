@@ -19,7 +19,7 @@ export default function Login() {
       // The server answers with a Set-Cookie header; the browser stores the
       // cookie and sends it with every later /api/admin request by itself.
       await api.post("/admin/login", { email, password });
-      navigate(location.state?.from || "/admin/orders", { replace: true });
+      navigate(location.state?.from || "/admin/dashboard", { replace: true });
     } catch (err) {
       setError(err.message);
       setPassword("");

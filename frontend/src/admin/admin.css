@@ -39,33 +39,29 @@
 
 /* ---------- Sidebar ---------- */
 .ad-nav {
-  flex: 1 1 236px;
-  max-width: 100%;
   background: var(--ad-green);
   color: var(--ad-cream);
-  padding: 28px 18px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 28px;
 }
-@media (min-width: 901px) {
-  .ad-nav {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    flex: 0 0 236px;
-  }
+.ad-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 .ad-brand {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 0 8px;
+  min-width: 0;
 }
 .ad-brand img {
   width: 40px;
   height: 40px;
+  flex: none;
   background: var(--ad-cream);
   border-radius: 10px;
   padding: 4px;
@@ -78,6 +74,7 @@
   font-size: 18px;
   font-weight: 800;
   color: #fff;
+  white-space: nowrap;
 }
 .ad-brand-name--lg {
   font-size: 24px;
@@ -94,18 +91,34 @@
   flex-direction: column;
   gap: 4px;
 }
-.ad-shell .ad-nav-link {
+.ad-shell .ad-nav-link,
+.ad-shell .ad-nav-foot a,
+.ad-nav-foot button {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   padding: 12px 14px;
   border-radius: 10px;
+  border: none;
+  background: none;
   color: #e7e1d2;
   text-decoration: none;
+  font: inherit;
   font-size: 14.5px;
   font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
 }
-.ad-shell .ad-nav-link:hover {
+.ad-shell .ad-nav-foot a,
+.ad-nav-foot button {
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: #cfc9b8;
+}
+.ad-shell .ad-nav-link:hover,
+.ad-shell .ad-nav-foot a:hover,
+.ad-nav-foot button:hover {
   color: #fff;
   background: #21422a;
 }
@@ -113,6 +126,14 @@
   background: var(--ad-green-2);
   color: #fff;
   font-weight: 600;
+}
+.ad-nav-icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.ad-nav-label {
+  flex: 1;
 }
 .ad-badge {
   background: #3d5f44;
@@ -123,9 +144,23 @@
   border-radius: 999px;
 }
 .ad-nav-link.active .ad-badge,
-.ad-nav-links .ad-nav-link:first-child .ad-badge {
+.ad-badge--gold {
   background: var(--ad-gold);
   color: var(--ad-green);
+}
+/* Small gold dot: "something new here", used when labels are hidden */
+.ad-dot-badge {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ad-gold);
+  border: 2px solid var(--ad-green);
+}
+.ad-dot-badge--icon {
+  display: none;
 }
 .ad-nav-foot {
   margin-top: auto;
@@ -135,48 +170,108 @@
   border-top: 1px solid #2f5238;
   padding-top: 18px;
 }
-.ad-shell .ad-nav-foot a,
-.ad-nav-foot button {
-  text-align: left;
-  padding: 10px 14px;
-  background: none;
-  border: none;
-  color: #cfc9b8;
-  text-decoration: none;
-  font: inherit;
-  font-size: 13.5px;
-  cursor: pointer;
+.ad-collapse-btn .ad-nav-icon {
+  transition: transform 0.2s;
 }
-.ad-shell .ad-nav-foot a:hover,
-.ad-nav-foot button:hover {
-  color: #fff;
+.ad-menu-btn {
+  display: none;
 }
 
-/* Phone: the sidebar becomes a compact bar above the page. */
-@media (max-width: 900px) {
+/* Computer: fixed sidebar that can collapse to icons */
+@media (min-width: 901px) {
+  .ad-shell {
+    flex-wrap: nowrap;
+  }
   .ad-nav {
-    padding: 16px 14px;
-    gap: 14px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex: 0 0 236px;
+    width: 236px;
+    padding: 28px 18px;
+    gap: 28px;
+    overflow: hidden;
+    transition: flex-basis 0.2s, width 0.2s, padding 0.2s;
   }
-  .ad-nav-links {
-    flex-direction: row;
-    flex-wrap: wrap;
+  .ad-shell.is-collapsed .ad-nav {
+    flex-basis: 76px;
+    width: 76px;
+    padding: 28px 12px;
   }
-  .ad-shell .ad-nav-link {
-    flex: 1 1 auto;
-    gap: 8px;
-    padding: 10px 12px;
+  .is-collapsed .ad-brand {
+    padding: 0 6px;
+  }
+  .is-collapsed .ad-nav-text {
+    display: none;
+  }
+  .is-collapsed .ad-shell .ad-nav-link,
+  .is-collapsed .ad-nav-link,
+  .is-collapsed .ad-nav-foot a,
+  .is-collapsed .ad-nav-foot button {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .is-collapsed .ad-dot-badge--icon {
+    display: block;
+  }
+  .is-collapsed .ad-collapse-btn .ad-nav-icon {
+    transform: rotate(180deg);
+  }
+}
+
+/* Phone: a top bar; the menu button shows / hides the links */
+@media (max-width: 900px) {
+  .ad-shell {
+    flex-direction: column;
+  }
+  .ad-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .ad-brand img {
+    width: 36px;
+    height: 36px;
+  }
+  .ad-menu-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #2f5238;
+    border-radius: 10px;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  .ad-menu-btn .ad-dot-badge {
+    top: 6px;
+    right: 6px;
+  }
+  .ad-nav-links,
+  .ad-nav-foot {
+    display: none;
+  }
+  .ad-nav.is-open .ad-nav-links,
+  .ad-nav.is-open .ad-nav-foot {
+    display: flex;
   }
   .ad-nav-foot {
-    flex-direction: row;
-    justify-content: space-between;
     padding-top: 8px;
+  }
+  .ad-collapse-btn {
+    display: none !important;
   }
 }
 
 /* ---------- Page layout ---------- */
 .ad-main {
-  flex: 999 1 560px;
+  flex: 1 1 auto;
   min-width: 0;
   padding: 36px 32px 48px;
   box-sizing: border-box;
@@ -190,7 +285,6 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
-  max-width: 1240px;
 }
 .ad-head {
   display: flex;
@@ -862,6 +956,169 @@
   width: 20px;
   height: 20px;
   accent-color: var(--ad-green);
+}
+
+/* ---------- Dashboard ---------- */
+.ad-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .ad-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .ad-stat {
+    padding: 14px;
+  }
+  .ad-stat-value {
+    font-size: 22px;
+  }
+}
+.ad-stat {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ad-stat.is-highlight {
+  background: #fffbf1;
+  border-color: #f0dcae;
+}
+.ad-stat-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ad-muted);
+}
+.ad-stat-value {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ad-green);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.ad-stat-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ad-muted);
+}
+.ad-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ad-seg {
+  display: inline-flex;
+  border: 1px solid var(--ad-input-line);
+  border-radius: 999px;
+  padding: 3px;
+  background: #fff;
+}
+.ad-seg button {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: #2b3527;
+  cursor: pointer;
+}
+.ad-seg button[aria-pressed="true"] {
+  background: var(--ad-green);
+  color: #fff;
+  font-weight: 600;
+}
+.ad-chart {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+}
+.ad-chart svg {
+  display: block;
+}
+.ad-chart rect:focus {
+  outline: none;
+}
+.ad-chart rect:focus-visible {
+  outline: 2px solid var(--ad-gold);
+}
+.ad-axis {
+  font-size: 11.5px;
+  fill: var(--ad-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ad-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--ad-green);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(23, 53, 31, 0.18);
+}
+.ad-chart-table {
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--ad-line);
+  border-radius: 10px;
+}
+.ad-chart-table .ad-table {
+  min-width: 0;
+}
+.ad-link-btn {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ad-green);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ad-barlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ad-barlist li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 6px;
+  font-size: 14px;
+}
+.ad-barlist-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ad-barlist-track {
+  grid-column: 1 / -1;
+  height: 10px;
+  border-radius: 999px;
+  background: #f3efe6;
+  overflow: hidden;
+}
+.ad-barlist-bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+  background: #2f7a45;
 }
 
 /* ---------- Login ---------- */

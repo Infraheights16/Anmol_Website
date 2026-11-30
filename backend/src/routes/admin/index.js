@@ -28,6 +28,7 @@ router.get("/summary", async (req, res) => {
   res.json({ newOrders, newEnquiries });
 });
 
+router.use("/stats", require("./stats"));
 router.use("/orders", require("./orders"));
 router.use("/enquiries", require("./enquiries"));
 router.use("/products", require("./products"));

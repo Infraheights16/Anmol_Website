@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import AdminLayout from "./AdminLayout";
 import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
 import Orders from "./pages/Orders";
 import OrderDetail from "./pages/OrderDetail";
 import Enquiries from "./pages/Enquiries";
@@ -30,12 +31,13 @@ export default function AdminApp() {
     <Routes>
       <Route path="login" element={<Login />} />
       <Route element={<AdminLayout />}>
-        <Route index element={<Navigate to="orders" replace />} />
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<Dashboard />} />
         <Route path="orders" element={<Orders />} />
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="enquiries" element={<Enquiries />} />
         <Route path="products" element={<Products />} />
-        <Route path="*" element={<Navigate to="orders" replace />} />
+        <Route path="*" element={<Navigate to="dashboard" replace />} />
       </Route>
     </Routes>
   );

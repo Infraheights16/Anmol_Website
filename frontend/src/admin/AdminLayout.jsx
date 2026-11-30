@@ -2,17 +2,32 @@
 //
 // The browser can't read the httpOnly login cookie, so the only way to
 // know "am I logged in?" is to ask the server: GET /api/admin/me.
+//
+// Sidebar: on a computer it can collapse to a thin strip of icons (the
+// choice is remembered in localStorage). On a phone it's a top bar with a
+// menu button that opens and closes the links.
 
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import logo from "../assets/anmol-logo.png";
 
+const COLLAPSED_KEY = "anmol_admin_nav_collapsed";
+
 export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [admin, setAdmin] = useState(null);
   const [summary, setSummary] = useState({ newOrders: 0, newEnquiries: 0 });
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_KEY) === "1");
+  const [menuOpen, setMenuOpen] = useState(false); // phone only
+
+  function toggleCollapsed() {
+    setCollapsed((c) => {
+      localStorage.setItem(COLLAPSED_KEY, c ? "0" : "1");
+      return !c;
+    });
+  }
 
   const toLogin = useCallback(() => {
     navigate("/admin/login", { replace: true, state: { from: location.pathname + location.search } });
@@ -54,37 +69,82 @@ export default function AdminLayout() {
 
   if (!admin) return <div className="ad-loading">Loading…</div>;
 
+  const links = [
+    { to: "/admin/dashboard", label: "Dashboard", icon: <IconChart />, count: 0 },
+    { to: "/admin/orders", label: "Orders", icon: <IconBag />, count: summary.newOrders, gold: true },
+    { to: "/admin/enquiries", label: "Enquiries", icon: <IconChat />, count: summary.newEnquiries },
+    { to: "/admin/products", label: "Products", icon: <IconEgg />, count: 0 },
+  ];
+
   return (
-    <div className="ad-shell">
-      <nav className="ad-nav" aria-label="Admin">
-        <div className="ad-brand">
-          <img src={logo} alt="" />
-          <div>
-            <p className="ad-brand-name">ANMOL EGG</p>
-            <p className="ad-brand-tag">ADMIN</p>
+    <div className={`ad-shell${collapsed ? " is-collapsed" : ""}`}>
+      <nav className={`ad-nav${menuOpen ? " is-open" : ""}`} aria-label="Admin">
+        <div className="ad-nav-top">
+          <div className="ad-brand">
+            <img src={logo} alt="" />
+            <div className="ad-nav-text">
+              <p className="ad-brand-name">ANMOL EGG</p>
+              <p className="ad-brand-tag">ADMIN</p>
+            </div>
           </div>
+          {/* Phone: open / close the menu */}
+          <button
+            type="button"
+            className="ad-menu-btn"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            {menuOpen ? <IconClose /> : <IconMenu />}
+            {!menuOpen && summary.newOrders + summary.newEnquiries > 0 && <span className="ad-dot-badge" />}
+          </button>
         </div>
 
         <div className="ad-nav-links">
-          <NavLink to="/admin/orders" className="ad-nav-link">
-            Orders
-            {summary.newOrders > 0 && <span className="ad-badge">{summary.newOrders} new</span>}
-          </NavLink>
-          <NavLink to="/admin/enquiries" className="ad-nav-link">
-            Enquiries
-            {summary.newEnquiries > 0 && <span className="ad-badge">{summary.newEnquiries} new</span>}
-          </NavLink>
-          <NavLink to="/admin/products" className="ad-nav-link">
-            Products
-          </NavLink>
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              className="ad-nav-link"
+              title={collapsed ? l.label : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span className="ad-nav-icon">
+                {l.icon}
+                {l.count > 0 && <span className="ad-dot-badge ad-dot-badge--icon" />}
+              </span>
+              <span className="ad-nav-text ad-nav-label">{l.label}</span>
+              {l.count > 0 && <span className={`ad-badge ad-nav-text${l.gold ? " ad-badge--gold" : ""}`}>{l.count} new</span>}
+            </NavLink>
+          ))}
         </div>
 
         <div className="ad-nav-foot">
-          <a href="/" target="_blank" rel="noreferrer">
-            View website ↗
+          <a href="/" target="_blank" rel="noreferrer" title={collapsed ? "View website" : undefined}>
+            <span className="ad-nav-icon">
+              <IconExternal />
+            </span>
+            <span className="ad-nav-text">View website ↗</span>
           </a>
-          <button type="button" onClick={logout}>
-            Log out
+          <button type="button" onClick={logout} title={collapsed ? "Log out" : undefined}>
+            <span className="ad-nav-icon">
+              <IconLogout />
+            </span>
+            <span className="ad-nav-text">Log out</span>
+          </button>
+          {/* Computer: collapse / expand the sidebar */}
+          <button
+            type="button"
+            className="ad-collapse-btn"
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : undefined}
+            onClick={toggleCollapsed}
+          >
+            <span className="ad-nav-icon">
+              <IconChevron />
+            </span>
+            <span className="ad-nav-text">Collapse</span>
           </button>
         </div>
       </nav>
@@ -95,3 +155,70 @@ export default function AdminLayout() {
     </div>
   );
 }
+
+// Simple line icons (inline SVG, coloured by the text colour).
+const Svg = ({ children }) => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {children}
+  </svg>
+);
+const IconChart = () => (
+  <Svg>
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </Svg>
+);
+const IconBag = () => (
+  <Svg>
+    <path d="M3 7h18l-2 12H5z" />
+    <path d="M8 7a4 4 0 0 1 8 0" />
+  </Svg>
+);
+const IconChat = () => (
+  <Svg>
+    <path d="M4 5h16v11H8l-4 4z" />
+  </Svg>
+);
+const IconEgg = () => (
+  <Svg>
+    <ellipse cx="12" cy="13" rx="6.5" ry="8" />
+  </Svg>
+);
+const IconExternal = () => (
+  <Svg>
+    <path d="M14 4h6v6" />
+    <path d="M20 4l-9 9" />
+    <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+  </Svg>
+);
+const IconLogout = () => (
+  <Svg>
+    <path d="M9 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4" />
+    <path d="M16 16l4-4-4-4" />
+    <path d="M20 12H9" />
+  </Svg>
+);
+const IconChevron = () => (
+  <Svg>
+    <path d="M15 6l-6 6 6 6" />
+  </Svg>
+);
+const IconMenu = () => (
+  <Svg>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Svg>
+);
+const IconClose = () => (
+  <Svg>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </Svg>
+);
