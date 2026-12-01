@@ -22,6 +22,18 @@
   font-family: "Poppins", system-ui, sans-serif;
   color: var(--anm-text);
 }
+/* The customer site locks html/body with overflow:hidden on desktop (its
+   snap-scroll layout, index.css), so the page itself never scrolls there.
+   The admin therefore scrolls inside its own box. On phones (<=900px)
+   index.css restores normal page scrolling, so we leave that alone. */
+@media (min-width: 901px) {
+  .anm-shell,
+  .anm-login-page,
+  .anm-loading {
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
 .anm-loading {
   display: grid;
   place-items: center;
