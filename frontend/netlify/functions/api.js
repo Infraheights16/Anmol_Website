@@ -18,7 +18,9 @@
 process.env.TRUST_PROXY_HOPS = "0";
 process.env.ENV_NAME = process.env.ENV_NAME || "netlify"; // no .env file here
 
-const serverless = require("../../../backend/node_modules/serverless-http");
+// A frontend dependency, so it resolves normally from frontend/node_modules.
+// (A hard-coded path into backend/node_modules was left out of the deploy.)
+const serverless = require("serverless-http");
 const app = require("../../../backend/src/app");
 const { connectDB } = require("../../../backend/src/config/db");
 const { MONGODB_URI } = require("../../../backend/src/config/env");

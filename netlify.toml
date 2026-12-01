@@ -18,6 +18,9 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "zisi" # copy node_modules as-is; mongoose doesn't like being re-bundled
+  # The function require()s the backend from outside frontend/. Ship the
+  # backend's code and installed packages with it, so nothing is missed.
+  included_files = ["../backend/src/**", "../backend/package.json", "../backend/node_modules/**"]
 
 # Every /api/* request goes to that function (status 200 = rewrite: the
 # browser keeps seeing /api/..., so no CORS and the admin cookie works).
