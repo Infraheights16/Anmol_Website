@@ -51,22 +51,22 @@ export default function Dashboard() {
     })) || [];
 
   return (
-    <div className="ad-page">
-      <div className="ad-head">
+    <div className="anm-page">
+      <div className="anm-head">
         <div>
-          <h1 className="ad-title">Dashboard</h1>
-          <p className="ad-sub">
+          <h1 className="anm-title">Dashboard</h1>
+          <p className="anm-sub">
             {stats ? `${shortDate(stats.from)} – today` : "Loading…"} · cancelled orders are left out
           </p>
         </div>
-        <div role="tablist" aria-label="Date range" className="ad-tabs">
+        <div role="tablist" aria-label="Date range" className="anm-tabs">
           {RANGES.map((r) => (
             <button
               key={r}
               type="button"
               role="tab"
               aria-selected={days === r}
-              className="ad-tab"
+              className="anm-tab"
               onClick={() => setParams(r === 14 ? {} : { days: r })}
             >
               {r} days
@@ -75,11 +75,11 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {error && <p className="ad-alert">{error}</p>}
+      {error && <p className="anm-alert">{error}</p>}
 
       {stats && (
         <>
-          <div className="ad-stats">
+          <div className="anm-stats">
             <Stat label="Orders" value={stats.totals.orders} sub={`${stats.today.orders} today`} />
             <Stat label="Order value" value={rupees(stats.totals.value)} sub={`${rupees(stats.today.value)} today`} />
             <Stat label="Average order" value={rupees(stats.totals.avgOrder)} sub="per order, incl. delivery" />
@@ -87,7 +87,7 @@ export default function Dashboard() {
               label="Waiting to confirm"
               value={stats.byStatus.new}
               sub={
-                <Link to="/admin/orders?status=new" className="ad-semibold">
+                <Link to="/admin/orders?status=new" className="anm-semibold">
                   Open new orders →
                 </Link>
               }
@@ -95,10 +95,10 @@ export default function Dashboard() {
             />
           </div>
 
-          <section className="ad-card ad-section">
-            <div className="ad-chart-head">
+          <section className="anm-card anm-section">
+            <div className="anm-chart-head">
               <h2>{isValue ? "Order value per day" : "Orders per day"}</h2>
-              <div className="ad-seg" role="group" aria-label="Show">
+              <div className="anm-seg" role="group" aria-label="Show">
                 <button type="button" aria-pressed={!isValue} onClick={() => setMetric("orders")}>
                   Orders
                 </button>
@@ -109,15 +109,15 @@ export default function Dashboard() {
             </div>
 
             {showTable ? (
-              <div className="ad-table-wrap ad-chart-table">
-                <table className="ad-table">
+              <div className="anm-table-wrap anm-chart-table">
+                <table className="anm-table">
                   <thead>
                     <tr>
                       <th scope="col">DAY</th>
-                      <th scope="col" className="ad-right">
+                      <th scope="col" className="anm-right">
                         ORDERS
                       </th>
-                      <th scope="col" className="ad-right">
+                      <th scope="col" className="anm-right">
                         ORDER VALUE
                       </th>
                     </tr>
@@ -126,8 +126,8 @@ export default function Dashboard() {
                     {[...daily].reverse().map((d) => (
                       <tr key={d.key}>
                         <td>{d.label}</td>
-                        <td className="ad-right">{d.orders}</td>
-                        <td className="ad-right">{rupees(d.money)}</td>
+                        <td className="anm-right">{d.orders}</td>
+                        <td className="anm-right">{rupees(d.money)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -143,13 +143,13 @@ export default function Dashboard() {
                 ariaLabel={`${isValue ? "Order value" : "Orders"} per day for the last ${days} days`}
               />
             )}
-            <button type="button" className="ad-link-btn" onClick={() => setShowTable((t) => !t)}>
+            <button type="button" className="anm-link-btn" onClick={() => setShowTable((t) => !t)}>
               {showTable ? "Show chart" : "Show as table"}
             </button>
           </section>
 
-          <div className="ad-cols">
-            <section className="ad-card ad-section ad-col">
+          <div className="anm-cols">
+            <section className="anm-card anm-section anm-col">
               <h2>Packs sold</h2>
               <BarList
                 rows={stats.byPack.map((p) => ({
@@ -162,7 +162,7 @@ export default function Dashboard() {
                 empty="No packs sold in this period."
               />
             </section>
-            <section className="ad-card ad-section ad-col">
+            <section className="anm-card anm-section anm-col">
               <h2>Orders by status</h2>
               <BarList
                 rows={Object.entries(stats.byStatus).map(([s, n]) => ({
@@ -173,7 +173,7 @@ export default function Dashboard() {
                 format={String}
                 empty="No orders in this period."
               />
-              <p className="ad-small">Includes cancelled orders ({stats.totals.cancelled}).</p>
+              <p className="anm-small">Includes cancelled orders ({stats.totals.cancelled}).</p>
             </section>
           </div>
         </>
@@ -184,10 +184,10 @@ export default function Dashboard() {
 
 function Stat({ label, value, sub, highlight }) {
   return (
-    <div className={`ad-card ad-stat${highlight ? " is-highlight" : ""}`}>
-      <p className="ad-stat-label">{label}</p>
-      <p className="ad-stat-value">{value}</p>
-      <p className="ad-stat-sub">{sub}</p>
+    <div className={`anm-card anm-stat${highlight ? " is-highlight" : ""}`}>
+      <p className="anm-stat-label">{label}</p>
+      <p className="anm-stat-value">{value}</p>
+      <p className="anm-stat-sub">{sub}</p>
     </div>
   );
 }

@@ -67,7 +67,7 @@ export default function AdminLayout() {
     navigate("/admin/login", { replace: true });
   }
 
-  if (!admin) return <div className="ad-loading">Loading…</div>;
+  if (!admin) return <div className="anm-loading">Loading…</div>;
 
   const links = [
     { to: "/admin/dashboard", label: "Dashboard", icon: <IconChart />, count: 0 },
@@ -78,79 +78,79 @@ export default function AdminLayout() {
   ];
 
   return (
-    <div className={`ad-shell${collapsed ? " is-collapsed" : ""}`}>
-      <nav className={`ad-nav${menuOpen ? " is-open" : ""}`} aria-label="Admin">
-        <div className="ad-nav-top">
-          <div className="ad-brand">
+    <div className={`anm-shell${collapsed ? " is-collapsed" : ""}`}>
+      <nav className={`anm-nav${menuOpen ? " is-open" : ""}`} aria-label="Admin">
+        <div className="anm-nav-top">
+          <div className="anm-brand">
             <img src={logo} alt="" />
-            <div className="ad-nav-text">
-              <p className="ad-brand-name">ANMOL EGG</p>
-              <p className="ad-brand-tag">ADMIN</p>
+            <div className="anm-nav-text">
+              <p className="anm-brand-name">ANMOL EGG</p>
+              <p className="anm-brand-tag">ADMIN</p>
             </div>
           </div>
           {/* Phone: open / close the menu */}
           <button
             type="button"
-            className="ad-menu-btn"
+            className="anm-menu-btn"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((o) => !o)}
           >
             {menuOpen ? <IconClose /> : <IconMenu />}
-            {!menuOpen && summary.newOrders + summary.newEnquiries > 0 && <span className="ad-dot-badge" />}
+            {!menuOpen && summary.newOrders + summary.newEnquiries > 0 && <span className="anm-dot-badge" />}
           </button>
         </div>
 
-        <div className="ad-nav-links">
+        <div className="anm-nav-links">
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
-              className="ad-nav-link"
+              className="anm-nav-link"
               title={collapsed ? l.label : undefined}
               onClick={() => setMenuOpen(false)}
             >
-              <span className="ad-nav-icon">
+              <span className="anm-nav-icon">
                 {l.icon}
-                {l.count > 0 && <span className="ad-dot-badge ad-dot-badge--icon" />}
+                {l.count > 0 && <span className="anm-dot-badge anm-dot-badge--icon" />}
               </span>
-              <span className="ad-nav-text ad-nav-label">{l.label}</span>
-              {l.count > 0 && <span className={`ad-badge ad-nav-text${l.gold ? " ad-badge--gold" : ""}`}>{l.count} new</span>}
+              <span className="anm-nav-text anm-nav-label">{l.label}</span>
+              {l.count > 0 && <span className={`anm-badge anm-nav-text${l.gold ? " anm-badge--gold" : ""}`}>{l.count} new</span>}
             </NavLink>
           ))}
         </div>
 
-        <div className="ad-nav-foot">
+        <div className="anm-nav-foot">
           <a href="/" target="_blank" rel="noreferrer" title={collapsed ? "View website" : undefined}>
-            <span className="ad-nav-icon">
+            <span className="anm-nav-icon">
               <IconExternal />
             </span>
-            <span className="ad-nav-text">View website ↗</span>
+            <span className="anm-nav-text">View website ↗</span>
           </a>
           <button type="button" onClick={logout} title={collapsed ? "Log out" : undefined}>
-            <span className="ad-nav-icon">
+            <span className="anm-nav-icon">
               <IconLogout />
             </span>
-            <span className="ad-nav-text">Log out</span>
+            <span className="anm-nav-text">Log out</span>
           </button>
           {/* Computer: collapse / expand the sidebar */}
           <button
             type="button"
-            className="ad-collapse-btn"
+            className="anm-collapse-btn"
             aria-expanded={!collapsed}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             title={collapsed ? "Expand sidebar" : undefined}
             onClick={toggleCollapsed}
           >
-            <span className="ad-nav-icon">
+            <span className="anm-nav-icon">
               <IconChevron />
             </span>
-            <span className="ad-nav-text">Collapse</span>
+            <span className="anm-nav-text">Collapse</span>
           </button>
         </div>
       </nav>
 
-      <main className="ad-main">
+      <main className="anm-main">
         <Outlet context={{ admin, handleError, refreshSummary }} />
       </main>
     </div>

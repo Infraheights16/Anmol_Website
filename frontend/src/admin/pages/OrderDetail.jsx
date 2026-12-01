@@ -71,15 +71,15 @@ export default function OrderDetail() {
 
   if (loadError) {
     return (
-      <div className="ad-page">
-        <Link to={backTo} className="ad-back">
+      <div className="anm-page">
+        <Link to={backTo} className="anm-back">
           ← All orders
         </Link>
-        <p className="ad-alert">{loadError}</p>
+        <p className="anm-alert">{loadError}</p>
       </div>
     );
   }
-  if (!order) return <div className="ad-page ad-dim">Loading…</div>;
+  if (!order) return <div className="anm-page anm-dim">Loading…</div>;
 
   const forward = allowed.find((s) => s !== "cancelled");
   const canCancel = allowed.includes("cancelled");
@@ -87,22 +87,22 @@ export default function OrderDetail() {
   const placedEntry = order.statusHistory.find((h) => h.status === "new");
 
   return (
-    <div className="ad-page">
-      <Link to={backTo} className="ad-back">
+    <div className="anm-page">
+      <Link to={backTo} className="anm-back">
         ← All orders
       </Link>
 
-      <div className="ad-head ad-head--center">
-        <div className="ad-head-left">
-          <h1 className="ad-title">{order.orderNumber}</h1>
+      <div className="anm-head anm-head--center">
+        <div className="anm-head-left">
+          <h1 className="anm-title">{order.orderNumber}</h1>
           <StatusPill status={order.status} large />
-          <span className="ad-sub">Placed {formatWhen(order.createdAt).replace(/^T/, "t").replace(/^Y/, "y")}</span>
+          <span className="anm-sub">Placed {formatWhen(order.createdAt).replace(/^T/, "t").replace(/^Y/, "y")}</span>
         </div>
-        <div className="ad-actions">
+        <div className="anm-actions">
           {canCancel && (
             <button
               type="button"
-              className="ad-btn ad-btn--danger ad-btn--tall"
+              className="anm-btn anm-btn--danger anm-btn--tall"
               onClick={() => {
                 setNextStatus("cancelled");
                 setSaveError("Type a reason under “Note”, then press Save status.");
@@ -115,7 +115,7 @@ export default function OrderDetail() {
           {forward && (
             <button
               type="button"
-              className="ad-btn ad-btn--primary ad-btn--tall"
+              className="anm-btn anm-btn--primary anm-btn--tall"
               disabled={saving}
               onClick={() => changeStatus(forward)}
             >
@@ -125,26 +125,26 @@ export default function OrderDetail() {
         </div>
       </div>
 
-      <div className="ad-cols">
-        <div className="ad-col ad-col--wide">
-          <section className="ad-card ad-section">
+      <div className="anm-cols">
+        <div className="anm-col anm-col--wide">
+          <section className="anm-card anm-section">
             <h2>Items</h2>
             {order.items.map((item) => (
-              <div className="ad-item" key={item.slug}>
-                <div className="ad-item-img" aria-hidden="true">
+              <div className="anm-item" key={item.slug}>
+                <div className="anm-item-img" aria-hidden="true">
                   {item.image && <img src={item.image} alt="" />}
                 </div>
-                <div className="ad-item-text">
-                  <p className="ad-semibold">{item.name}</p>
-                  <p className="ad-cell-sub">
+                <div className="anm-item-text">
+                  <p className="anm-semibold">{item.name}</p>
+                  <p className="anm-cell-sub">
                     {item.packLabel} · {rupees(item.unitPrice)} each (price when ordered)
                   </p>
                 </div>
-                <p className="ad-dim">× {item.quantity}</p>
-                <p className="ad-item-total">{rupees(item.lineTotal)}</p>
+                <p className="anm-dim">× {item.quantity}</p>
+                <p className="anm-item-total">{rupees(item.lineTotal)}</p>
               </div>
             ))}
-            <dl className="ad-sums">
+            <dl className="anm-sums">
               <dt>Subtotal</dt>
               <dd>{rupees(order.subtotal)}</dd>
               <dt>
@@ -156,48 +156,48 @@ export default function OrderDetail() {
                     : ` (under ${rupees(FREE_DELIVERY_ABOVE)})`}
               </dt>
               <dd>{rupees(order.deliveryFee)}</dd>
-              <dt className="ad-sums-total">Total</dt>
-              <dd className="ad-sums-total">{rupees(order.total)}</dd>
+              <dt className="anm-sums-total">Total</dt>
+              <dd className="anm-sums-total">{rupees(order.total)}</dd>
             </dl>
             {order.status !== "cancelled" && (
-              <p className="ad-cod">
+              <p className="anm-cod">
                 <b>Cash on delivery:</b> collect {rupees(order.total)} at the door.
               </p>
             )}
           </section>
 
-          <section className="ad-card ad-section">
+          <section className="anm-card anm-section">
             <h2>Timeline</h2>
             <Timeline order={order} placedAt={placedEntry?.at || order.createdAt} />
           </section>
         </div>
 
-        <div className="ad-col">
-          <section className="ad-card ad-section">
+        <div className="anm-col">
+          <section className="anm-card anm-section">
             <h2>Customer</h2>
-            <p className="ad-cust-name">{order.customer.name}</p>
-            <p className="ad-cust-contact">
+            <p className="anm-cust-name">{order.customer.name}</p>
+            <p className="anm-cust-contact">
               +91 {formatPhone(phone)}
               {order.customer.email && (
                 <>
                   <br />
-                  <span className="ad-dim">{order.customer.email}</span>
+                  <span className="anm-dim">{order.customer.email}</span>
                 </>
               )}
             </p>
-            <div className="ad-btn-row">
-              <a href={`tel:+91${phone}`} className="ad-btn ad-btn--primary">
+            <div className="anm-btn-row">
+              <a href={`tel:+91${phone}`} className="anm-btn anm-btn--primary">
                 Call
               </a>
-              <a href={`https://wa.me/91${phone}`} target="_blank" rel="noreferrer" className="ad-btn ad-btn--outline">
+              <a href={`https://wa.me/91${phone}`} target="_blank" rel="noreferrer" className="anm-btn anm-btn--outline">
                 WhatsApp
               </a>
             </div>
           </section>
 
-          <section className="ad-card ad-section ad-section--tight">
+          <section className="anm-card anm-section anm-section--tight">
             <h2>Delivery address</h2>
-            <address className="ad-address">
+            <address className="anm-address">
               {order.address.line1}
               {order.address.landmark && (
                 <>
@@ -208,20 +208,20 @@ export default function OrderDetail() {
               <br />
               {order.address.city} – {order.address.pincode}
             </address>
-            <p className="ad-small">
+            <p className="anm-small">
               <b>Delivery slot:</b> {order.slot === "express" ? "Express" : "Standard"}
             </p>
           </section>
 
-          <section className="ad-card ad-section">
+          <section className="anm-card anm-section">
             <h2>Change status</h2>
             {allowed.length === 0 ? (
-              <p className="ad-small">
+              <p className="anm-small">
                 This order is {ORDER_STATUS_LABEL[order.status].toLowerCase()}. Its status can't change any more.
               </p>
             ) : (
               <form
-                className="ad-status-form"
+                className="anm-status-form"
                 onSubmit={(e) => {
                   e.preventDefault();
                   changeStatus(nextStatus, note);
@@ -235,7 +235,7 @@ export default function OrderDetail() {
                     </option>
                   ))}
                 </select>
-                <p className="ad-small">Only moves allowed from “{ORDER_STATUS_LABEL[order.status]}” are listed.</p>
+                <p className="anm-small">Only moves allowed from “{ORDER_STATUS_LABEL[order.status]}” are listed.</p>
                 <label htmlFor="status-note">
                   Note {nextStatus === "cancelled" ? "(reason, required)" : "(optional)"}
                 </label>
@@ -253,14 +253,14 @@ export default function OrderDetail() {
                   onChange={(e) => setNote(e.target.value)}
                 />
                 {saveError && (
-                  <p className="ad-field-error" role="alert">
+                  <p className="anm-field-error" role="alert">
                     {saveError}
                   </p>
                 )}
-                <button type="submit" className="ad-btn ad-btn--primary" disabled={saving}>
+                <button type="submit" className="anm-btn anm-btn--primary" disabled={saving}>
                   {saving ? "Saving…" : "Save status"}
                 </button>
-                {canCancel && <p className="ad-small">Cancelling needs a reason.</p>}
+                {canCancel && <p className="anm-small">Cancelling needs a reason.</p>}
               </form>
             )}
           </section>
@@ -284,15 +284,15 @@ function Timeline({ order, placedAt }) {
   if (cancelled) rows.push({ status: "cancelled", entry: cancelled });
 
   return (
-    <ol className="ad-timeline">
+    <ol className="anm-timeline">
       {rows.map(({ status, entry }) => (
         <li key={status} className={entry ? "is-done" : ""}>
-          <span className={`ad-dot${status === "cancelled" ? " ad-dot--cancel" : ""}`} aria-hidden="true" />
+          <span className={`anm-dot${status === "cancelled" ? " anm-dot--cancel" : ""}`} aria-hidden="true" />
           {entry ? (
             <span>
               <b>{STEP_LABEL[status]}</b>
               <br />
-              <span className="ad-cell-sub">
+              <span className="anm-cell-sub">
                 {formatWhen(entry.at)}
                 {entry.note && ` · ${entry.note}`}
               </span>

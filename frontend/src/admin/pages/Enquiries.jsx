@@ -78,20 +78,20 @@ export default function Enquiries() {
   }
 
   return (
-    <div className="ad-page">
+    <div className="anm-page">
       <div>
-        <h1 className="ad-title">Enquiries</h1>
-        <p className="ad-sub">Messages from the website's Contact form</p>
+        <h1 className="anm-title">Enquiries</h1>
+        <p className="anm-sub">Messages from the website's Contact form</p>
       </div>
 
-      <div role="tablist" aria-label="Filter by status" className="ad-tabs">
+      <div role="tablist" aria-label="Filter by status" className="anm-tabs">
         {TABS.map((t) => (
           <button
             key={t}
             type="button"
             role="tab"
             aria-selected={status === t}
-            className="ad-tab"
+            className="anm-tab"
             onClick={() => setParams(t === "new" ? {} : { status: t })}
           >
             {t === "all" ? "All" : ENQUIRY_STATUS_LABEL[t]}
@@ -100,72 +100,72 @@ export default function Enquiries() {
         ))}
       </div>
 
-      {error && <p className="ad-alert">{error}</p>}
+      {error && <p className="anm-alert">{error}</p>}
 
-      <div className="ad-cols">
-        <ul className="ad-enq-list">
+      <div className="anm-cols">
+        <ul className="anm-enq-list">
           {data?.enquiries.map((e) => (
             <li key={e.id}>
               <button
                 type="button"
-                className={`ad-enq-item${e.id === selected?.id ? " is-selected" : ""}`}
+                className={`anm-enq-item${e.id === selected?.id ? " is-selected" : ""}`}
                 aria-current={e.id === selected?.id ? "true" : undefined}
                 onClick={() => open(e)}
               >
-                <span className="ad-enq-top">
-                  <span className={e.status === "new" ? "ad-strong" : "ad-semibold"}>{e.name}</span>
-                  <span className="ad-enq-when">{formatWhen(e.createdAt)}</span>
+                <span className="anm-enq-top">
+                  <span className={e.status === "new" ? "anm-strong" : "anm-semibold"}>{e.name}</span>
+                  <span className="anm-enq-when">{formatWhen(e.createdAt)}</span>
                 </span>
-                <span className={`ad-enq-subject${e.status === "new" ? " is-new" : ""}`}>
+                <span className={`anm-enq-subject${e.status === "new" ? " is-new" : ""}`}>
                   {e.subject}
                   {e.status !== "new" && ` · ${ENQUIRY_STATUS_LABEL[e.status]}`}
                 </span>
-                <span className="ad-enq-preview">{e.message}</span>
+                <span className="anm-enq-preview">{e.message}</span>
               </button>
             </li>
           ))}
           {data && data.enquiries.length === 0 && (
-            <li className="ad-card ad-empty">
+            <li className="anm-card anm-empty">
               {status === "new" ? "No new enquiries. All caught up!" : "Nothing here."}
             </li>
           )}
           {data && data.total > data.enquiries.length && (
-            <li className="ad-small">Showing the newest {data.enquiries.length} of {data.total}.</li>
+            <li className="anm-small">Showing the newest {data.enquiries.length} of {data.total}.</li>
           )}
         </ul>
 
-        <section ref={detailRef} className="ad-card ad-enq-detail" aria-live="polite">
+        <section ref={detailRef} className="anm-card anm-enq-detail" aria-live="polite">
           {!selected ? (
-            <p className="ad-dim">{data ? "Pick an enquiry to read it." : "Loading…"}</p>
+            <p className="anm-dim">{data ? "Pick an enquiry to read it." : "Loading…"}</p>
           ) : (
             <>
-              <div className="ad-head-left">
-                <h2 className="ad-enq-name">{selected.name}</h2>
+              <div className="anm-head-left">
+                <h2 className="anm-enq-name">{selected.name}</h2>
                 <StatusPill status={selected.status} kind="enquiry" />
               </div>
-              <dl className="ad-enq-facts">
+              <dl className="anm-enq-facts">
                 <dt>Subject</dt>
-                <dd className="ad-semibold">{selected.subject}</dd>
+                <dd className="anm-semibold">{selected.subject}</dd>
                 <dt>Phone</dt>
                 <dd>+91 {formatPhone(selected.phone)}</dd>
                 <dt>Email</dt>
-                <dd className="ad-break">{selected.email}</dd>
+                <dd className="anm-break">{selected.email}</dd>
                 <dt>Received</dt>
                 <dd>{formatWhen(selected.createdAt)}</dd>
               </dl>
-              <blockquote className="ad-enq-message">{selected.message}</blockquote>
-              <div className="ad-btn-row">
+              <blockquote className="anm-enq-message">{selected.message}</blockquote>
+              <div className="anm-btn-row">
                 <a
-                  className="ad-btn ad-btn--primary ad-btn--tall ad-grow-2"
+                  className="anm-btn anm-btn--primary anm-btn--tall anm-grow-2"
                   href={`mailto:${selected.email}?subject=${encodeURIComponent(`Re: ${selected.subject}`)}`}
                 >
                   Reply by email
                 </a>
-                <a className="ad-btn ad-btn--outline ad-btn--tall" href={`tel:+91${selected.phone}`}>
+                <a className="anm-btn anm-btn--outline anm-btn--tall" href={`tel:+91${selected.phone}`}>
                   Call
                 </a>
                 <a
-                  className="ad-btn ad-btn--outline ad-btn--tall"
+                  className="anm-btn anm-btn--outline anm-btn--tall"
                   href={`https://wa.me/91${selected.phone}`}
                   target="_blank"
                   rel="noreferrer"
@@ -173,19 +173,19 @@ export default function Enquiries() {
                   WhatsApp
                 </a>
               </div>
-              <div className="ad-btn-row ad-btn-row--split">
+              <div className="anm-btn-row anm-btn-row--split">
                 {selected.status !== "replied" && (
-                  <button type="button" className="ad-btn ad-btn--ghost" disabled={busy} onClick={() => setStatus("replied")}>
+                  <button type="button" className="anm-btn anm-btn--ghost" disabled={busy} onClick={() => setStatus("replied")}>
                     Mark as replied
                   </button>
                 )}
                 {selected.status !== "closed" && (
-                  <button type="button" className="ad-btn ad-btn--ghost ad-btn--grey" disabled={busy} onClick={() => setStatus("closed")}>
+                  <button type="button" className="anm-btn anm-btn--ghost anm-btn--grey" disabled={busy} onClick={() => setStatus("closed")}>
                     Close
                   </button>
                 )}
                 {selected.status !== "new" && (
-                  <button type="button" className="ad-btn ad-btn--ghost ad-btn--grey" disabled={busy} onClick={() => setStatus("new")}>
+                  <button type="button" className="anm-btn anm-btn--ghost anm-btn--grey" disabled={busy} onClick={() => setStatus("new")}>
                     Mark as new
                   </button>
                 )}

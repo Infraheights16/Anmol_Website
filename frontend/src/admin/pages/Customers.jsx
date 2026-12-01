@@ -55,21 +55,21 @@ export default function Customers() {
   const to = data ? from + data.customers.length - 1 : 0;
 
   return (
-    <div className="ad-page">
-      <div className="ad-head">
+    <div className="anm-page">
+      <div className="anm-head">
         <div>
-          <h1 className="ad-title">Customers</h1>
-          <p className="ad-sub">Everyone who has ordered, one row per phone number · built from orders</p>
+          <h1 className="anm-title">Customers</h1>
+          <p className="anm-sub">Everyone who has ordered, one row per phone number · built from orders</p>
         </div>
         <form
           role="search"
-          className="ad-search"
+          className="anm-search"
           onSubmit={(e) => {
             e.preventDefault();
             update({ q: search.trim() });
           }}
         >
-          <label htmlFor="customer-search" className="ad-sr-only">
+          <label htmlFor="customer-search" className="anm-sr-only">
             Search customers
           </label>
           <input
@@ -82,20 +82,20 @@ export default function Customers() {
               if (!e.target.value && q) update({ q: "" });
             }}
           />
-          <button type="submit" className="ad-btn ad-btn--primary">
+          <button type="submit" className="anm-btn anm-btn--primary">
             Search
           </button>
         </form>
       </div>
 
-      <div role="tablist" aria-label="Sort customers" className="ad-tabs">
+      <div role="tablist" aria-label="Sort customers" className="anm-tabs">
         {SORTS.map((s) => (
           <button
             key={s.key}
             type="button"
             role="tab"
             aria-selected={sort === s.key}
-            className="ad-tab"
+            className="anm-tab"
             onClick={() => update({ sort: s.key })}
           >
             {s.label}
@@ -103,23 +103,23 @@ export default function Customers() {
         ))}
       </div>
 
-      {error && <p className="ad-alert">{error}</p>}
+      {error && <p className="anm-alert">{error}</p>}
 
-      <div className="ad-card ad-table-wrap">
-        <table className="ad-table">
+      <div className="anm-card anm-table-wrap">
+        <table className="anm-table">
           <thead>
             <tr>
               <th scope="col">CUSTOMER</th>
               <th scope="col">ADDRESS</th>
-              <th scope="col" className="ad-right">
+              <th scope="col" className="anm-right">
                 ORDERS
               </th>
-              <th scope="col" className="ad-right">
+              <th scope="col" className="anm-right">
                 SPENT
               </th>
               <th scope="col">LAST ORDER</th>
               <th scope="col">
-                <span className="ad-sr-only">Actions</span>
+                <span className="anm-sr-only">Actions</span>
               </th>
             </tr>
           </thead>
@@ -127,46 +127,46 @@ export default function Customers() {
             {data?.customers.map((c) => (
               <tr key={c.phone}>
                 <td>
-                  <span className="ad-semibold">{c.name}</span>
-                  {c.orders > 1 && <span className="ad-pill ad-pill--repeat">Repeat</span>}
+                  <span className="anm-semibold">{c.name}</span>
+                  {c.orders > 1 && <span className="anm-pill anm-pill--repeat">Repeat</span>}
                   <br />
-                  <span className="ad-cell-sub">
+                  <span className="anm-cell-sub">
                     +91 {formatPhone(c.phone)}
                     {c.email && ` · ${c.email}`}
                   </span>
                   {c.otherNames.length > 0 && (
                     <>
                       <br />
-                      <span className="ad-cell-sub">Also ordered as {c.otherNames.join(", ")}</span>
+                      <span className="anm-cell-sub">Also ordered as {c.otherNames.join(", ")}</span>
                     </>
                   )}
                 </td>
-                <td className="ad-cell-addr">
+                <td className="anm-cell-addr">
                   {c.address.line1}
                   <br />
-                  <span className="ad-cell-sub">
+                  <span className="anm-cell-sub">
                     {c.address.city} – {c.address.pincode}
                   </span>
                 </td>
-                <td className="ad-right">
-                  <span className="ad-semibold">{c.orders}</span>
+                <td className="anm-right">
+                  <span className="anm-semibold">{c.orders}</span>
                   {c.cancelled > 0 && (
                     <>
                       <br />
-                      <span className="ad-cell-sub">{c.cancelled} cancelled</span>
+                      <span className="anm-cell-sub">{c.cancelled} cancelled</span>
                     </>
                   )}
                 </td>
-                <td className="ad-right ad-semibold">{rupees(c.spent)}</td>
+                <td className="anm-right anm-semibold">{rupees(c.spent)}</td>
                 <td>
                   {formatWhen(c.lastOrderAt)}
                   <br />
-                  <span className="ad-cell-sub ad-inline-pill">
+                  <span className="anm-cell-sub anm-inline-pill">
                     {c.lastOrderNumber} <StatusPill status={c.lastStatus} />
                   </span>
                 </td>
-                <td className="ad-right ad-cell-actions">
-                  <Link to={`/admin/orders?q=${c.phone}`} className="ad-semibold">
+                <td className="anm-right anm-cell-actions">
+                  <Link to={`/admin/orders?q=${c.phone}`} className="anm-semibold">
                     Orders
                   </Link>
                   <a href={`tel:+91${c.phone}`}>Call</a>
@@ -178,14 +178,14 @@ export default function Customers() {
             ))}
             {data && data.customers.length === 0 && (
               <tr>
-                <td colSpan={6} className="ad-empty">
+                <td colSpan={6} className="anm-empty">
                   {q ? `No customers match "${q}".` : "No customers yet. They appear here after their first order."}
                 </td>
               </tr>
             )}
             {!data && !error && (
               <tr>
-                <td colSpan={6} className="ad-empty">
+                <td colSpan={6} className="anm-empty">
                   Loading…
                 </td>
               </tr>
@@ -195,7 +195,7 @@ export default function Customers() {
       </div>
 
       {data && data.total > 0 && (
-        <div className="ad-pager">
+        <div className="anm-pager">
           <span>
             Showing {from}–{to} of {data.total} customer{data.total === 1 ? "" : "s"} · “Spent” leaves out cancelled
             orders
@@ -203,7 +203,7 @@ export default function Customers() {
           <div>
             <button
               type="button"
-              className="ad-btn ad-btn--ghost"
+              className="anm-btn anm-btn--ghost"
               disabled={data.page <= 1}
               onClick={() => update({ page: data.page - 1 })}
             >
@@ -211,7 +211,7 @@ export default function Customers() {
             </button>
             <button
               type="button"
-              className="ad-btn ad-btn--ghost"
+              className="anm-btn anm-btn--ghost"
               disabled={data.page >= data.pages}
               onClick={() => update({ page: data.page + 1 })}
             >

@@ -29,36 +29,36 @@ export default function Login() {
   }
 
   return (
-    <div className="ad-login-page">
-      <div className="ad-login-card">
-        <div className="ad-login-side">
-          <div className="ad-brand">
-            <img src={logo} alt="Anmol Egg logo" className="ad-login-logo" />
+    <div className="anm-login-page">
+      <div className="anm-login-card">
+        <div className="anm-login-side">
+          <div className="anm-brand">
+            <img src={logo} alt="Anmol Egg logo" className="anm-login-logo" />
             <div>
-              <p className="ad-brand-name ad-brand-name--lg">ANMOL EGG</p>
-              <p className="ad-brand-tag">ADMIN</p>
+              <p className="anm-brand-name anm-brand-name--lg">ANMOL EGG</p>
+              <p className="anm-brand-tag">ADMIN</p>
             </div>
           </div>
           <div>
             <h1>Orders, enquiries and stock in one place.</h1>
             <p>For the Anmol team only. Customers never see this page.</p>
           </div>
-          <p className="ad-login-motto">Aashirwad Apka, Zimmedari Hamari.</p>
+          <p className="anm-login-motto">Aashirwad Apka, Zimmedari Hamari.</p>
         </div>
 
-        <form className="ad-login-form" onSubmit={submit}>
+        <form className="anm-login-form" onSubmit={submit}>
           <div>
             <h2>Log in</h2>
-            <p className="ad-muted">Use the admin email and password.</p>
+            <p className="anm-muted">Use the admin email and password.</p>
           </div>
 
           {error && (
-            <p role="alert" className="ad-alert">
+            <p role="alert" className="anm-alert">
               {error}
             </p>
           )}
 
-          <div className="ad-field">
+          <div className="anm-field">
             <label htmlFor="admin-email">Email</label>
             <input
               id="admin-email"
@@ -70,7 +70,7 @@ export default function Login() {
             />
           </div>
 
-          <div className="ad-field">
+          <div className="anm-field">
             <label htmlFor="admin-password">Password</label>
             <input
               id="admin-password"
@@ -82,12 +82,12 @@ export default function Login() {
             />
           </div>
 
-          <button type="submit" className="ad-btn ad-btn--primary ad-btn--tall" disabled={busy}>
+          <button type="submit" className="anm-btn anm-btn--primary anm-btn--tall" disabled={busy}>
             {busy ? "LOGGING IN…" : "LOG IN"}
           </button>
 
-          <p className="ad-small">Forgot the password? Ask your developer to reset it.</p>
-          <p className="ad-small ad-small--faint">After 5 wrong tries the login pauses for 15 minutes.</p>
+          <p className="anm-small">Forgot the password? Ask your developer to reset it.</p>
+          <p className="anm-small anm-small--faint">After 5 wrong tries the login pauses for 15 minutes.</p>
         </form>
       </div>
     </div>

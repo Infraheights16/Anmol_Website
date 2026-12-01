@@ -61,13 +61,13 @@ export function ColumnChart({ data, format, tooltip, height = 240, ariaLabel }) 
   const h = hover != null ? data[hover] : null;
 
   return (
-    <div className="ad-chart" ref={ref} onMouseLeave={() => setHover(null)}>
+    <div className="anm-chart" ref={ref} onMouseLeave={() => setHover(null)}>
       {width > 0 && (
         <svg width={width} height={height} role="img" aria-label={ariaLabel}>
           {ticks.map((t) => (
             <g key={t}>
               <line x1={m.left} x2={width - m.right} y1={y(t)} y2={y(t)} stroke={GRID} />
-              <text x={m.left - 8} y={y(t)} dy="0.32em" textAnchor="end" className="ad-axis">
+              <text x={m.left - 8} y={y(t)} dy="0.32em" textAnchor="end" className="anm-axis">
                 {format(t)}
               </text>
             </g>
@@ -84,7 +84,7 @@ export function ColumnChart({ data, format, tooltip, height = 240, ariaLabel }) 
                   />
                 )}
                 {i % labelEvery === 0 && (
-                  <text x={cx} y={height - 8} textAnchor="middle" className="ad-axis">
+                  <text x={cx} y={height - 8} textAnchor="middle" className="anm-axis">
                     {d.label}
                   </text>
                 )}
@@ -108,7 +108,7 @@ export function ColumnChart({ data, format, tooltip, height = 240, ariaLabel }) 
       )}
       {h && (
         <div
-          className="ad-tooltip"
+          className="anm-tooltip"
           style={{
             left: Math.min(Math.max(m.left + band * hover + band / 2, 70), width - 70),
             top: Math.max(y(h.value) - 10, 0),
@@ -127,15 +127,15 @@ export function ColumnChart({ data, format, tooltip, height = 240, ariaLabel }) 
  */
 export function BarList({ rows, format, empty = "Nothing yet." }) {
   const max = Math.max(...rows.map((r) => r.value), 0);
-  if (max === 0) return <p className="ad-small">{empty}</p>;
+  if (max === 0) return <p className="anm-small">{empty}</p>;
   return (
-    <ul className="ad-barlist">
+    <ul className="anm-barlist">
       {rows.map((r) => (
         <li key={r.key} title={r.note}>
-          <span className="ad-barlist-label">{r.label}</span>
-          <span className="ad-barlist-value">{format(r.value)}</span>
-          <span className="ad-barlist-track" aria-hidden="true">
-            <span className="ad-barlist-bar" style={{ width: `${(r.value / max) * 100}%` }} />
+          <span className="anm-barlist-label">{r.label}</span>
+          <span className="anm-barlist-value">{format(r.value)}</span>
+          <span className="anm-barlist-track" aria-hidden="true">
+            <span className="anm-barlist-bar" style={{ width: `${(r.value / max) * 100}%` }} />
           </span>
         </li>
       ))}

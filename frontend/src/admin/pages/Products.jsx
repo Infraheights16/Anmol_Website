@@ -18,24 +18,24 @@ export default function Products() {
   }, [handleError]);
 
   return (
-    <div className="ad-page">
+    <div className="anm-page">
       <div>
-        <h1 className="ad-title">Products</h1>
-        <p className="ad-sub">
+        <h1 className="anm-title">Products</h1>
+        <p className="anm-sub">
           Change prices and stock for the packs. New prices apply to new orders only; placed orders keep their price.
         </p>
       </div>
 
-      {error && <p className="ad-alert">{error}</p>}
-      {!products && !error && <p className="ad-dim">Loading…</p>}
+      {error && <p className="anm-alert">{error}</p>}
+      {!products && !error && <p className="anm-dim">Loading…</p>}
 
-      <div className="ad-product-grid">
+      <div className="anm-product-grid">
         {products?.map((p) => (
           <ProductCard key={p.id} product={p} handleError={handleError} />
         ))}
       </div>
 
-      <p className="ad-small">
+      <p className="anm-small">
         Whole rupees only. MRP must be at least the price. The website shows a change within about a minute.
       </p>
     </div>
@@ -85,17 +85,17 @@ function ProductCard({ product, handleError }) {
   const sub = [product.packLabel, product.badge && sentenceCase(product.badge)].filter(Boolean).join(" · ");
 
   return (
-    <form className="ad-card ad-product" onSubmit={save} noValidate>
-      <div className="ad-product-img">
+    <form className="anm-card anm-product" onSubmit={save} noValidate>
+      <div className="anm-product-img">
         <img src={product.image} alt={`${product.name} pack`} />
       </div>
-      <div className="ad-product-head">
+      <div className="anm-product-head">
         <h2>{product.name}</h2>
-        <span className="ad-cell-sub">{sub}</span>
+        <span className="anm-cell-sub">{sub}</span>
       </div>
 
-      <div className="ad-product-prices">
-        <div className="ad-field">
+      <div className="anm-product-prices">
+        <div className="anm-field">
           <label htmlFor={`${product.id}-price`}>Price (₹)</label>
           <input
             id={`${product.id}-price`}
@@ -107,9 +107,9 @@ function ProductCard({ product, handleError }) {
             aria-invalid={Boolean(errors.price)}
             onChange={(e) => set("price", e.target.value)}
           />
-          {errors.price && <p className="ad-field-error">{errors.price}</p>}
+          {errors.price && <p className="anm-field-error">{errors.price}</p>}
         </div>
-        <div className="ad-field">
+        <div className="anm-field">
           <label htmlFor={`${product.id}-mrp`}>MRP (₹)</label>
           <input
             id={`${product.id}-mrp`}
@@ -121,30 +121,30 @@ function ProductCard({ product, handleError }) {
             aria-invalid={Boolean(errors.mrp)}
             onChange={(e) => set("mrp", e.target.value)}
           />
-          {errors.mrp && <p className="ad-field-error">{errors.mrp}</p>}
+          {errors.mrp && <p className="anm-field-error">{errors.mrp}</p>}
         </div>
       </div>
-      <p className="ad-cell-sub">
+      <p className="anm-cell-sub">
         {perEgg ? `₹${perEgg} per egg` : "—"}
         {off > 0 && ` · ${off}% off MRP`}
       </p>
 
-      <label className="ad-check">
+      <label className="anm-check">
         <input type="checkbox" checked={form.inStock} onChange={(e) => set("inStock", e.target.checked)} /> In stock
       </label>
-      {!form.inStock && <p className="ad-warn">Out of stock: the BUY button is greyed out on the website.</p>}
+      {!form.inStock && <p className="anm-warn">Out of stock: the BUY button is greyed out on the website.</p>}
 
-      <label className="ad-check">
+      <label className="anm-check">
         <input type="checkbox" checked={form.isActive} onChange={(e) => set("isActive", e.target.checked)} /> Show on
         website
       </label>
-      {!form.isActive && <p className="ad-warn">Hidden: customers can't see or order this pack.</p>}
+      {!form.isActive && <p className="anm-warn">Hidden: customers can't see or order this pack.</p>}
 
-      <button type="submit" className="ad-btn ad-btn--primary" disabled={saving}>
+      <button type="submit" className="anm-btn anm-btn--primary" disabled={saving}>
         {saving ? "Saving…" : "Save changes"}
       </button>
       {message && (
-        <p className={message.startsWith("Saved") ? "ad-saved" : "ad-field-error"} role="status">
+        <p className={message.startsWith("Saved") ? "anm-saved" : "anm-field-error"} role="status">
           {message}
         </p>
       )}

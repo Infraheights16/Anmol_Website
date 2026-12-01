@@ -55,21 +55,21 @@ export default function Orders() {
   const to = data ? from + data.orders.length - 1 : 0;
 
   return (
-    <div className="ad-page">
-      <div className="ad-head">
+    <div className="anm-page">
+      <div className="anm-head">
         <div>
-          <h1 className="ad-title">Orders</h1>
-          <p className="ad-sub">Cash on delivery · newest first</p>
+          <h1 className="anm-title">Orders</h1>
+          <p className="anm-sub">Cash on delivery · newest first</p>
         </div>
         <form
           role="search"
-          className="ad-search"
+          className="anm-search"
           onSubmit={(e) => {
             e.preventDefault();
             update({ q: search.trim() });
           }}
         >
-          <label htmlFor="order-search" className="ad-sr-only">
+          <label htmlFor="order-search" className="anm-sr-only">
             Search orders
           </label>
           <input
@@ -82,20 +82,20 @@ export default function Orders() {
               if (!e.target.value && q) update({ q: "" }); // cleared with the ×
             }}
           />
-          <button type="submit" className="ad-btn ad-btn--primary">
+          <button type="submit" className="anm-btn anm-btn--primary">
             Search
           </button>
         </form>
       </div>
 
-      <div role="tablist" aria-label="Filter by status" className="ad-tabs">
+      <div role="tablist" aria-label="Filter by status" className="anm-tabs">
         {TABS.map((t) => (
           <button
             key={t}
             type="button"
             role="tab"
             aria-selected={status === t}
-            className="ad-tab"
+            className="anm-tab"
             onClick={() => update({ status: t })}
           >
             {t === "all" ? "All" : ORDER_STATUS_LABEL[t]}
@@ -104,46 +104,46 @@ export default function Orders() {
         ))}
       </div>
 
-      {error && <p className="ad-alert">{error}</p>}
+      {error && <p className="anm-alert">{error}</p>}
 
-      <div className="ad-card ad-table-wrap">
-        <table className="ad-table">
+      <div className="anm-card anm-table-wrap">
+        <table className="anm-table">
           <thead>
             <tr>
               <th scope="col">ORDER</th>
               <th scope="col">PLACED</th>
               <th scope="col">CUSTOMER</th>
               <th scope="col">ITEMS</th>
-              <th scope="col" className="ad-right">
+              <th scope="col" className="anm-right">
                 TOTAL
               </th>
               <th scope="col">STATUS</th>
               <th scope="col">
-                <span className="ad-sr-only">Actions</span>
+                <span className="anm-sr-only">Actions</span>
               </th>
             </tr>
           </thead>
           <tbody>
             {data?.orders.map((o) => (
               <tr key={o.id} className={o.status === "new" ? "is-new" : ""}>
-                <td className="ad-strong">
+                <td className="anm-strong">
                   <Link to={`/admin/orders/${o.id}`} state={{ back: listQuery }}>{o.orderNumber}</Link>
                 </td>
-                <td className="ad-dim">{formatWhen(o.createdAt)}</td>
+                <td className="anm-dim">{formatWhen(o.createdAt)}</td>
                 <td>
                   {o.customer.name}
                   <br />
-                  <span className="ad-cell-sub">
+                  <span className="anm-cell-sub">
                     {formatPhone(o.customer.phone)} · {o.address.pincode}
                   </span>
                 </td>
                 <td>{o.items.map((i) => `${shortPackName(i.name)} × ${i.quantity}`).join(", ")}</td>
-                <td className="ad-right ad-semibold">{rupees(o.total)}</td>
+                <td className="anm-right anm-semibold">{rupees(o.total)}</td>
                 <td>
                   <StatusPill status={o.status} />
                 </td>
-                <td className="ad-right">
-                  <Link to={`/admin/orders/${o.id}`} state={{ back: listQuery }} className="ad-semibold">
+                <td className="anm-right">
+                  <Link to={`/admin/orders/${o.id}`} state={{ back: listQuery }} className="anm-semibold">
                     Open
                   </Link>
                 </td>
@@ -151,14 +151,14 @@ export default function Orders() {
             ))}
             {data && data.orders.length === 0 && (
               <tr>
-                <td colSpan={7} className="ad-empty">
+                <td colSpan={7} className="anm-empty">
                   {q ? `No orders match "${q}".` : "No orders here yet."}
                 </td>
               </tr>
             )}
             {!data && !error && (
               <tr>
-                <td colSpan={7} className="ad-empty">
+                <td colSpan={7} className="anm-empty">
                   Loading…
                 </td>
               </tr>
@@ -168,7 +168,7 @@ export default function Orders() {
       </div>
 
       {data && data.total > 0 && (
-        <div className="ad-pager">
+        <div className="anm-pager">
           <span>
             Showing {from}–{to} of {data.total}
             {status === "all" && " · highlighted rows are new and not yet confirmed"}
@@ -176,7 +176,7 @@ export default function Orders() {
           <div>
             <button
               type="button"
-              className="ad-btn ad-btn--ghost"
+              className="anm-btn anm-btn--ghost"
               disabled={data.page <= 1}
               onClick={() => update({ page: data.page - 1 })}
             >
@@ -184,7 +184,7 @@ export default function Orders() {
             </button>
             <button
               type="button"
-              className="ad-btn ad-btn--ghost"
+              className="anm-btn anm-btn--ghost"
               disabled={data.page >= data.pages}
               onClick={() => update({ page: data.page + 1 })}
             >
