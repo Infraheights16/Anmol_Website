@@ -33,7 +33,7 @@ function FarmStory() {
           </p>
 
           <p className="farm-signature">
-            I don&apos;t care
+            Mr. Khichi
           </p>
 
           <p className="farm-founder">
