@@ -20,7 +20,7 @@ function notServiceableMessage() {
     : "Sorry, we don't deliver to this pincode yet";
 }
 
-/** checkPincode("313001") -> { valid, deliverable, message } */
+/** checkPincode("313001") -> { valid, deliverable, message, city } */
 function checkPincode(raw) {
   const pincode = String(raw ?? "").trim();
   if (!isValidPincode(pincode)) {
@@ -29,7 +29,14 @@ function checkPincode(raw) {
   if (!isServiceable(pincode)) {
     return { pincode, valid: true, deliverable: false, message: notServiceableMessage() };
   }
-  return { pincode, valid: true, deliverable: true, message: `We deliver to ${pincode}` };
+  const city = shop.SERVICEABLE_AREAS?.[pincode] || null; // e.g. "Udaipur"
+  return {
+    pincode,
+    valid: true,
+    deliverable: true,
+    city,
+    message: city ? `We deliver to ${pincode}, ${city}` : `We deliver to ${pincode}`,
+  };
 }
 
 module.exports = { isValidPincode, isServiceable, notServiceableMessage, checkPincode };

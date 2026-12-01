@@ -5,6 +5,14 @@
 // ALL VALUES ARE PLACEHOLDERS until the client confirms them
 // (ANMOL_Backend_Requirements_Information_Checklist, sections 1 and 3).
 
+// Pincodes we deliver to, and the city each one is in. Checkout fills the
+// City box from this as soon as a customer types a pincode on the list.
+// To add an area: "313002": "Udaipur". null = deliver to every valid
+// pincode (then the city isn't filled in automatically).
+const SERVICEABLE_AREAS = {
+  "313001": "Udaipur",
+};
+
 module.exports = {
   // Delivery fee in whole rupees, and the subtotal that makes Standard free.
   DELIVERY_FEE: 40,
@@ -20,7 +28,7 @@ module.exports = {
   // Most packs of one kind in a single order (stops typos like 200).
   MAX_QTY_PER_PACK: 20,
 
-  // Pincodes we deliver to. null = accept any valid Indian pincode.
-  // When the client sends their list, put it here, e.g. ["313001", "313002"].
-  SERVICEABLE_PINCODES: ["313001"],
+  SERVICEABLE_AREAS,
+  // Just the pincodes (used by the delivery check and the Order schema).
+  SERVICEABLE_PINCODES: SERVICEABLE_AREAS ? Object.keys(SERVICEABLE_AREAS) : null,
 };

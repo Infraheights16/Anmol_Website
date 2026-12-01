@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useProducts } from "../hooks/useProducts";
@@ -206,12 +206,28 @@ function Checkout() {
   const [pinCheck, setPinCheck] = useState(null); // { pincode, deliverable, message }
   const pin = form.pincode.trim();
 
+  // The city we filled in automatically last time (so we may replace it if
+  // the pincode changes, but never overwrite a city the customer typed).
+  const autoCity = useRef("");
+
   useEffect(() => {
     if (!/^\d{6}$/.test(pin)) return;
     let active = true;
     api
       .get(`/delivery/${pin}`)
-      .then((result) => active && setPinCheck(result))
+      .then((result) => {
+        if (!active) return;
+        setPinCheck(result);
+        // We know the city for pincodes we deliver to: fill it in.
+        if (result.deliverable && result.city) {
+          const previousAuto = autoCity.current;
+          autoCity.current = result.city;
+          setForm((prev) =>
+            !prev.city.trim() || prev.city === previousAuto ? { ...prev, city: result.city } : prev
+          );
+          setErrors((prev) => (prev.city ? { ...prev, city: undefined } : prev));
+        }
+      })
       .catch(() => {}); // if the check fails, the server still checks on PLACE ORDER
     return () => {
       active = false;
@@ -351,27 +367,31 @@ function Checkout() {
                 <div className="co-row">
                   <div className="co-field">
                     <label htmlFor="co-name">Full Name*</label>
-                    <span className="co-fico"><IconUser /></span>
-                    <input
-                      id="co-name"
-                      type="text" placeholder="Full Name*" autoComplete="name" required
-                      value={form.name}
-                      onChange={update("name")}
-                      {...a11y("name")}
-                    />
+                    <div className="co-input">
+                      <span className="co-fico"><IconUser /></span>
+                      <input
+                        id="co-name"
+                        type="text" placeholder="Full Name*" autoComplete="name" required
+                        value={form.name}
+                        onChange={update("name")}
+                        {...a11y("name")}
+                      />
+                    </div>
                     <FieldError id="co-name-error" message={errors.name} />
                   </div>
 
                   <div className="co-field">
                     <label htmlFor="co-phone">Phone Number*</label>
-                    <span className="co-fico"><IconPhone /></span>
-                    <input
-                      id="co-phone"
-                      type="tel" placeholder="Phone Number*" autoComplete="tel" required
-                      value={form.phone}
-                      onChange={update("phone")}
-                      {...a11y("phone")}
-                    />
+                    <div className="co-input">
+                      <span className="co-fico"><IconPhone /></span>
+                      <input
+                        id="co-phone"
+                        type="tel" placeholder="Phone Number*" autoComplete="tel" required
+                        value={form.phone}
+                        onChange={update("phone")}
+                        {...a11y("phone")}
+                      />
+                    </div>
                     <FieldError id="co-phone-error" message={errors.phone} />
                   </div>
                 </div>
@@ -379,14 +399,16 @@ function Checkout() {
                 <div className="co-row">
                   <div className="co-field">
                     <label htmlFor="co-pin">Pincode*</label>
-                    <span className="co-fico"><IconPin /></span>
-                    <input
-                      id="co-pin"
-                      type="text" inputMode="numeric" maxLength={6} placeholder="Pincode*" autoComplete="postal-code" required
-                      value={form.pincode}
-                      onChange={update("pincode")}
-                      {...a11y("pincode")}
-                    />
+                    <div className="co-input">
+                      <span className="co-fico"><IconPin /></span>
+                      <input
+                        id="co-pin"
+                        type="text" inputMode="numeric" maxLength={6} placeholder="Pincode*" autoComplete="postal-code" required
+                        value={form.pincode}
+                        onChange={update("pincode")}
+                        {...a11y("pincode")}
+                      />
+                    </div>
                     <FieldError id="co-pincode-error" message={errors.pincode} />
                     {!errors.pincode && pinResult && (
                       <p
@@ -401,41 +423,47 @@ function Checkout() {
 
                   <div className="co-field">
                     <label htmlFor="co-city">City*</label>
-                    <span className="co-fico"><IconPin /></span>
-                    <input
-                      id="co-city"
-                      type="text" placeholder="City*" autoComplete="address-level2" required
-                      value={form.city}
-                      onChange={update("city")}
-                      {...a11y("city")}
-                    />
+                    <div className="co-input">
+                      <span className="co-fico"><IconPin /></span>
+                      <input
+                        id="co-city"
+                        type="text" placeholder="City*" autoComplete="address-level2" required
+                        value={form.city}
+                        onChange={update("city")}
+                        {...a11y("city")}
+                      />
+                    </div>
                     <FieldError id="co-city-error" message={errors.city} />
                   </div>
                 </div>
 
                 <div className="co-field">
                   <label htmlFor="co-addr">Address*</label>
-                  <span className="co-fico"><IconPin /></span>
-                  <input
-                      id="co-addr"
-                      type="text" placeholder="House / flat, street, area*" autoComplete="street-address" required
-                      value={form.line1}
-                      onChange={update("line1")}
-                      {...a11y("line1")}
-                    />
+                  <div className="co-input">
+                    <span className="co-fico"><IconPin /></span>
+                    <input
+                        id="co-addr"
+                        type="text" placeholder="House / flat, street, area*" autoComplete="street-address" required
+                        value={form.line1}
+                        onChange={update("line1")}
+                        {...a11y("line1")}
+                      />
+                  </div>
                     <FieldError id="co-line1-error" message={errors.line1} />
                 </div>
 
                 <div className="co-field">
                   <label htmlFor="co-landmark">Landmark (Optional)</label>
-                  <span className="co-fico"><IconPin /></span>
-                  <input
-                      id="co-landmark"
-                      type="text" placeholder="Landmark (Optional)"
-                      value={form.landmark}
-                      onChange={update("landmark")}
-                      {...a11y("landmark")}
-                    />
+                  <div className="co-input">
+                    <span className="co-fico"><IconPin /></span>
+                    <input
+                        id="co-landmark"
+                        type="text" placeholder="Landmark (Optional)"
+                        value={form.landmark}
+                        onChange={update("landmark")}
+                        {...a11y("landmark")}
+                      />
+                  </div>
                     <FieldError id="co-landmark-error" message={errors.landmark} />
                 </div>
 
