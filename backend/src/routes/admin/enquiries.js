@@ -35,7 +35,7 @@ router.patch("/:id", async (req, res) => {
   const enquiry = await Enquiry.findByIdAndUpdate(
     req.params.id,
     { $set: { status } },
-    { new: true, runValidators: true } // a habit worth keeping on every update
+    { returnDocument: "after", runValidators: true } // a habit worth keeping on every update
   );
   if (!enquiry) throw new HttpError(404, "Enquiry not found");
   res.json({ enquiry });

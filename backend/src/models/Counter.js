@@ -18,7 +18,7 @@ async function nextSequence(name) {
   const counter = await Counter.findOneAndUpdate(
     { _id: name },
     { $inc: { seq: 1 } },
-    { upsert: true, new: true } // create if missing; return the UPDATED doc
+    { upsert: true, returnDocument: "after" } // create if missing; return the UPDATED doc
   );
   return counter.seq;
 }

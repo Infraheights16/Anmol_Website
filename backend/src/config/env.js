@@ -2,7 +2,16 @@
 // Failing here, at startup, with a clear message beats failing later with
 // "secret or public key must be provided" (Day 9) in the middle of a request.
 
-require("dotenv").config({ quiet: true });
+// Which settings file?
+//  - npm run dev / seed / create-admin  -> backend/.env (dev), via dotenv
+//  - npm run seed:uat etc.              -> node --env-file=.env.uat loads it
+//    BEFORE this file runs and sets ENV_NAME=uat. Then we must NOT also load
+//    .env, or any setting missing from .env.uat would be filled in from dev
+//    (e.g. the dev admin password ending up on the UAT admin).
+//  - Render / production                -> real environment variables, no file
+if (!process.env.ENV_NAME) {
+  require("dotenv").config({ quiet: true });
+}
 
 const REQUIRED = ["MONGODB_URI", "JWT_SECRET"];
 

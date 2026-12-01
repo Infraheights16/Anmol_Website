@@ -78,9 +78,10 @@ router.patch("/:id/status", async (req, res) => {
       $set: { status: to },
       $push: { statusHistory: { status: to, note: note || undefined, at: new Date() } },
     },
-    // new: return the order AFTER the change. runValidators: updates skip
+    // returnDocument "after": give back the order AFTER the change (Mongoose
+    // 9 name for the old `new: true`). runValidators: updates skip
     // schema checks unless asked (enum, maxlength on the note...).
-    { new: true, runValidators: true }
+    { returnDocument: "after", runValidators: true }
   );
   if (!updated) throw new HttpError(409, "This order was just changed by someone else. Reload the page.");
 
