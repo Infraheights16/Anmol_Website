@@ -1,0 +1,4 @@
+{
+  "//": "The API function uses require(), like the backend. The rest of frontend/ is ES modules.",
+  "type": "commonjs"
+}
