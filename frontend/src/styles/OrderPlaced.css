@@ -1,9 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap');
 
+/* Starts BELOW the fixed header (--nav-h is its measured height, set by
+   Navbar.jsx). On desktop the site locks the window from scrolling
+   (index.css), so the page scrolls inside itself - same as Checkout. */
 .order-placed {
+  margin-top: var(--nav-h, 96px);
   background: #f7f3eb;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--nav-h, 96px));
   padding-top: 40px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 901px) {
+  .order-placed {
+    height: calc(100vh - var(--nav-h, 147px));
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
 }
 
 .op-card {
