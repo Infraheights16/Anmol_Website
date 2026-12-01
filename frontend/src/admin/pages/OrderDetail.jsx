@@ -7,6 +7,7 @@ import { Link, useLocation, useOutletContext, useParams } from "react-router-dom
 import { api } from "../../api/client";
 import { FREE_DELIVERY_ABOVE } from "../../config/shop";
 import StatusPill from "../StatusPill";
+import { downloadOrderPdf } from "../../utils/orderPdf";
 import { ORDER_STATUS_LABEL, ORDER_STEPS, formatPhone, formatWhen, rupees } from "../format";
 
 // The big button always offers the NEXT step.
@@ -99,6 +100,15 @@ export default function OrderDetail() {
           <span className="anm-sub">Placed {formatWhen(order.createdAt).replace(/^T/, "t").replace(/^Y/, "y")}</span>
         </div>
         <div className="anm-actions">
+          {/* A one-page PDF for the delivery person: address, phone, items,
+              cash to collect, and a line for the customer's signature. */}
+          <button
+            type="button"
+            className="anm-btn anm-btn--outline anm-btn--tall"
+            onClick={() => downloadOrderPdf(order, { slip: true })}
+          >
+            Delivery slip (PDF)
+          </button>
           {canCancel && (
             <button
               type="button"

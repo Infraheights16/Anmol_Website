@@ -165,6 +165,9 @@
 }
 
 .op-btn {
+  font: inherit;
+  cursor: pointer;
+  background: transparent; /* a <button> is grey by default */
   display: inline-flex;
   align-items: center;
   justify-content: center;

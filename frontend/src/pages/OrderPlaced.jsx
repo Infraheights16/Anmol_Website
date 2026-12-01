@@ -1,5 +1,7 @@
 import { Link, useLocation, useParams } from "react-router-dom";
+import { useState } from "react";
 import Footer from "../components/Footer";
+import { downloadOrderPdf } from "../utils/orderPdf";
 import { ORDER_PHONE, ORDER_PHONE_HREF } from "../config/shop";
 import "../styles/OrderPlaced.css";
 
@@ -38,6 +40,16 @@ function OrderPlaced() {
   const { orderNumber } = useParams();
   const order = useLocation().state?.order;
   const firstName = order?.customer?.name?.split(" ")[0];
+  const [saving, setSaving] = useState(false);
+
+  async function download() {
+    setSaving(true);
+    try {
+      await downloadOrderPdf(order);
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
     <main className="order-placed">
@@ -117,6 +129,11 @@ function OrderPlaced() {
         )}
 
         <div className="op-actions">
+          {order && (
+            <button type="button" className="op-btn" onClick={download} disabled={saving}>
+              {saving ? "Preparing PDF…" : "Download PDF"}
+            </button>
+          )}
           <Link to="/our-products" className="op-btn op-btn-primary">
             Continue shopping
           </Link>
