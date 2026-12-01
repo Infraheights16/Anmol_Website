@@ -1,5 +1,5 @@
 import "../styles/YolkHero.css";
-import yolkImage from "../assets/YolkReportEgg.png";
+import yolkImage from "../assets/YolkReportEgg.webp";
 
 function YolkHero() {
   return (

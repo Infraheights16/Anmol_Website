@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import Footer from "../components/Footer";
-import promoImage from "../assets/EggPic.png";
+import promoImage from "../assets/EggPic.webp";
 import { DELIVERY_FEE, FREE_DELIVERY_ABOVE } from "../config/shop";
 import "../styles/Cart.css";
 

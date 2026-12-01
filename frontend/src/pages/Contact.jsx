@@ -3,7 +3,7 @@ import "../styles/Contact.css";
 import Footer from "../components/Footer";
 import { api } from "../api/client";
 import { ORDER_PHONE, ORDER_PHONE_HREF, WHATSAPP_HREF, BUSINESS_EMAIL, BUSINESS_EMAIL_HREF } from "../config/shop";
-import contactVisual from "../assets/ContactVisual.png";
+import contactVisual from "../assets/ContactVisual.webp";
 
 const SUBJECTS = [
   "General Enquiry",

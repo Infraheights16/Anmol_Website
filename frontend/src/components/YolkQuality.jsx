@@ -5,7 +5,7 @@ import "../styles/YolkQuality.css";
 import dishImage from "../assets/FinalOml.png";
 
 /* Step illustrations supplied by the client. */
-import hennStep from "../assets/HennYolk.png";
+import hennStep from "../assets/HennYolk.webp";
 import cornStep from "../assets/CornYolk.png";
 import yolkStep from "../assets/YolkYolk.png";
 import magnifyStep from "../assets/MagnifyYolk.png";

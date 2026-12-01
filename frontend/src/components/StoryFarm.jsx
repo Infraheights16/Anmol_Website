@@ -1,7 +1,7 @@
 import "../styles/StoryFarm.css";
 
-import farmImage from "../assets/FarmPic.png";
-import basketImage from "../assets/EggPic.png";
+import farmImage from "../assets/FarmPic.webp";
+import basketImage from "../assets/EggPic.webp";
 
 /* ---- small line icons, same stroke style as the rest of the site ---- */
 

@@ -1,5 +1,5 @@
 import "../styles/FarmStory.css";
-import FarmImage from "../assets/Farm Image.png"
+import FarmImage from "../assets/Farm Image.webp"
 function FarmStory() {
   return (
     <section className="farm-story-section">

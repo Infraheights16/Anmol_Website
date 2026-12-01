@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { api } from "../../api/client";
-import logo from "../../assets/anmol-logo.png";
+import logo from "../../assets/anmol-logo.webp";
 
 export default function Login() {
   const navigate = useNavigate();

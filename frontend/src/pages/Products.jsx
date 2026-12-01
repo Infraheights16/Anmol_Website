@@ -6,19 +6,19 @@ import { useProducts } from "../hooks/useProducts";
 import ProductsStatus from "../components/ProductsStatus";
 import "../styles/Products.css";
 
-import heroImage from "../assets/OurProductMain.png";
+import heroImage from "../assets/OurProductMain.webp";
 
 /* Journey photos. Steps 1-2 reuse existing product/basket shots; 3-5 are
    the closest available stand-ins. The prototype's own photography
    (pack, wooden bowl, cracked yolk, pan, plated meal) should replace
    these when the client sends it. */
-import packShot from "../assets/Twelve.png";
-import basketShot from "../assets/EggPic.png";
-import yolkBowlShot from "../assets/YolkReportEgg.png";
-import pureShot from "../assets/YolkHalf.png";
+import packShot from "../assets/Twelve.webp";
+import basketShot from "../assets/EggPic.webp";
+import yolkBowlShot from "../assets/YolkReportEgg.webp";
+import pureShot from "../assets/YolkHalf.webp";
 import cookedShot from "../assets/FinalOml.png";
 import servedShot from "../assets/OmletteYolk.png";
-import basketImage from "../assets/OurProductFooter.png";
+import basketImage from "../assets/OurProductFooter.webp";
 
 /* ---------------- icons ---------------- */
 

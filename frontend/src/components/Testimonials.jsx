@@ -1,6 +1,6 @@
 import "../styles/Testimonials.css";
 import { RATING, TESTIMONIALS } from "../data/testimonials";
-import nestImage from "../assets/EggPic.png";
+import nestImage from "../assets/EggPic.webp";
 
 const Stars = ({ count }) => (
   <span className="tm-stars" aria-label={`${count} out of 5 stars`}>

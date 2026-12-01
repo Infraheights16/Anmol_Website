@@ -11,7 +11,7 @@ import {
   deliveryFeeFor,
 } from "../config/shop";
 import Footer from "../components/Footer";
-import promoImage from "../assets/EggPic.png";
+import promoImage from "../assets/EggPic.webp";
 import "../styles/Checkout.css";
 
 /* ---------------------------------------------------------------------

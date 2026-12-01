@@ -1,6 +1,6 @@
 import "../styles/ScanTrace.css";
 import qrCode from "../assets/anmol-qr.png";
-import eggBasket from "../assets/EggPic.png";
+import eggBasket from "../assets/EggPic.webp";
 
 /* The four rows shown on the phone mock. These are illustrative of what a
    traced pack will show; real values need the backend (batch records per

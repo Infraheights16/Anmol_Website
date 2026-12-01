@@ -5,13 +5,13 @@ import "../styles/Process.css";
    the mock uses its own photography for each step (sunrise field, hens
    feeding, hand collecting, eggs on a tray, packing, hands holding a pack).
    Swap them here when the client sends the real set - nothing else changes. */
-import stepFarm from "../assets/OurStoryFarmhouse.png";
-import stepHens from "../assets/HennYolk.png";
+import stepFarm from "../assets/OurStoryFarmhouse.webp";
+import stepHens from "../assets/HennYolk.webp";
 import stepCollect from "../assets/Egg.png";
-import stepCheck from "../assets/3Eggs.jpeg";
+import stepCheck from "../assets/3Eggs.webp";
 import stepPack from "../assets/Staff.png";
 import stepDeliver from "../assets/Delivery.png";
-import closingBg from "../assets/FarmPic.png";
+import closingBg from "../assets/FarmPic.webp";
 
 /* ---------------------------- icons ---------------------------- */
 
@@ -106,6 +106,8 @@ const STEPS = [
     n: "01",
     icon: <IconShelter />,
     image: stepFarm,
+    // A wide banner whose left half fades to white: show the family on the right.
+    focus: "78% center",
     title: "RESPONSIBLE FARMING",
     body: "Our hens are raised in clean, safe and stress-free environments with plenty of space to roam.",
   },
@@ -183,7 +185,7 @@ function Process() {
               <span className="pr-num">{s.n}</span>
 
               <span className="pr-photo">
-                <img src={s.image} alt="" aria-hidden="true" />
+                <img src={s.image} alt="" aria-hidden="true" style={s.focus ? { objectPosition: s.focus } : undefined} />
               </span>
 
               <span className="pr-icon">{s.icon}</span>

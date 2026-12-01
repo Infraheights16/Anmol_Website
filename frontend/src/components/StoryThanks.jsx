@@ -1,8 +1,8 @@
 import "../styles/StoryThanks.css";
 
-import familyImage from "../assets/New.jpeg";
+import familyImage from "../assets/New.webp";
 import eggImage from "../assets/Egg.png";
-import farmImage from "../assets/Farm Image.png";
+import farmImage from "../assets/Farm Image.webp";
 import hennImage from "../assets/Henn.png";
 
 const CARDS = [

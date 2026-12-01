@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "../styles/YolkBanner.css";
-import yolkImage from "../assets/YolkReportEgg.png";
+import yolkImage from "../assets/YolkReportEgg.webp";
 
 function YolkBanner() {
   const navigate = useNavigate();

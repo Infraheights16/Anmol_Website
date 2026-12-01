@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "../styles/Hero.css";
-import heroBg from "../assets/New.jpeg";
+import heroBg from "../assets/New.webp";
 
 function Hero() {
   const navigate = useNavigate();

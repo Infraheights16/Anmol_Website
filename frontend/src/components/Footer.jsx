@@ -1,8 +1,8 @@
 import { useState } from "react";
 import "../styles/Footer.css";
 import { NavLink } from "react-router-dom";
-import logoLight from "../assets/anmol-logo-light.png";
-import logoDark from "../assets/anmol-logo.png";
+import logoLight from "../assets/anmol-logo-light.webp";
+import logoDark from "../assets/anmol-logo.webp";
 import { ORDER_PHONE, ORDER_PHONE_HREF, WHATSAPP_HREF, BUSINESS_EMAIL, BUSINESS_EMAIL_HREF } from "../config/shop";
 
 const QUICK_LINKS = [

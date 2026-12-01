@@ -1,5 +1,5 @@
 import "../styles/HomeBenefits.css";
-import basket from "../assets/OurProductFooter.png";
+import basket from "../assets/OurProductFooter.webp";
 
 const IconLeaf = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">

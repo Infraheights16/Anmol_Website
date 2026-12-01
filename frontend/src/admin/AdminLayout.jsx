@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
-import logo from "../assets/anmol-logo.png";
+import logo from "../assets/anmol-logo.webp";
 
 const COLLAPSED_KEY = "anmol_admin_nav_collapsed";
 

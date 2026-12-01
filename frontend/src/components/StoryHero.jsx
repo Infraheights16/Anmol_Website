@@ -1,4 +1,4 @@
-import farmImage from "../assets/OurStoryHero-v2.png";
+import farmImage from "../assets/OurStoryHero-v2.webp";
 import "../styles/StoryHero.css";
 
 function StoryHero() {

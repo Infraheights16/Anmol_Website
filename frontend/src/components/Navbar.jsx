@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import logo from "../assets/anmol-logo.png";
+import logo from "../assets/anmol-logo.webp";
 import "../styles/Navbar.css";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
