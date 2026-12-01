@@ -1,8 +1,7 @@
 // What to show in place of the packs while they load, or if they can't.
 // Returns null once products are ready.
 
-const ORDER_PHONE = "+91 98765 43210";
-const ORDER_PHONE_HREF = "tel:+919876543210";
+import { ORDER_PHONE, ORDER_PHONE_HREF } from "../config/shop";
 
 function ProductsStatus({ loading, error, as: Tag = "p", className = "" }) {
   if (loading) {

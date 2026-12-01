@@ -12,6 +12,19 @@
   # Vite 8 needs a modern Node; pin it so local and CI match.
   NODE_VERSION = "22"
 
+# API calls go to the Express backend on Render (a reverse proxy: Netlify
+# fetches the answer and hands it back, so the browser only ever talks to
+# this site - no CORS, and the admin login cookie works).
+# MUST stay ABOVE the catch-all below: Netlify uses the first rule that
+# matches, and "/*" would otherwise answer /api/orders with index.html.
+# !! Replace RENDER_BACKEND_URL with the real Render URL at deploy time,
+#    e.g. https://anmol-api.onrender.com
+[[redirects]]
+  from   = "/api/*"
+  to     = "https://RENDER_BACKEND_URL/api/:splat"
+  status = 200
+  force  = true
+
 # BrowserRouter handles routing in the client, so every path must serve
 # index.html. Without this, refreshing /contact returns a 404.
 [[redirects]]

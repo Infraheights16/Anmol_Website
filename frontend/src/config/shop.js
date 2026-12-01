@@ -15,6 +15,14 @@ export function deliveryFeeFor(subtotal, slot = "standard") {
   return subtotal >= FREE_DELIVERY_ABOVE ? 0 : DELIVERY_FEE;
 }
 
-// Business phone used on order pages (placeholder until the client confirms).
-export const ORDER_PHONE = "+91 98765 43210";
-export const ORDER_PHONE_HREF = "tel:+919876543210";
+// ---- Contact details: change them HERE only ----
+// Every page (navbar, footer, contact, cart, checkout, order placed) reads
+// these. PLACEHOLDERS until the client confirms.
+const PHONE_DIGITS = "9876543210"; // 10-digit mobile, no +91, no spaces
+
+export const ORDER_PHONE = `+91 ${PHONE_DIGITS.slice(0, 5)} ${PHONE_DIGITS.slice(5)}`; // "+91 98765 43210"
+export const ORDER_PHONE_HREF = `tel:+91${PHONE_DIGITS}`;
+export const WHATSAPP_HREF = `https://wa.me/91${PHONE_DIGITS}`;
+
+export const BUSINESS_EMAIL = "hello@anmoleggs.com";
+export const BUSINESS_EMAIL_HREF = `mailto:${BUSINESS_EMAIL}`;

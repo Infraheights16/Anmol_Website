@@ -3,6 +3,7 @@ import "../styles/Footer.css";
 import { NavLink } from "react-router-dom";
 import logoLight from "../assets/anmol-logo-light.png";
 import logoDark from "../assets/anmol-logo.png";
+import { ORDER_PHONE, ORDER_PHONE_HREF, WHATSAPP_HREF, BUSINESS_EMAIL, BUSINESS_EMAIL_HREF } from "../config/shop";
 
 const QUICK_LINKS = [
   { name: "Home", path: "/" },
@@ -168,17 +169,17 @@ function Footer({ variant = "dark" }) {
 
             <li>
               <span className="ft-ic"><IconPhone /></span>
-              <a href="tel:+919876543210">+91 98765 43210</a>
+              <a href={ORDER_PHONE_HREF}>{ORDER_PHONE}</a>
             </li>
 
             <li>
               <span className="ft-ic"><IconMail /></span>
-              <a href="mailto:hello@anmoleggs.com">hello@anmoleggs.com</a>
+              <a href={BUSINESS_EMAIL_HREF}>{BUSINESS_EMAIL}</a>
             </li>
 
             <li>
               <span className="ft-ic"><IconWhatsapp /></span>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer">
+              <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer">
                 Order on WhatsApp
               </a>
             </li>

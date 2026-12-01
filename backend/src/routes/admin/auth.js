@@ -52,7 +52,9 @@ router.post("/logout", (req, res) => {
 });
 
 router.get("/me", requireAdmin, (req, res) => {
-  res.json({ admin: req.admin });
+  // seenIp: the IP the server thinks you have. Used once at deploy to
+  // check TRUST_PROXY_HOPS (it should be your own public IP).
+  res.json({ admin: req.admin, seenIp: req.ip });
 });
 
 module.exports = router;

@@ -2,6 +2,7 @@ import { useState } from "react";
 import "../styles/Contact.css";
 import Footer from "../components/Footer";
 import { api } from "../api/client";
+import { ORDER_PHONE, ORDER_PHONE_HREF, WHATSAPP_HREF, BUSINESS_EMAIL, BUSINESS_EMAIL_HREF } from "../config/shop";
 import contactVisual from "../assets/ContactVisual.png";
 
 const SUBJECTS = [
@@ -186,9 +187,9 @@ const PROMISES = [
 
 const DETAILS = [
   { icon: <IconPin />, label: "VISIT US", lines: ["Local Area,", "India"] },
-  { icon: <IconPhone />, label: "CALL US", lines: ["+91 98765 43210"], href: "tel:+919876543210" },
-  { icon: <IconWhatsapp />, label: "WHATSAPP", lines: ["+91 98765 43210"], href: "https://wa.me/919876543210" },
-  { icon: <IconMail />, label: "EMAIL US", lines: ["hello@anmoleggs.com"], href: "mailto:hello@anmoleggs.com" },
+  { icon: <IconPhone />, label: "CALL US", lines: [ORDER_PHONE], href: ORDER_PHONE_HREF },
+  { icon: <IconWhatsapp />, label: "WHATSAPP", lines: [ORDER_PHONE], href: WHATSAPP_HREF },
+  { icon: <IconMail />, label: "EMAIL US", lines: [BUSINESS_EMAIL], href: BUSINESS_EMAIL_HREF },
   {
     icon: <IconClock />,
     label: "BUSINESS HOURS",
