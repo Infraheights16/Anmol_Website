@@ -40,8 +40,9 @@ module.exports = {
   PORT: Number(process.env.PORT) || 4000,
   MONGODB_URI: process.env.MONGODB_URI,
   JWT_SECRET: process.env.JWT_SECRET,
-  // How many proxies sit in front of the app. Local: 1 (Vite).
+  // How many proxies in front of the app ADD to X-Forwarded-For.
+  // Local: 0 (Vite's dev proxy doesn't add one).
   // Live: Netlify -> Render's load balancer -> app = 2. See app.js.
-  TRUST_PROXY_HOPS: Number(process.env.TRUST_PROXY_HOPS ?? 1),
+  TRUST_PROXY_HOPS: Number(process.env.TRUST_PROXY_HOPS ?? 0),
   MAIL: mail,
 };
