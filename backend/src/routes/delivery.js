@@ -11,9 +11,11 @@ const { checkPincode } = require("../services/delivery");
 const router = express.Router();
 
 router.get("/:pincode", (req, res) => {
-  // The answer only changes when we edit config/shop.js, so browsers may
-  // reuse it for 5 minutes.
-  res.set("Cache-Control", "public, max-age=300");
+  // Always ask fresh. We used to let browsers reuse the answer for 5
+  // minutes, but then a change to the delivery list (or the new "city"
+  // field) didn't show up for anyone who had just checked. The request
+  // is tiny, so caching saves almost nothing.
+  res.set("Cache-Control", "no-store");
   res.json(checkPincode(req.params.pincode));
 });
 
