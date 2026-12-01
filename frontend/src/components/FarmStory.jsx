@@ -1,6 +1,13 @@
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/FarmStory.css";
-import FarmImage from "../assets/Farm Image.webp"
+import FarmImage from "../assets/Farm Image.webp";
+import { FARM_VIDEO_SRC } from "../config/media";
+
 function FarmStory() {
+  const navigate = useNavigate();
+  const [videoOpen, setVideoOpen] = useState(false);
+
   return (
     <section className="farm-story-section">
 
@@ -33,7 +40,7 @@ function FarmStory() {
             Founder, Anmol Eggs
           </p>
 
-          <button className="farm-story-button">
+          <button type="button" className="farm-story-button" onClick={() => navigate("/our-story")}>
             OUR STORY →
           </button>
 
@@ -48,15 +55,52 @@ function FarmStory() {
             alt="Anmol farm"
           />
 
-          {/* <button className="farm-play-button">
-            ▶
-          </button> */}
+          {/* Shown only once a video is set in config/media.js */}
+          {FARM_VIDEO_SRC && (
+            <button
+              type="button"
+              className="farm-play-button"
+              aria-label="Play the Anmol farm video"
+              onClick={() => setVideoOpen(true)}
+            >
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+              </svg>
+            </button>
+          )}
 
         </div>
 
       </div>
 
+      {videoOpen && <VideoModal src={FARM_VIDEO_SRC} poster={FarmImage} onClose={() => setVideoOpen(false)} />}
+
     </section>
+  );
+}
+
+// Full-screen pop-up that plays the video. Closes with ×, Esc, or a click
+// outside the video.
+function VideoModal({ src, poster, onClose }) {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="farm-video-backdrop" role="dialog" aria-modal="true" aria-label="Anmol farm video" onClick={onClose}>
+      <div className="farm-video-box" onClick={(e) => e.stopPropagation()}>
+        <button ref={closeRef} type="button" className="farm-video-close" aria-label="Close video" onClick={onClose}>
+          ×
+        </button>
+        {/* playsInline: on iPhones, play inside the page instead of forcing full screen */}
+        <video src={src} poster={poster} controls autoPlay playsInline preload="metadata" />
+      </div>
+    </div>
   );
 }
 
