@@ -72,6 +72,7 @@ export default function AdminLayout() {
   const links = [
     { to: "/admin/dashboard", label: "Dashboard", icon: <IconChart />, count: 0 },
     { to: "/admin/orders", label: "Orders", icon: <IconBag />, count: summary.newOrders, gold: true },
+    { to: "/admin/customers", label: "Customers", icon: <IconPeople />, count: 0 },
     { to: "/admin/enquiries", label: "Enquiries", icon: <IconChat />, count: summary.newEnquiries },
     { to: "/admin/products", label: "Products", icon: <IconEgg />, count: 0 },
   ];
@@ -181,6 +182,13 @@ const IconBag = () => (
   <Svg>
     <path d="M3 7h18l-2 12H5z" />
     <path d="M8 7a4 4 0 0 1 8 0" />
+  </Svg>
+);
+const IconPeople = () => (
+  <Svg>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20" />
   </Svg>
 );
 const IconChat = () => (

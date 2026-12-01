@@ -30,6 +30,7 @@ router.get("/summary", async (req, res) => {
 
 router.use("/stats", require("./stats"));
 router.use("/orders", require("./orders"));
+router.use("/customers", require("./customers"));
 router.use("/enquiries", require("./enquiries"));
 router.use("/products", require("./products"));
 

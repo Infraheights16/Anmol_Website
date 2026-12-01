@@ -8,6 +8,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Orders from "./pages/Orders";
 import OrderDetail from "./pages/OrderDetail";
+import Customers from "./pages/Customers";
 import Enquiries from "./pages/Enquiries";
 import Products from "./pages/Products";
 import "./admin.css";
@@ -35,6 +36,7 @@ export default function AdminApp() {
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="orders" element={<Orders />} />
         <Route path="orders/:id" element={<OrderDetail />} />
+        <Route path="customers" element={<Customers />} />
         <Route path="enquiries" element={<Enquiries />} />
         <Route path="products" element={<Products />} />
         <Route path="*" element={<Navigate to="dashboard" replace />} />
