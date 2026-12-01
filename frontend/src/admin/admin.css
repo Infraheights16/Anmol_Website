@@ -33,6 +33,11 @@
     height: 100vh;
     overflow-y: auto;
   }
+  /* Let the page column be as tall as its content (not squeezed to the
+     screen height), so its bottom padding comes AFTER the last row. */
+  .anm-shell {
+    align-items: flex-start;
+  }
 }
 .anm-loading {
   display: grid;
@@ -287,12 +292,15 @@
 .anm-main {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 36px 32px 48px;
+  /* Extra room at the bottom: Netlify floats a "Powered by Netlify" badge
+     in the bottom-right corner, and the last buttons (Previous / Next,
+     Save status) must be able to scroll clear of it. */
+  padding: 36px 32px 112px;
   box-sizing: border-box;
 }
 @media (max-width: 600px) {
   .anm-main {
-    padding: 24px 16px 40px;
+    padding: 24px 16px 104px;
   }
 }
 .anm-page {
