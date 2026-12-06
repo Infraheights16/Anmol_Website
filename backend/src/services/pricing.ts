@@ -7,16 +7,11 @@
 // and the server looks up every price itself (Day 1: never trust the frontend).
 
 import { isValidObjectId, type Types } from "mongoose";
-import { ErrorCode, Slot } from "../../../shared";
-import { DELIVERY_FEE, FREE_DELIVERY_ABOVE, MAX_QTY_PER_PACK } from "../config/shop";
+import { deliveryFeeFor, ErrorCode, isOneOf, Slot, SLOTS } from "../../../shared";
 import type { IOrderItem } from "../models/Order";
 import { productRepository } from "../repositories/productRepository";
 import { AppError } from "../utils/AppError";
-
-export function deliveryFeeFor(subtotal: number, slot: unknown): number {
-  if (slot === Slot.Express) return DELIVERY_FEE;
-  return subtotal >= FREE_DELIVERY_ABOVE ? 0 : DELIVERY_FEE;
-}
+import { getSettings } from "./settings";
 
 export interface PricedOrder {
   items: IOrderItem[];
@@ -46,7 +41,10 @@ export async function priceOrder(rawItems: unknown, slot: unknown): Promise<Pric
     qtyById.set(id, (qtyById.get(id) ?? 0) + qty);
   }
 
-  const products = await productRepository.findActiveByIds([...qtyById.keys()]);
+  const [products, settings] = await Promise.all([
+    productRepository.findActiveByIds([...qtyById.keys()]),
+    getSettings(), // fees and the quantity limit are settings the owner edits
+  ]);
   if (products.length !== qtyById.size) throw new AppError(400, ErrorCode.PRODUCT_UNAVAILABLE);
 
   // Keep the shop's display order (6, 12, 30), not whatever order the cart had.
@@ -55,8 +53,8 @@ export async function priceOrder(rawItems: unknown, slot: unknown): Promise<Pric
   const items: IOrderItem[] = products.map((p) => {
     const quantity = qtyById.get(p.id as string) ?? 0;
     if (!p.inStock) throw new AppError(400, ErrorCode.OUT_OF_STOCK, { product: p.name });
-    if (quantity > MAX_QTY_PER_PACK) {
-      throw new AppError(400, ErrorCode.QUANTITY_TOO_HIGH, { product: p.name, max: MAX_QTY_PER_PACK });
+    if (quantity > settings.maxQtyPerPack) {
+      throw new AppError(400, ErrorCode.QUANTITY_TOO_HIGH, { product: p.name, max: settings.maxQtyPerPack });
     }
     return {
       product: p._id as Types.ObjectId,
@@ -71,7 +69,9 @@ export async function priceOrder(rawItems: unknown, slot: unknown): Promise<Pric
   });
 
   const subtotal = items.reduce((sum, i) => sum + i.lineTotal, 0);
-  const deliveryFee = deliveryFeeFor(subtotal, slot);
+  // An unknown slot is priced as standard here; the Order schema then
+  // refuses it with SLOT_INVALID, so it never gets saved.
+  const deliveryFee = deliveryFeeFor(subtotal, isOneOf(SLOTS, slot) ? slot : Slot.Standard, settings);
 
   return { items, subtotal, deliveryFee, total: subtotal + deliveryFee };
 }

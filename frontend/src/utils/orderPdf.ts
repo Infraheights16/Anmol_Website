@@ -1,8 +1,12 @@
 // Builds an order PDF and downloads it as "ANM-1030.pdf".
 //
-//   downloadOrderPdf(order)                    customer's copy (order details)
-//   downloadOrderPdf(order, { slip: true })    admin's delivery slip, with a
-//                                              "received by" signature line
+//   downloadOrderPdf(order, { phone })                customer's copy (order details)
+//   downloadOrderPdf(order, { phone, slip: true })    admin's delivery slip, with a
+//                                                     "received by" signature line
+//
+// `phone` is the shop's number as shown ("+91 98765 43210"), printed in the
+// footer. Callers take it from useContact() (the settings), since this file
+// is not a component and can't use the hook itself.
 //
 // jsPDF is ~350 KB, so it is loaded only when someone clicks Download
 // (dynamic import): normal page visits never download it.
@@ -10,7 +14,6 @@
 // Note: PDF's built-in fonts have no "₹" glyph, so amounts print as "Rs. 290".
 
 import type { jsPDF } from "jspdf";
-import { ORDER_PHONE } from "../config/shop";
 import { ORDER_STATUS_LABEL, SLOT_LABEL } from "../messages/en";
 import type { Order } from "../types/api";
 
@@ -34,7 +37,10 @@ const when = (iso: string) =>
     hour12: true,
   });
 
-export async function downloadOrderPdf(order: Order, { slip = false }: { slip?: boolean } = {}) {
+export async function downloadOrderPdf(
+  order: Order,
+  { slip = false, phone: shopPhone }: { slip?: boolean; phone: string }
+) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "mm", format: "a5" }); // 148 x 210 mm
   const W = 148;
@@ -167,7 +173,7 @@ export async function downloadOrderPdf(order: Order, { slip = false }: { slip?: 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(...GREY);
-  doc.text(`Questions? Call or WhatsApp ${ORDER_PHONE}`, W / 2, 196, { align: "center" });
+  doc.text(`Questions? Call or WhatsApp ${shopPhone}`, W / 2, 196, { align: "center" });
   doc.text("Thank you for choosing Anmol Eggs.", W / 2, 201, { align: "center" });
 
   doc.save(`${order.orderNumber}${slip ? "-slip" : ""}.pdf`);

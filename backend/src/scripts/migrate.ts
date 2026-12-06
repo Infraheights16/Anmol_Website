@@ -10,10 +10,12 @@
 //   1. Enquiry subjects: "Bulk / Retail Order" -> "bulk_order" (the codes
 //      in shared/enums.ts; the frontend now owns the words).
 //   2. Orders: fills customer.nameWords, which the indexed name search uses.
-//   3. Indexes: makes the database's indexes match the models exactly
+//   3. Settings: stores today's rules (shared/settings.ts) as the
+//      settings document, if there isn't one yet.
+//   4. Indexes: makes the database's indexes match the models exactly
 //      (creates the new ones, drops ones no model declares any more).
 
-import { EnquirySubject } from "../../../shared";
+import { DEFAULT_SETTINGS, EnquirySubject } from "../../../shared";
 import { MONGODB_URI } from "../config/env";
 import { connectDB, disconnectDB } from "../config/db";
 import { Admin } from "../models/Admin";
@@ -21,6 +23,9 @@ import { Counter } from "../models/Counter";
 import { Enquiry } from "../models/Enquiry";
 import { Order } from "../models/Order";
 import { Product } from "../models/Product";
+import { Settings } from "../models/Settings";
+import { SettingsChange } from "../models/SettingsChange";
+import { settingsRepository } from "../repositories/settingsRepository";
 import { wordsOf } from "../utils/text";
 
 const OLD_SUBJECTS: Record<string, EnquirySubject> = {
@@ -56,8 +61,12 @@ async function main(): Promise<void> {
   }
   console.log(`[migrate] orders: search words added to ${missing.length}`);
 
-  // 3. Indexes.
-  for (const model of [Order, Enquiry, Product, Admin, Counter]) {
+  // 3. Settings.
+  const created = await settingsRepository.insertDefaultsIfMissing(DEFAULT_SETTINGS);
+  console.log(`[migrate] settings: ${created ? "created with the defaults" : "already there"}`);
+
+  // 4. Indexes.
+  for (const model of [Order, Enquiry, Product, Admin, Counter, Settings, SettingsChange]) {
     const dropped = await model.syncIndexes();
     const names = (await model.listIndexes()).map((i) => i.name).join(", ");
     console.log(`[migrate] ${model.collection.name} indexes: ${names}${dropped.length ? `  (dropped: ${dropped.join(", ")})` : ""}`);

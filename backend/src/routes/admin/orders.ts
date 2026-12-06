@@ -6,6 +6,7 @@ import { Router } from "express";
 import { ErrorCode, isOneOf, ORDER_STATUSES, OrderStatus } from "../../../../shared";
 import { orderRepository } from "../../repositories/orderRepository";
 import { allowedNext, canMove } from "../../services/orderFlow";
+import { getSettings } from "../../services/settings";
 import { AppError } from "../../utils/AppError";
 import { pageCount, pageParams, statusParam, textParam } from "./helpers";
 
@@ -23,9 +24,9 @@ adminOrderRoutes.get("/", async (req, res) => {
 });
 
 adminOrderRoutes.get("/:id", async (req, res) => {
-  const order = await orderRepository.findById(req.params.id);
+  const [order, { orderFlow }] = await Promise.all([orderRepository.findById(req.params.id), getSettings()]);
   if (!order) throw new AppError(404, ErrorCode.ORDER_NOT_FOUND);
-  res.json({ order, allowedNext: allowedNext(order.status) });
+  res.json({ order, allowedNext: allowedNext(order.status, orderFlow) });
 });
 
 adminOrderRoutes.patch("/:id/status", async (req, res) => {
@@ -33,14 +34,14 @@ adminOrderRoutes.patch("/:id/status", async (req, res) => {
   const note = String(req.body?.note ?? "").trim();
   if (!isOneOf(ORDER_STATUSES, to)) throw new AppError(400, ErrorCode.UNKNOWN_STATUS);
 
-  const from = await orderRepository.findStatus(req.params.id);
+  const [from, { orderFlow }] = await Promise.all([orderRepository.findStatus(req.params.id), getSettings()]);
   if (!from) throw new AppError(404, ErrorCode.ORDER_NOT_FOUND);
 
-  if (!canMove(from, to)) throw new AppError(400, ErrorCode.STATUS_MOVE_NOT_ALLOWED, { from, to });
+  if (!canMove(from, to, orderFlow)) throw new AppError(400, ErrorCode.STATUS_MOVE_NOT_ALLOWED, { from, to });
   if (to === OrderStatus.Cancelled && !note) throw new AppError(400, ErrorCode.CANCEL_REASON_REQUIRED);
 
   const updated = await orderRepository.moveStatus(req.params.id, from, to, note);
   if (!updated) throw new AppError(409, ErrorCode.ORDER_CHANGED_MEANWHILE);
 
-  res.json({ order: updated, allowedNext: allowedNext(updated.status) });
+  res.json({ order: updated, allowedNext: allowedNext(updated.status, orderFlow) });
 });

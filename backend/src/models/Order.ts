@@ -5,6 +5,8 @@ import validator from "validator";
 import {
   ErrorCode,
   ORDER_STATUSES,
+  PAYMENT_METHODS,
+  SLOTS,
   OrderStatus,
   PaymentMethod,
   Slot,
@@ -12,8 +14,8 @@ import {
   type PaymentMethod as PaymentMethodT,
   type Slot as SlotT,
 } from "../../../shared";
-import { ENABLED_PAYMENT_METHODS, ENABLED_SLOTS, MAX_QTY_PER_PACK } from "../config/shop";
 import { isServiceable, isValidPincode } from "../services/delivery";
+import { getSettings } from "../services/settings";
 import { phoneField } from "../utils/phone";
 import { wordsOf } from "../utils/text";
 
@@ -75,7 +77,7 @@ const orderItemSchema = new Schema<IOrderItem>(
       type: Number,
       required: true,
       min: [1, ErrorCode.QUANTITY_INVALID],
-      max: [MAX_QTY_PER_PACK, ErrorCode.QUANTITY_TOO_HIGH],
+      // The upper limit is a setting (maxQtyPerPack), checked in services/pricing.ts.
       validate: { validator: Number.isInteger, message: ErrorCode.QUANTITY_INVALID },
     },
     lineTotal: { type: Number, required: true, min: 0, validate: wholeRupees },
@@ -147,6 +149,7 @@ const orderSchema = new Schema<IOrder>(
         // Same rules as the instant check on checkout (services/delivery.ts).
         validate: [
           { validator: isValidPincode, message: ErrorCode.PINCODE_INVALID }, // 6 digits, not starting with 0
+          // async: reads the pincode list from the settings (Mongoose waits for it)
           { validator: isServiceable, message: ErrorCode.PINCODE_NOT_SERVICEABLE },
         ],
       },
@@ -161,11 +164,24 @@ const orderSchema = new Schema<IOrder>(
     deliveryFee: { type: Number, required: true, min: 0, validate: wholeRupees },
     total: { type: Number, required: true, min: 0, validate: wholeRupees },
 
-    slot: { type: String, enum: { values: ENABLED_SLOTS, message: ErrorCode.SLOT_INVALID }, default: Slot.Standard },
+    // enum: a value that exists at all. validate: one the owner has switched on (settings).
+    slot: {
+      type: String,
+      enum: { values: SLOTS, message: ErrorCode.SLOT_INVALID },
+      default: Slot.Standard,
+      validate: {
+        validator: async (v: SlotT) => (await getSettings()).slots.includes(v),
+        message: ErrorCode.SLOT_INVALID,
+      },
+    },
     paymentMethod: {
       type: String,
-      enum: { values: ENABLED_PAYMENT_METHODS, message: ErrorCode.PAYMENT_METHOD_INVALID },
+      enum: { values: PAYMENT_METHODS, message: ErrorCode.PAYMENT_METHOD_INVALID },
       default: PaymentMethod.CashOnDelivery,
+      validate: {
+        validator: async (v: PaymentMethodT) => (await getSettings()).paymentMethods.includes(v),
+        message: ErrorCode.PAYMENT_METHOD_INVALID,
+      },
     },
 
     status: { type: String, enum: ORDER_STATUSES, default: OrderStatus.New },

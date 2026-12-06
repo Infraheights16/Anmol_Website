@@ -1,16 +1,18 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Slot, deliveryFeeFor } from "@shared";
 import { useCart } from "../context/CartContext";
+import { useSettings } from "../hooks/useSettings";
 import Footer from "../components/Footer";
 import promoImage from "../assets/EggPic.webp";
-import { DELIVERY_FEE, FREE_DELIVERY_ABOVE } from "../config/shop";
 import "../styles/Cart.css";
 
 /* ---------------------------------------------------------------------
    ⚠️ PLACEHOLDER BUSINESS RULES
-   Delivery fee and the free-delivery threshold are invented. Both are on
-   the outstanding-client-input list (delivery charge rules + minimum
-   order value). Move these to the API once the backend exists.
+   Delivery fee and the free-delivery threshold come from the settings
+   (GET /api/settings, owner-editable in the admin panel). Their defaults
+   are invented and on the outstanding-client-input list (delivery charge
+   rules + minimum order value). The cart always previews Standard.
 --------------------------------------------------------------------- */
 /* The prototype labels every line "ANMOL White Eggs" and puts the pack
    size underneath - one product, three variants. */
@@ -123,11 +125,14 @@ function Cart() {
   const [coupon, setCoupon] = useState("");
   const [notice, setNotice] = useState("");
 
-  const qualifiesFree = subtotal >= FREE_DELIVERY_ABOVE;
-  const delivery = items.length === 0 || qualifiesFree ? 0 : DELIVERY_FEE;
+  const settings = useSettings();
+  const { freeDeliveryAbove } = settings;
+
+  const qualifiesFree = subtotal >= freeDeliveryAbove;
+  const delivery = items.length === 0 ? 0 : deliveryFeeFor(subtotal, Slot.Standard, settings);
   const total = subtotal + delivery;
-  const awayFromFree = Math.max(0, FREE_DELIVERY_ABOVE - subtotal);
-  const progress = Math.min(100, (subtotal / FREE_DELIVERY_ABOVE) * 100);
+  const awayFromFree = Math.max(0, freeDeliveryAbove - subtotal);
+  const progress = Math.min(100, (subtotal / freeDeliveryAbove) * 100);
 
   // The pending "hide the notice" timer, kept across renders.
   const flashTimer = useRef<number | undefined>(undefined);
@@ -306,8 +311,8 @@ function Cart() {
                       Delivery
                       <span
                         className="cs-info"
-                        title={`Free on orders over ${inr.format(FREE_DELIVERY_ABOVE)}`}
-                        aria-label={`Free on orders over ${inr.format(FREE_DELIVERY_ABOVE)}`}
+                        title={`Free on orders over ${inr.format(freeDeliveryAbove)}`}
+                        aria-label={`Free on orders over ${inr.format(freeDeliveryAbove)}`}
                       >
                         i
                       </span>

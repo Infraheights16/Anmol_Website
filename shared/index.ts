@@ -2,3 +2,4 @@
 // Import from "shared" (frontend: "@shared"), never from the files directly.
 export * from "./enums";
 export * from "./errors";
+export * from "./settings";

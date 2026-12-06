@@ -1,18 +1,12 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ErrorCode, PAYMENT_METHODS, PaymentMethod, Slot, isOneOf } from "@shared";
+import { ErrorCode, PAYMENT_METHODS, PaymentMethod, Slot, deliveryFeeFor, isOneOf, type PublicSettings } from "@shared";
 import { useCart } from "../context/CartContext";
 import { useProducts } from "../hooks/useProducts";
 import { api, ApiError } from "../api/client";
 import { errorText } from "../messages/en";
 import type { Order, PincodeCheck } from "../types/api";
-import {
-  DELIVERY_FEE,
-  FREE_DELIVERY_ABOVE,
-  ORDER_PHONE,
-  ORDER_PHONE_HREF,
-  deliveryFeeFor,
-} from "../config/shop";
+import { useContact, useSettings } from "../hooks/useSettings";
 import Footer from "../components/Footer";
 import promoImage from "../assets/EggPic.webp";
 import "../styles/Checkout.css";
@@ -24,7 +18,9 @@ import "../styles/Checkout.css";
    every price and the delivery fee itself, so the total shown here is a
    preview; the confirmation page shows the server's numbers.
 
-   Delivery fee / free-delivery threshold are placeholders (config/shop.js).
+   Delivery fees, the free-delivery threshold and which slots are offered
+   come from the settings (GET /api/settings, editable in the admin panel);
+   the defaults are placeholders.
    The client's mock contradicts itself ("free above 250" vs a 400
    threshold in its summary); 400 is used. Confirm with client.
 --------------------------------------------------------------------- */
@@ -175,20 +171,23 @@ interface SlotChoice {
   lines: string[];
 }
 
-const SLOTS: SlotChoice[] = [
-  {
-    id: Slot.Standard,
-    name: "Standard Delivery",
-    price: null, // depends on the subtotal: shown as FREE or the fee
-    lines: ["2 - 3 Working Days", `Free on orders above ${inrPlain.format(FREE_DELIVERY_ABOVE)}`],
-  },
-  {
-    id: Slot.Express,
-    name: "Express Delivery",
-    price: DELIVERY_FEE,
-    lines: ["Next Day Delivery", "Order before 2 PM"],
-  },
-];
+// Every slot we know how to show, in display order. Only the ones switched
+// on in the settings are offered (see slotChoices in Checkout).
+const slotChoices = (settings: PublicSettings): SlotChoice[] =>
+  [
+    {
+      id: Slot.Standard,
+      name: "Standard Delivery",
+      price: null, // depends on the subtotal: shown as FREE or the fee
+      lines: ["2 - 3 Working Days", `Free on orders above ${inrPlain.format(settings.freeDeliveryAbove)}`],
+    },
+    {
+      id: Slot.Express,
+      name: "Express Delivery",
+      price: settings.expressFee,
+      lines: ["Next Day Delivery", "Order before 2 PM"],
+    },
+  ].filter((s) => settings.slots.includes(s.id));
 
 // v1 takes cash on delivery only; the others stay visible as "coming soon".
 const PAYMENTS = [
@@ -222,7 +221,14 @@ function Checkout() {
 
   const [form, setForm] = useState(loadSavedAddress);
   const [saveAddress, setSaveAddress] = useState(() => Boolean(localStorage.getItem(ADDRESS_KEY)));
-  const [slot, setSlot] = useState<Slot>(Slot.Standard);
+  const settings = useSettings();
+  const contact = useContact();
+  const slots = slotChoices(settings);
+
+  // The slot the customer picked. If it gets switched off (the settings
+  // arrive after the first render), fall back to the first one on offer.
+  const [chosenSlot, setSlot] = useState<Slot>(Slot.Standard);
+  const slot = slots.some((s) => s.id === chosenSlot) ? chosenSlot : (slots[0]?.id ?? chosenSlot);
   const [payment, setPayment] = useState<PaymentMethod>(PaymentMethod.CashOnDelivery);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
@@ -288,12 +294,12 @@ function Checkout() {
 
   const totalItems = lines.reduce((n, l) => n + l.quantity, 0);
   const subtotal = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
-  const delivery = deliveryFeeFor(subtotal, slot);
+  const delivery = deliveryFeeFor(subtotal, slot, settings);
   const total = subtotal + delivery;
-  const awayFromFree = Math.max(0, FREE_DELIVERY_ABOVE - subtotal);
-  const progress = Math.min(100, (subtotal / FREE_DELIVERY_ABOVE) * 100);
+  const awayFromFree = Math.max(0, settings.freeDeliveryAbove - subtotal);
+  const progress = Math.min(100, (subtotal / settings.freeDeliveryAbove) * 100);
   // What Standard costs for THIS cart: FREE above the threshold, else the fee.
-  const standardFee = subtotal >= FREE_DELIVERY_ABOVE ? 0 : DELIVERY_FEE;
+  const standardFee = subtotal >= settings.freeDeliveryAbove ? 0 : settings.deliveryFee;
 
   const update = (field: Field) => (e: ChangeEvent<HTMLInputElement>) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
@@ -384,7 +390,7 @@ function Checkout() {
           <span>
             <strong>Cash on delivery only, for now.</strong> Pay when your eggs
             arrive. Questions? Call or WhatsApp{" "}
-            <a href={ORDER_PHONE_HREF}>{ORDER_PHONE}</a>.
+            <a href={contact.phoneHref}>{contact.phone}</a>.
           </span>
         </p>
 
@@ -521,7 +527,7 @@ function Checkout() {
               </h2>
 
               <div className="co-choices">
-                {SLOTS.map((s) => (
+                {slots.map((s) => (
                   <label
                     className={slot === s.id ? "co-choice is-on" : "co-choice"}
                     key={s.id}
@@ -687,7 +693,7 @@ function Checkout() {
 
               <p className="co-place-note">
                 {lines.length > 0 && <>You&rsquo;ll pay {inr.format(total)} in cash on delivery. </>}
-                Need help? Call <a href={ORDER_PHONE_HREF}>{ORDER_PHONE}</a>.
+                Need help? Call <a href={contact.phoneHref}>{contact.phone}</a>.
               </p>
             </section>
 

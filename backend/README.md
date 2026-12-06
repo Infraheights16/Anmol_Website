@@ -36,10 +36,10 @@ Check it's alive: <http://localhost:4000/api/health>
 src/
   index.ts            entry: load env -> connect DB -> listen
   app.ts              express app: middleware + routes (no listen, no DB)
-  config/             env.ts (reads + checks .env), db.ts, auth.ts (cookie), shop.ts (fees, pincodes)
+  config/             env.ts (reads + checks .env), db.ts, auth.ts (cookie)
   models/             mongoose schemas + their indexes (one index per way the data is read)
   repositories/       EVERY database query, one file per collection (see repositories/README.md)
-  services/           business logic: pricing, delivery check, order flow, emails
+  services/           business logic: settings, pricing, delivery check, order flow, emails
   routes/             HTTP only: read the request, call a repository/service, answer
   routes/admin/       admin API: login, dashboard stats, orders, customers, enquiries, products
   middleware/         notFound, errorHandler, rateLimit, requireAdmin
@@ -47,6 +47,15 @@ src/
   seed/               the starting product data
   utils/AppError.ts   throw new AppError(404, ErrorCode.ORDER_NOT_FOUND) from anywhere
 ```
+
+## Shop settings (rules as data)
+
+Delivery fees, the free-delivery amount, pincodes and cities, slots, payment methods, the
+quantity limit, contact details and the order status flow are **not in the code**. They are one
+document in the `settings` collection, which the owner edits in the admin panel (Settings). The
+defaults are in `shared/settings.ts`; `npm run seed` / `npm run migrate` store them if the
+document doesn't exist yet. A missing or broken value falls back to its default, so a bad edit
+can't stop orders. Each save is recorded in `settingschanges` (who, when, from → to).
 
 ## Seeding
 
@@ -93,6 +102,7 @@ The API never sends sentences for people to read. Every error is a **code** from
 | GET | `/api/products/:slug` | done |
 | POST | `/api/contact` | done - saves enquiry, emails owner if mail is configured |
 | POST | `/api/orders` | done - COD order, priced on the server, ANM-1001 numbering |
+| GET | `/api/settings` | done - the shop rules the website shows (fees, pincodes, slots, contact) |
 | GET | `/api/delivery/:pincode` | done - instant "do we deliver here?" check: `{ valid, deliverable, city, code }` |
 | POST | `/api/admin/login` · `/logout` | done - sets / clears the httpOnly login cookie |
 | GET | `/api/admin/me` · `/summary` | done - who is logged in · "new" counts for the sidebar |
@@ -103,5 +113,6 @@ The API never sends sentences for people to read. Every error is a **code** from
 | PATCH | `/api/admin/orders/:id/status` | done - `{ status, note }`, only allowed moves; cancel needs a note |
 | GET / PATCH | `/api/admin/enquiries` · `/:id` | done - list by status · change status |
 | GET / PATCH | `/api/admin/products` · `/:id` | done - price, mrp, inStock, isActive |
+| GET / PATCH | `/api/admin/settings` | done - edit the shop rules (all-or-nothing, per-field error codes) + the last 10 changes |
 
 Every `/api/admin/*` route except login/logout needs the login cookie (401 otherwise).

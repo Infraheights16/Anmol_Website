@@ -90,6 +90,7 @@ export default function AdminLayout() {
     { to: "/admin/customers", label: "Customers", icon: <IconPeople />, count: 0 },
     { to: "/admin/enquiries", label: "Enquiries", icon: <IconChat />, count: summary.newEnquiries },
     { to: "/admin/products", label: "Products", icon: <IconEgg />, count: 0 },
+    { to: "/admin/settings", label: "Settings", icon: <IconSliders />, count: 0 },
   ];
 
   return (
@@ -214,6 +215,14 @@ const IconChat = () => (
 const IconEgg = () => (
   <Svg>
     <ellipse cx="12" cy="13" rx="6.5" ry="8" />
+  </Svg>
+);
+const IconSliders = () => (
+  <Svg>
+    <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
+    <circle cx="15" cy="6" r="2" />
+    <circle cx="9" cy="12" r="2" />
+    <circle cx="17" cy="18" r="2" />
   </Svg>
 );
 const IconExternal = () => (

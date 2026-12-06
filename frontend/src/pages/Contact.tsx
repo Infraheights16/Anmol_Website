@@ -4,7 +4,7 @@ import "../styles/Contact.css";
 import Footer from "../components/Footer";
 import { api, ApiError } from "../api/client";
 import { ENQUIRY_SUBJECT_LABEL, errorText } from "../messages/en";
-import { ORDER_PHONE, ORDER_PHONE_HREF, WHATSAPP_HREF, BUSINESS_EMAIL, BUSINESS_EMAIL_HREF } from "../config/shop";
+import { useContact, type ContactLinks } from "../hooks/useSettings";
 import contactVisual from "../assets/ContactVisual.webp";
 
 interface ContactForm {
@@ -196,11 +196,12 @@ const PROMISES = [
   },
 ];
 
-const DETAILS = [
+// Built from the contact details in the settings (admin panel).
+const details = (contact: ContactLinks) => [
   { icon: <IconPin />, label: "VISIT US", lines: ["Local Area,", "India"] },
-  { icon: <IconPhone />, label: "CALL US", lines: [ORDER_PHONE], href: ORDER_PHONE_HREF },
-  { icon: <IconWhatsapp />, label: "WHATSAPP", lines: [ORDER_PHONE], href: WHATSAPP_HREF },
-  { icon: <IconMail />, label: "EMAIL US", lines: [BUSINESS_EMAIL], href: BUSINESS_EMAIL_HREF },
+  { icon: <IconPhone />, label: "CALL US", lines: [contact.phone], href: contact.phoneHref },
+  { icon: <IconWhatsapp />, label: "WHATSAPP", lines: [contact.phone], href: contact.whatsappHref },
+  { icon: <IconMail />, label: "EMAIL US", lines: [contact.email], href: contact.emailHref },
   {
     icon: <IconClock />,
     label: "BUSINESS HOURS",
@@ -211,6 +212,7 @@ const DETAILS = [
 /* ------------------------------------------------------------------ */
 
 function Contact() {
+  const contact = useContact();
   const [form, setForm] = useState<ContactForm>(EMPTY);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -272,7 +274,7 @@ function Contact() {
           </p>
 
           <ul className="ci-details">
-            {DETAILS.map((d) => (
+            {details(contact).map((d) => (
               <li key={d.label}>
                 <span className="ci-badge">{d.icon}</span>
 

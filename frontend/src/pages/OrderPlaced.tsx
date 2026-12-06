@@ -2,7 +2,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { useState } from "react";
 import Footer from "../components/Footer";
 import { downloadOrderPdf } from "../utils/orderPdf";
-import { ORDER_PHONE, ORDER_PHONE_HREF } from "../config/shop";
+import { useContact } from "../hooks/useSettings";
 import { SLOT_SUMMARY } from "../messages/en";
 import type { Order } from "../types/api";
 import "../styles/OrderPlaced.css";
@@ -39,12 +39,13 @@ function OrderPlaced() {
   const order = (useLocation().state as { order?: Order } | null)?.order;
   const firstName = order?.customer?.name?.split(" ")[0];
   const [saving, setSaving] = useState(false);
+  const contact = useContact();
 
   async function download() {
     if (!order) return;
     setSaving(true);
     try {
-      await downloadOrderPdf(order);
+      await downloadOrderPdf(order, { phone: contact.phone });
     } finally {
       setSaving(false);
     }
@@ -136,8 +137,8 @@ function OrderPlaced() {
           <Link to="/our-products" className="op-btn op-btn-primary">
             Continue shopping
           </Link>
-          <a href={ORDER_PHONE_HREF} className="op-btn">
-            Call {ORDER_PHONE}
+          <a href={contact.phoneHref} className="op-btn">
+            Call {contact.phone}
           </a>
         </div>
       </section>

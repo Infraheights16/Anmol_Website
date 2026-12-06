@@ -9,7 +9,9 @@
 
 import { MONGODB_URI } from "../config/env";
 import { connectDB, disconnectDB } from "../config/db";
+import { DEFAULT_SETTINGS } from "../../../shared";
 import { productRepository } from "../repositories/productRepository";
+import { settingsRepository } from "../repositories/settingsRepository";
 import { seedProducts } from "../seed/products";
 
 const reset = process.argv.includes("--reset");
@@ -28,6 +30,11 @@ async function seed(): Promise<void> {
       `${seedProducts.length - result.upsertedCount - result.modifiedCount} left unchanged` +
       (reset ? "  (--reset)" : "")
   );
+
+  // The shop's rules: written once, with the defaults. Never overwritten
+  // (not even with --reset): after launch the owner edits them in the admin.
+  const created = await settingsRepository.insertDefaultsIfMissing(DEFAULT_SETTINGS);
+  console.log(`[seed] settings: ${created ? "created with the defaults" : "already there, left unchanged"}`);
 }
 
 seed()

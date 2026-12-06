@@ -14,6 +14,7 @@ import { deliveryRoutes } from "./routes/delivery";
 import { healthRoutes } from "./routes/health";
 import { orderRoutes } from "./routes/orders";
 import { productRoutes } from "./routes/products";
+import { settingsRoutes } from "./routes/settings";
 
 export const app = express();
 
@@ -52,6 +53,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/delivery", deliveryRoutes);
+app.use("/api/settings", settingsRoutes);
 app.use("/api/admin", adminRoutes);
 
 // ---- Must come last ----

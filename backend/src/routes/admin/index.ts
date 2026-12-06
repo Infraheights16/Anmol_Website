@@ -10,6 +10,7 @@ import { customerRoutes } from "./customers";
 import { enquiryRoutes } from "./enquiries";
 import { adminOrderRoutes } from "./orders";
 import { adminProductRoutes } from "./products";
+import { adminSettingsRoutes } from "./settings";
 import { statsRoutes } from "./stats";
 
 export const adminRoutes = Router();
@@ -36,3 +37,4 @@ adminRoutes.use("/orders", adminOrderRoutes);
 adminRoutes.use("/customers", customerRoutes);
 adminRoutes.use("/enquiries", enquiryRoutes);
 adminRoutes.use("/products", adminProductRoutes);
+adminRoutes.use("/settings", adminSettingsRoutes);

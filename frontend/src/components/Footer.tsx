@@ -3,7 +3,7 @@ import "../styles/Footer.css";
 import { NavLink } from "react-router-dom";
 import logoLight from "../assets/anmol-logo-light.webp";
 import logoDark from "../assets/anmol-logo.webp";
-import { ORDER_PHONE, ORDER_PHONE_HREF, WHATSAPP_HREF, BUSINESS_EMAIL, BUSINESS_EMAIL_HREF } from "../config/shop";
+import { useContact } from "../hooks/useSettings";
 
 const QUICK_LINKS = [
   { name: "Home", path: "/" },
@@ -83,6 +83,8 @@ interface FooterProps {
 }
 
 function Footer({ variant = "dark" }: FooterProps) {
+  const contact = useContact();
+
   /* Phone only: the three link columns collapse to one row each. Above
      900px the CSS shows every list regardless of this value. */
   const [open, setOpen] = useState<string | null>(null);
@@ -173,17 +175,17 @@ function Footer({ variant = "dark" }: FooterProps) {
 
             <li>
               <span className="ft-ic"><IconPhone /></span>
-              <a href={ORDER_PHONE_HREF}>{ORDER_PHONE}</a>
+              <a href={contact.phoneHref}>{contact.phone}</a>
             </li>
 
             <li>
               <span className="ft-ic"><IconMail /></span>
-              <a href={BUSINESS_EMAIL_HREF}>{BUSINESS_EMAIL}</a>
+              <a href={contact.emailHref}>{contact.email}</a>
             </li>
 
             <li>
               <span className="ft-ic"><IconWhatsapp /></span>
-              <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer">
+              <a href={contact.whatsappHref} target="_blank" rel="noreferrer">
                 Order on WhatsApp
               </a>
             </li>

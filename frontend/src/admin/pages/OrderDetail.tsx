@@ -8,7 +8,7 @@ import { ORDER_STATUSES, OrderStatus, Slot, isOneOf } from "@shared";
 import { api } from "../../api/client";
 import type { Order, StatusChange } from "../../types/api";
 import type { AdminOutletContext } from "../AdminLayout";
-import { FREE_DELIVERY_ABOVE } from "../../config/shop";
+import { useContact, useSettings } from "../../hooks/useSettings";
 import StatusPill from "../StatusPill";
 import { downloadOrderPdf } from "../../utils/orderPdf";
 import { ORDER_STATUS_LABEL, ORDER_STEPS, formatPhone, formatWhen, rupees } from "../format";
@@ -33,6 +33,9 @@ export default function OrderDetail() {
   const { id } = useParams();
   const { state } = useLocation();
   const { handleError, refreshSummary } = useOutletContext<AdminOutletContext>();
+  // Today's settings: an old order may have used a different free-delivery amount.
+  const { freeDeliveryAbove } = useSettings();
+  const contact = useContact();
 
   const [order, setOrder] = useState<Order | null>(null);
   const [allowed, setAllowed] = useState<OrderStatus[]>([]);
@@ -116,7 +119,7 @@ export default function OrderDetail() {
           <button
             type="button"
             className="anm-btn anm-btn--outline anm-btn--tall"
-            onClick={() => downloadOrderPdf(order, { slip: true })}
+            onClick={() => downloadOrderPdf(order, { slip: true, phone: contact.phone })}
           >
             Delivery slip (PDF)
           </button>
@@ -174,7 +177,7 @@ export default function OrderDetail() {
                   ? " (free)"
                   : order.slot === Slot.Express
                     ? " (express)"
-                    : ` (under ${rupees(FREE_DELIVERY_ABOVE)})`}
+                    : ` (under ${rupees(freeDeliveryAbove)})`}
               </dt>
               <dd>{rupees(order.deliveryFee)}</dd>
               <dt className="anm-sums-total">Total</dt>

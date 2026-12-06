@@ -1,7 +1,7 @@
 // What to show in place of the packs while they load, or if they can't.
 // Returns null once products are ready.
 
-import { ORDER_PHONE, ORDER_PHONE_HREF } from "../config/shop";
+import { useContact } from "../hooks/useSettings";
 
 interface ProductsStatusProps {
   loading: boolean;
@@ -12,6 +12,8 @@ interface ProductsStatusProps {
 }
 
 function ProductsStatus({ loading, error, as: Tag = "p", className = "" }: ProductsStatusProps) {
+  const contact = useContact();
+
   if (loading) {
     return (
       <Tag className={`products-status ${className}`} role="status">
@@ -24,7 +26,7 @@ function ProductsStatus({ loading, error, as: Tag = "p", className = "" }: Produ
     return (
       <Tag className={`products-status is-error ${className}`} role="alert">
         Our packs couldn&rsquo;t load right now. Please refresh, or call{" "}
-        <a href={ORDER_PHONE_HREF}>{ORDER_PHONE}</a> to order.
+        <a href={contact.phoneHref}>{contact.phone}</a> to order.
       </Tag>
     );
   }

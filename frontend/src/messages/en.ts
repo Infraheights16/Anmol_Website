@@ -94,6 +94,19 @@ export const ERROR_MESSAGES: Record<ErrorCode, Message> = {
     `Can't move an order from "${ORDER_STATUS_LABEL[p.from as OrderStatus] ?? p.from}" to "${ORDER_STATUS_LABEL[p.to as OrderStatus] ?? p.to}".`,
   [ErrorCode.CANCEL_REASON_REQUIRED]: "Please write why the order is cancelled.",
   [ErrorCode.ORDER_CHANGED_MEANWHILE]: "This order was just changed by someone else. Reload the page.",
+
+  // ---- Admin: Settings page ----
+  [ErrorCode.DELIVERY_FEE_INVALID]: "Enter a whole number of rupees, 0 or more",
+  [ErrorCode.EXPRESS_FEE_INVALID]: "Enter a whole number of rupees, 0 or more",
+  [ErrorCode.FREE_DELIVERY_INVALID]: "Enter a whole number of rupees, 0 or more",
+  [ErrorCode.MAX_QTY_INVALID]: "Enter a whole number from 1 to 500",
+  [ErrorCode.AREAS_REQUIRED]: "Add at least one pincode you deliver to",
+  [ErrorCode.AREA_PINCODE_INVALID]: "Enter a valid 6-digit pincode",
+  [ErrorCode.AREA_PINCODE_DUPLICATE]: "This pincode is already in the list",
+  [ErrorCode.AREA_CITY_REQUIRED]: "Enter the city (2 to 60 letters)",
+  [ErrorCode.SLOTS_REQUIRED]: "Keep at least one delivery slot switched on",
+  [ErrorCode.PAYMENT_METHODS_REQUIRED]: "Keep at least one payment method switched on",
+  [ErrorCode.ORDER_FLOW_INVALID]: "The order status flow is not valid",
 };
 
 /** errorText("OUT_OF_STOCK", { product: "ANMOL SIX" }) -> "ANMOL SIX is out of stock right now" */

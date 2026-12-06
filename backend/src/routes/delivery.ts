@@ -10,9 +10,9 @@ import { checkPincode } from "../services/delivery";
 
 export const deliveryRoutes = Router();
 
-deliveryRoutes.get("/:pincode", (req, res) => {
+deliveryRoutes.get("/:pincode", async (req, res) => {
   // Always ask fresh: a change to the delivery list must show up at once.
   // The request is tiny, so caching saves almost nothing.
   res.set("Cache-Control", "no-store");
-  res.json(checkPincode(req.params.pincode));
+  res.json(await checkPincode(req.params.pincode));
 });
