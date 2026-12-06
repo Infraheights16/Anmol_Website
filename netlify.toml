@@ -26,7 +26,14 @@
   # The API function require()s the COMPILED backend (backend/dist) from
   # outside frontend/. Ship it and the backend's installed packages, so
   # nothing is missed. (Only this function: keep-warm needs none of it.)
-  included_files = ["../backend/dist/**", "../backend/package.json", "../backend/node_modules/**"]
+  # serverless-http is listed by hand too: Netlify doesn't follow require()
+  # inside a .ts function, so it was left out of the first TS deploy.
+  included_files = [
+    "../backend/dist/**",
+    "../backend/package.json",
+    "../backend/node_modules/**",
+    "node_modules/serverless-http/**",
+  ]
 
 # Pings /api/health every 5 minutes so the API stays warm (see the file).
 [functions."keep-warm"]
