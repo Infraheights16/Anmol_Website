@@ -55,4 +55,7 @@ export default async (request: Request, context: EdgeContext): Promise<Response>
 
 export const config = {
   path: "/*",
+  // The keep-warm function pings this (it has no password). It only says
+  // "the API is up", so nothing private is exposed.
+  excludedPath: ["/api/health"],
 };

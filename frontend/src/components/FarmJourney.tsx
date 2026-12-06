@@ -1,11 +1,11 @@
 import "../styles/FarmJourney.css";
 
-import Staff from "../assets/Staff.png";
-import EggImage from "../assets/Egg.png";
-import HennImage from "../assets/Henn.png";
-import DeliveryTruck from "../assets/DeliveryTruck.png";
-import Delivery from "../assets/Delivery.png";
-import FinalOml from "../assets/FinalOml.png";
+import Staff from "../assets/Staff.webp";
+import EggImage from "../assets/Egg.webp";
+import HennImage from "../assets/Henn.webp";
+import DeliveryTruck from "../assets/DeliveryTruck.webp";
+import Delivery from "../assets/Delivery.webp";
+import FinalOml from "../assets/FinalOml.webp";
 
 function FarmJourney() {
   const journeySteps = [

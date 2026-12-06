@@ -25,7 +25,7 @@
   bottom: 0;
   right: 0;
 
-  /* YolkReportEgg.png is 1012x818 (1.237:1) — the aspect ratio keeps it
+  /* YolkReportEgg.webp is 1012x818 (1.237:1) — the aspect ratio keeps it
      undistorted while top/bottom pin it to the full band height. */
   aspect-ratio: 1012 / 818;
 

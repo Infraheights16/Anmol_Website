@@ -1,6 +1,6 @@
 import "../styles/YolkAnatomy.css";
 
-/* AnatomyEgg.png is YolkHalf.png with the background keyed out — the
+/* AnatomyEgg.webp is YolkHalf.webp with the background keyed out — the
    original has no alpha, so its #F5EBE2 field would draw a rectangle
    against the page cream. */
 import eggImage from "../assets/AnatomyEgg.webp";

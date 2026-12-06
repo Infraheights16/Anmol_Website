@@ -16,8 +16,8 @@ import packShot from "../assets/Twelve.webp";
 import basketShot from "../assets/EggPic.webp";
 import yolkBowlShot from "../assets/YolkReportEgg.webp";
 import pureShot from "../assets/YolkHalf.webp";
-import cookedShot from "../assets/FinalOml.png";
-import servedShot from "../assets/OmletteYolk.png";
+import cookedShot from "../assets/FinalOml.webp";
+import servedShot from "../assets/OmletteYolk.webp";
 import basketImage from "../assets/OurProductFooter.webp";
 
 /* ---------------- icons ---------------- */

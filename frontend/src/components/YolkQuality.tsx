@@ -2,14 +2,14 @@ import "../styles/YolkQuality.css";
 
 /* PLACEHOLDER — this large panel still wants a real photograph; the
    OmletteYolk illustration below is only 217px and is used for the step. */
-import dishImage from "../assets/FinalOml.png";
+import dishImage from "../assets/FinalOml.webp";
 
 /* Step illustrations supplied by the client. */
 import hennStep from "../assets/HennYolk.webp";
-import cornStep from "../assets/CornYolk.png";
-import yolkStep from "../assets/YolkYolk.png";
-import magnifyStep from "../assets/MagnifyYolk.png";
-import omletteStep from "../assets/OmletteYolk.png";
+import cornStep from "../assets/CornYolk.webp";
+import yolkStep from "../assets/YolkYolk.webp";
+import magnifyStep from "../assets/MagnifyYolk.webp";
+import omletteStep from "../assets/OmletteYolk.webp";
 
 const STEPS = [
   { image: hennStep,    alt: "Hen in the field",        title: "HAPPY HENS",    text: ["Raised with care", "and compassion."] },

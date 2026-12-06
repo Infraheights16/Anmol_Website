@@ -1,9 +1,9 @@
 import "../styles/StoryThanks.css";
 
 import familyImage from "../assets/New.webp";
-import eggImage from "../assets/Egg.png";
+import eggImage from "../assets/Egg.webp";
 import farmImage from "../assets/Farm Image.webp";
-import hennImage from "../assets/Henn.png";
+import hennImage from "../assets/Henn.webp";
 
 const CARDS = [
   { image: familyImage, label: "For Your Family" },

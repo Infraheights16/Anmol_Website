@@ -173,7 +173,7 @@ export default function Settings() {
       setData(d);
       setForm(toForm(d.settings));
       setErrors({});
-      setMessage("Saved. The website shows the change within about a minute.");
+      setMessage("Saved. The website shows the change within about two minutes.");
       primeSettings(d.settings);
     } catch (err: unknown) {
       const details = err instanceof ApiError ? err.details : undefined;

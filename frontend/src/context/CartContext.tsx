@@ -34,7 +34,10 @@ const STORAGE_KEY = "anmol_cart_v2";
 function loadCart(): CartItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const items: CartItem[] = raw ? JSON.parse(raw) : [];
+    // Pack photos moved from .png to .webp (Dec 2026). Carts saved before
+    // that still hold the old paths, which no longer exist.
+    return items.map((i) => ({ ...i, image: i.image.replace(/^(\/images\/packs\/.+)\.png$/, "$1.webp") }));
   } catch {
     return [];
   }

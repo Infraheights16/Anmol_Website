@@ -54,7 +54,7 @@ export default function Products() {
       </div>
 
       <p className="anm-small">
-        Whole rupees only. MRP must be at least the price. The website shows a change within about a minute.
+        Whole rupees only. MRP must be at least the price. The website shows a change within about two minutes.
       </p>
     </div>
   );

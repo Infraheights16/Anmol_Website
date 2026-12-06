@@ -7,10 +7,10 @@ import "../styles/Process.css";
    Swap them here when the client sends the real set - nothing else changes. */
 import stepFarm from "../assets/OurStoryFarmhouse.webp";
 import stepHens from "../assets/HennYolk.webp";
-import stepCollect from "../assets/Egg.png";
+import stepCollect from "../assets/Egg.webp";
 import stepCheck from "../assets/3Eggs.webp";
-import stepPack from "../assets/Staff.png";
-import stepDeliver from "../assets/Delivery.png";
+import stepPack from "../assets/Staff.webp";
+import stepDeliver from "../assets/Delivery.webp";
 import closingBg from "../assets/FarmPic.webp";
 
 /* ---------------------------- icons ---------------------------- */

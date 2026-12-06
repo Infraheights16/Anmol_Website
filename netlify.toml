@@ -21,9 +21,16 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "zisi" # copy node_modules as-is; mongoose doesn't like being re-bundled
-  # The function require()s the COMPILED backend (backend/dist) from outside
-  # frontend/. Ship it and the backend's installed packages, so nothing is missed.
+
+[functions."api"]
+  # The API function require()s the COMPILED backend (backend/dist) from
+  # outside frontend/. Ship it and the backend's installed packages, so
+  # nothing is missed. (Only this function: keep-warm needs none of it.)
   included_files = ["../backend/dist/**", "../backend/package.json", "../backend/node_modules/**"]
+
+# Pings /api/health every 5 minutes so the API stays warm (see the file).
+[functions."keep-warm"]
+  schedule = "*/5 * * * *"
 
 # Every /api/* request goes to that function (status 200 = rewrite: the
 # browser keeps seeing /api/..., so no CORS and the admin cookie works).

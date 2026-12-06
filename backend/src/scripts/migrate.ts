@@ -10,9 +10,10 @@
 //   1. Enquiry subjects: "Bulk / Retail Order" -> "bulk_order" (the codes
 //      in shared/enums.ts; the frontend now owns the words).
 //   2. Orders: fills customer.nameWords, which the indexed name search uses.
-//   3. Settings: stores today's rules (shared/settings.ts) as the
+//   3. Product photos: /images/packs/*.png -> .webp (the PNGs were deleted).
+//   4. Settings: stores today's rules (shared/settings.ts) as the
 //      settings document, if there isn't one yet.
-//   4. Indexes: makes the database's indexes match the models exactly
+//   5. Indexes: makes the database's indexes match the models exactly
 //      (creates the new ones, drops ones no model declares any more).
 
 import { DEFAULT_SETTINGS, EnquirySubject } from "../../../shared";
@@ -61,11 +62,46 @@ async function main(): Promise<void> {
   }
   console.log(`[migrate] orders: search words added to ${missing.length}`);
 
-  // 3. Settings.
+  // 3. Product photos. An aggregation-pipeline update rewrites the path in
+  //    the database itself: no need to load each product into Node.
+  const photos = await Product.updateMany(
+    { image: { $regex: /^\/images\/packs\/.*\.png$/ } },
+    [{ $set: { image: { $replaceOne: { input: "$image", find: ".png", replacement: ".webp" } } } }],
+    { timestamps: false, updatePipeline: true } // Mongoose 9 asks you to opt in to pipeline updates
+  );
+  console.log(`[migrate] products: ${photos.modifiedCount} photo paths changed to .webp`);
+
+  // Orders keep a copy of each pack's photo path (the price snapshot), so
+  // old orders point at the deleted PNGs too. $map rewrites every line.
+  const orderPhotos = await Order.updateMany(
+    { "items.image": { $regex: /^\/images\/packs\/.*\.png$/ } },
+    [
+      {
+        $set: {
+          items: {
+            $map: {
+              input: "$items",
+              as: "i",
+              in: {
+                $mergeObjects: [
+                  "$$i",
+                  { image: { $replaceOne: { input: "$$i.image", find: ".png", replacement: ".webp" } } },
+                ],
+              },
+            },
+          },
+        },
+      },
+    ],
+    { timestamps: false, updatePipeline: true }
+  );
+  console.log(`[migrate] orders: ${orderPhotos.modifiedCount} with photo paths changed to .webp`);
+
+  // 4. Settings.
   const created = await settingsRepository.insertDefaultsIfMissing(DEFAULT_SETTINGS);
   console.log(`[migrate] settings: ${created ? "created with the defaults" : "already there"}`);
 
-  // 4. Indexes.
+  // 5. Indexes.
   for (const model of [Order, Enquiry, Product, Admin, Counter, Settings, SettingsChange]) {
     const dropped = await model.syncIndexes();
     const names = (await model.listIndexes()).map((i) => i.name).join(", ");

@@ -18,9 +18,8 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.browser, Netlify: "readonly" } },
   },
   {
-    // The API function runs on Node with CommonJS (require / exports).
-    files: ["netlify/functions/**/*.js"],
-    extends: [js.configs.recommended],
-    languageOptions: { sourceType: "commonjs", globals: globals.node },
+    // The API functions run on Node.
+    files: ["netlify/functions/**/*.ts"],
+    languageOptions: { globals: globals.node },
   },
 ]);

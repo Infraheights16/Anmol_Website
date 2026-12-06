@@ -243,6 +243,10 @@
 @media (max-width: 900px) {
   .anm-shell {
     flex-direction: column;
+    /* No wrapping in a column: with wrap on, the column takes the width of
+       its widest content (the 860px orders table) instead of the screen's,
+       and the whole admin became wider than the phone. */
+    flex-wrap: nowrap;
   }
   .anm-nav {
     position: sticky;

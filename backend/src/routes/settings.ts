@@ -4,13 +4,12 @@
 // the server will charge.
 
 import { Router } from "express";
+import { publicCache } from "../middleware/publicCache";
 import { getSettings, publicSettings } from "../services/settings";
 
 export const settingsRoutes = Router();
 
-settingsRoutes.get("/", async (_req, res) => {
-  // Browsers may reuse it for a minute: a change in the admin panel shows on
-  // the site within about a minute.
-  res.set("Cache-Control", "public, max-age=60");
+// Shared cache: see middleware/publicCache.ts.
+settingsRoutes.get("/", publicCache, async (_req, res) => {
   res.json({ settings: publicSettings(await getSettings()) });
 });
