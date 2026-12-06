@@ -11,7 +11,7 @@
 // (A busy moment can still start a second copy, which starts cold; this
 // covers the common quiet-shop case.)
 
-export const handler = async (): Promise<{ statusCode: number }> => {
+const handler = async (): Promise<{ statusCode: number }> => {
   // URL = the site's main address, set by Netlify in every function.
   const url = `${process.env.URL}/api/health`;
   const started = Date.now();
@@ -23,3 +23,9 @@ export const handler = async (): Promise<{ statusCode: number }> => {
   }
   return { statusCode: 200 };
 };
+
+// CommonJS on purpose: Netlify strips the TypeScript types from this file
+// but keeps "export", and then runs it as CommonJS, which crashes on
+// "export" (seen on the first deploy preview). So the handler is attached
+// with exports.handler, which works in both.
+exports.handler = handler;

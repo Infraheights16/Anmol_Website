@@ -13,6 +13,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "isolatedModules": true,
+    // Treat every file as its own module, even ones with no import/export
+    // (the Netlify functions use CommonJS "exports.handler = ...").
+    "moduleDetection": "force",
     "noEmit": true,
     "skipLibCheck": true,
     // import { OrderStatus } from "@shared"  ->  ../shared (same alias in vite.config.ts)

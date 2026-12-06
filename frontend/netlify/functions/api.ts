@@ -77,7 +77,7 @@ function ensureDB(): Promise<void> {
 // starting the function. Errors are handled per request below.
 ensureDB().catch(() => {});
 
-export const handler = async (event: NetlifyEvent, context: NetlifyContext): Promise<NetlifyResponse> => {
+const handler = async (event: NetlifyEvent, context: NetlifyContext): Promise<NetlifyResponse> => {
   // Don't wait for the open DB connection to close before answering.
   context.callbackWaitsForEmptyEventLoop = false;
 
@@ -103,3 +103,9 @@ export const handler = async (event: NetlifyEvent, context: NetlifyContext): Pro
 
   return handle(event, context);
 };
+
+// CommonJS on purpose: Netlify strips the TypeScript types from this file
+// but keeps "export", and then runs it as CommonJS, which crashes on
+// "export" (seen on the first deploy preview). So the handler is attached
+// with exports.handler, which works in both.
+exports.handler = handler;
