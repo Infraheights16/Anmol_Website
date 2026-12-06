@@ -43,13 +43,19 @@ export interface MailSettings {
   port: number;
   user: string;
   pass: string;
+  /** The address emails come FROM (Brevo: a verified sender). */
+  from: string;
+  /** Where shop alerts go (empty = the contact email in the shop settings). */
   to: string;
   enabled: boolean;
 }
 
-// Email is OPTIONAL. With MAIL_USER + MAIL_APP_PASSWORD set, the owner is
-// emailed about each order and enquiry; without them, everything is still
-// saved and shows up in the admin panel.
+// Email is OPTIONAL. With MAIL_USER + MAIL_APP_PASSWORD set, customers get
+// order and status emails and the shop gets alerts; without them,
+// everything is still saved and shows up in the admin panel and My Orders.
+// Brevo: MAIL_HOST=smtp-relay.brevo.com, MAIL_PORT=587, MAIL_USER = the SMTP
+// login Brevo shows, MAIL_APP_PASSWORD = an SMTP key, MAIL_FROM = a sender
+// address verified in Brevo.
 const mailUser = process.env.MAIL_USER || "";
 const mailPass = process.env.MAIL_APP_PASSWORD || "";
 export const MAIL: MailSettings = {
@@ -57,8 +63,8 @@ export const MAIL: MailSettings = {
   port: Number(process.env.MAIL_PORT) || 465,
   user: mailUser,
   pass: mailPass,
-  // Where alerts go. Defaults to the sending account itself.
-  to: process.env.MAIL_TO || mailUser,
+  from: process.env.MAIL_FROM || mailUser,
+  to: process.env.MAIL_TO || "",
   enabled: Boolean(mailUser && mailPass),
 };
 
@@ -70,3 +76,20 @@ export { MONGODB_URI, JWT_SECRET };
 // Local: 0 (Vite's dev proxy doesn't add one). Netlify Function: 0 (the
 // function hands over the real IP itself, see netlify/functions/api.js).
 export const TRUST_PROXY_HOPS = Number(process.env.TRUST_PROXY_HOPS ?? 0);
+
+// ---- Customer sign-in with Google ----
+// The OAuth "Web client ID" from Google Cloud Console (APIs & Services ->
+// Credentials). Not a secret: the browser needs the same value
+// (VITE_GOOGLE_CLIENT_ID). Empty = sign-in (and so ordering) is switched off.
+export const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || "";
+
+// LOCAL TESTING ONLY: accept fake sign-ins ("test:<email>:<name>") so the
+// order flow can be tried without a Google account. Refused anywhere that
+// isn't a plain local run: in production, and in the Netlify function
+// (which sets ENV_NAME) - there it stops the server instead of opening a
+// back door.
+export const AUTH_TEST_MODE = process.env.AUTH_TEST_MODE === "true";
+if (AUTH_TEST_MODE && (process.env.NODE_ENV === "production" || process.env.ENV_NAME)) {
+  console.error("[config] AUTH_TEST_MODE is for local development only. Remove it.");
+  process.exit(1);
+}

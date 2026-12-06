@@ -13,6 +13,7 @@
 //
 // Note: PDF's built-in fonts have no "₹" glyph, so amounts print as "Rs. 290".
 
+import { landmarkText } from "./format";
 import type { jsPDF } from "jspdf";
 import { ORDER_STATUS_LABEL, SLOT_LABEL } from "../messages/en";
 import type { Order } from "../types/api";
@@ -97,7 +98,7 @@ export async function downloadOrderPdf(
 
   const addr = [
     order.address.line1,
-    order.address.landmark ? `Near ${order.address.landmark}` : null,
+    order.address.landmark ? landmarkText(order.address.landmark) : null,
     `${order.address.city} - ${order.address.pincode}`,
   ].filter((line): line is string => Boolean(line));
   for (const line of addr) {

@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import { downloadOrderPdf } from "../utils/orderPdf";
 import { useContact } from "../hooks/useSettings";
 import { SLOT_SUMMARY } from "../messages/en";
+import { formatDay, landmarkText } from "../utils/format";
 import type { Order } from "../types/api";
 import "../styles/OrderPlaced.css";
 
@@ -103,7 +104,7 @@ function OrderPlaced() {
                   {order.address.landmark && (
                     <>
                       <br />
-                      Near {order.address.landmark}
+                      {landmarkText(order.address.landmark)}
                     </>
                   )}
                   <br />
@@ -113,6 +114,11 @@ function OrderPlaced() {
               <div>
                 <h2>When</h2>
                 <p>{SLOT_SUMMARY[order.slot] || order.slot}</p>
+                {order.expectedBy && (
+                  <p className="op-expected">
+                    Expected by <strong>{formatDay(order.expectedBy)}</strong>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -134,7 +140,11 @@ function OrderPlaced() {
               {saving ? "Preparing PDF…" : "Download PDF"}
             </button>
           )}
-          <Link to="/our-products" className="op-btn op-btn-primary">
+          {/* My Orders asks them to sign in if needed, so this works after a refresh too. */}
+          <Link to={`/my-orders/${orderNumber}`} className="op-btn op-btn-primary">
+            Track in My Orders
+          </Link>
+          <Link to="/our-products" className="op-btn">
             Continue shopping
           </Link>
           <a href={contact.phoneHref} className="op-btn">

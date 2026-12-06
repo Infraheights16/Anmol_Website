@@ -76,6 +76,15 @@ Then remove `ADMIN_PASSWORD` from `.env`. Running the script again with a new pa
 forgotten one, and signs out every logged-in device. The login is an httpOnly cookie valid for 7 days;
 5 wrong passwords pause the login for 15 minutes.
 
+## Customer sign-in (Google)
+
+Customers sign in with Google to order. Set `GOOGLE_CLIENT_ID` (backend) and
+`VITE_GOOGLE_CLIENT_ID` (frontend) to the same OAuth **Web client ID**. The browser gets an ID
+token from Google; the server checks it with `google-auth-library` (signature, audience, expiry,
+verified email) before trusting it. Customers get their own httpOnly cookie (`anmol_customer`,
+30 days), separate from the admin's. For local testing without Google: `AUTH_TEST_MODE=true`
+(backend) + `VITE_AUTH_TEST_MODE=true` (frontend); the server refuses to start with it in production.
+
 ## Email (optional)
 
 Set `MAIL_USER`, `MAIL_APP_PASSWORD` (and optionally `MAIL_TO`) in `.env` to email the
@@ -101,7 +110,10 @@ The API never sends sentences for people to read. Every error is a **code** from
 | GET | `/api/products` | done |
 | GET | `/api/products/:slug` | done |
 | POST | `/api/contact` | done - saves enquiry, emails owner if mail is configured |
-| POST | `/api/orders` | done - COD order, priced on the server, ANM-1001 numbering |
+| POST | `/api/orders` | done - COD order, **signed-in customers only**, priced on the server, ANM-1001 numbering, emails customer + shop |
+| POST | `/api/auth/google` | done - customer sign-in: verifies Google's ID token, sets the customer cookie, links older guest orders by email |
+| GET / POST | `/api/auth/me` · `/api/auth/logout` | done - who is signed in · sign out |
+| GET | `/api/my/orders` · `/api/my/orders/:orderNumber` | done - the signed-in customer's own orders (My Orders) |
 | GET | `/api/settings` | done - the shop rules the website shows (fees, pincodes, slots, contact) |
 | GET | `/api/delivery/:pincode` | done - instant "do we deliver here?" check: `{ valid, deliverable, city, code }` |
 | POST | `/api/admin/login` · `/logout` | done - sets / clears the httpOnly login cookie |

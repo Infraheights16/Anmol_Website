@@ -1,0 +1,473 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* My Orders: the list (pages/MyOrders.tsx) and one order
+   (pages/MyOrderDetail.tsx). Colours and fonts follow OrderPlaced.css. */
+
+/* Starts BELOW the fixed header (--nav-h is its measured height, set by
+   Navbar.tsx). On desktop the site locks the window from scrolling
+   (index.css), so the page scrolls inside itself - same as OrderPlaced. */
+.my-orders {
+  margin-top: var(--nav-h, 96px);
+  background: #f7f3eb;
+  min-height: calc(100vh - var(--nav-h, 96px));
+  padding-top: 28px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 901px) {
+  .my-orders {
+    height: calc(100vh - var(--nav-h, 147px));
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-top: 40px;
+  }
+}
+
+.mo-shell {
+  box-sizing: border-box;
+  width: min(860px, calc(100% - 32px));
+  margin: 0 auto 56px;
+
+  font-family: system-ui, sans-serif;
+  color: #1d2a1f;
+}
+
+.mo-back {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b7761a;
+  text-decoration: none;
+}
+
+.mo-back:hover {
+  text-decoration: underline;
+}
+
+.mo-title {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1.15;
+  color: #17351f;
+}
+
+.mo-title-no {
+  white-space: nowrap;
+}
+
+.mo-sub {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #5c6157;
+  overflow-wrap: anywhere;
+}
+
+.mo-status {
+  margin: 24px 0;
+  font-size: 15px;
+  color: #4f5549;
+}
+
+/* ---------------------------- buttons ---------------------------- */
+
+.mo-btn {
+  font: inherit;
+  cursor: pointer;
+  background: transparent; /* a <button> is grey by default */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+
+  border: 1px solid #17351f;
+  border-radius: 8px;
+
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #17351f;
+  text-decoration: none;
+}
+
+.mo-btn-primary {
+  background: #17351f;
+  color: #ffffff;
+}
+
+.mo-btn:hover {
+  opacity: 0.9;
+}
+
+.mo-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ------------------------ empty / problems ------------------------ */
+
+.mo-empty,
+.mo-problem {
+  padding: 28px clamp(18px, 5vw, 36px);
+  background: #ffffff;
+  border: 1px solid #ece5d6;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.mo-empty h2 {
+  margin: 0 0 8px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  color: #17351f;
+}
+
+.mo-empty p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #4f5549;
+}
+
+.mo-error {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  color: #b3261e;
+}
+
+/* ------------------------------ pill ------------------------------ */
+
+.mo-pill {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  background: #eef0ea;
+  color: #3f4a3c;
+}
+
+.mo-pill--new { background: #fbefd6; color: #7a4f08; }
+.mo-pill--confirmed { background: #e3eefb; color: #1d4f8a; }
+.mo-pill--packed { background: #efe7fa; color: #5a3a8c; }
+.mo-pill--out_for_delivery { background: #fff1db; color: #8a5300; }
+.mo-pill--delivered { background: #e2f2e3; color: #22612a; }
+.mo-pill--cancelled { background: #fbe3e1; color: #a12a20; }
+
+/* ------------------------------ list ------------------------------ */
+
+.mo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 700px) {
+  .mo-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mo-order {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+
+  background: #ffffff;
+  border: 1px solid #ece5d6;
+  border-radius: 14px;
+
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mo-order:hover,
+.mo-order:focus-visible {
+  border-color: #d49b2b;
+  box-shadow: 0 8px 20px rgba(23, 45, 29, 0.08);
+}
+
+.mo-order-top,
+.mo-order-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mo-order-no {
+  font-size: 16px;
+  letter-spacing: 0.4px;
+  color: #17351f;
+}
+
+.mo-order-date {
+  font-size: 13px;
+  color: #5c6157;
+}
+
+.mo-order-items {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2f3a2f;
+}
+
+.mo-order-bottom {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #f0ebdf;
+  font-size: 13.5px;
+  color: #4f5549;
+}
+
+.mo-order-bottom strong {
+  font-size: 16px;
+  color: #17351f;
+}
+
+/* ----------------------------- detail ----------------------------- */
+
+.mo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.mo-head .mo-title {
+  margin: 0;
+}
+
+.mo-head + .mo-sub {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.mo-expected {
+  display: inline-block;
+  margin: 6px 0 18px;
+  padding: 8px 14px;
+  background: #fbefd6;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #4a3a16;
+}
+
+.mo-expected strong {
+  color: #17351f;
+}
+
+.mo-sub + .mo-grid {
+  margin-top: 14px;
+}
+
+.mo-grid {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .mo-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .mo-grid .mo-info {
+    grid-column: 1 / -1;
+  }
+}
+
+.mo-card {
+  box-sizing: border-box;
+  padding: 18px clamp(16px, 4vw, 24px);
+  background: #ffffff;
+  border: 1px solid #ece5d6;
+  border-radius: 16px;
+}
+
+.mo-card h2 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #5c6157;
+}
+
+/* Timeline: a dot per step, joined by a line */
+.mo-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mo-timeline li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.mo-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.mo-timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 16px;
+  bottom: 0;
+  width: 2px;
+  background: #e5dfd3;
+}
+
+.mo-timeline li.is-done:not(:last-child)::before {
+  background: #8fbf93;
+}
+
+.mo-dot {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid #cfc7b5;
+  background: #ffffff;
+}
+
+.is-done .mo-dot {
+  border-color: #2f7d32;
+  background: #2f7d32;
+}
+
+.is-cancelled .mo-dot {
+  border-color: #b3261e;
+  background: #b3261e;
+}
+
+.mo-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.is-todo .mo-step {
+  color: #9a9a8e;
+}
+
+.is-cancelled .mo-step b {
+  color: #b3261e;
+}
+
+.mo-step-when {
+  font-size: 13px;
+  color: #5c6157;
+}
+
+.is-todo .mo-step-when {
+  color: #a8a89c;
+}
+
+.mo-step-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #2f3a2f;
+  overflow-wrap: anywhere;
+}
+
+.is-cancelled .mo-step-note {
+  color: #8a2a22;
+}
+
+/* Items and totals (like the order-placed card) */
+.mo-lines,
+.mo-totals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mo-lines li,
+.mo-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 14.5px;
+  border-bottom: 1px solid #f0ebdf;
+}
+
+.mo-lines em {
+  font-style: normal;
+  color: #5c6157;
+}
+
+.mo-totals dt,
+.mo-totals dd {
+  margin: 0;
+}
+
+.mo-totals dt {
+  color: #4f5549;
+}
+
+.mo-totals .mo-grand {
+  border-bottom: none;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.mo-totals .mo-grand dt {
+  color: #17351f;
+}
+
+.mo-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.mo-info > div {
+  flex: 1 1 220px;
+}
+
+.mo-info address,
+.mo-info p {
+  margin: 0;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.mo-help {
+  margin: 0;
+  font-size: 14.5px;
+  color: #2f3a2f;
+}
+
+.mo-help a {
+  color: #b7761a;
+  font-weight: 700;
+  white-space: nowrap;
+}

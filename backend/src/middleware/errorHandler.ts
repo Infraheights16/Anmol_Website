@@ -36,7 +36,8 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
   if (err instanceof mongoose.Error.CastError) return send(res, 400, ErrorCode.INVALID_ID);
 
   // Errors we raised on purpose: throw new AppError(404, ErrorCode.ORDER_NOT_FOUND)
-  if (err instanceof AppError && err.status < 500) {
+  // Any status, 503 included (e.g. SIGN_IN_NOT_CONFIGURED): we chose the code.
+  if (err instanceof AppError) {
     return send(res, err.status, err.code, err.params ? { params: err.params } : {});
   }
 

@@ -1,17 +1,24 @@
-// POST /api/orders - a customer places a cash-on-delivery order.
+// POST /api/orders - a signed-in customer places a cash-on-delivery order.
 //
-//   rate limit -> price it from the DB -> validate everything
-//   -> take the next order number -> save -> reply 201 -> email the owner
+//   rate limit -> signed in? -> price it from the DB -> validate everything
+//   -> take the next order number -> save -> email customer + shop -> reply 201
 
 import { Router } from "express";
+import { isOneOf, Slot, SLOTS } from "../../../shared";
 import { orderLimiter } from "../middleware/rateLimit";
+import { requireCustomer } from "../middleware/requireCustomer";
 import { orderRepository } from "../repositories/orderRepository";
-import { notifyOwnerOfOrder } from "../services/notifications";
+import { expectedDelivery } from "../services/eta";
+import { sendSafely } from "../services/mailer";
+import { emailCustomerOrderPlaced, notifyOwnerOfOrder } from "../services/notifications";
 import { priceOrder } from "../services/pricing";
 
 export const orderRoutes = Router();
 
-orderRoutes.post("/", orderLimiter, async (req, res) => {
+// Ordering needs a Google sign-in (v2): every order then has a verified
+// email for updates, and shows up in the customer's My Orders.
+orderRoutes.post("/", orderLimiter, requireCustomer, async (req, res) => {
+  const account = req.customer!;
   const body = req.body ?? {};
   const customer = body.customer ?? {};
   const address = body.address ?? {};
@@ -21,8 +28,11 @@ orderRoutes.post("/", orderLimiter, async (req, res) => {
 
   // 2. Build the order from ONLY the fields a customer may set (no mass
   //    assignment: status, totals and order number are ours to decide).
+  //    The email is the account's (Google-verified), not typed in.
+  const slot = isOneOf(SLOTS, body.slot) ? body.slot : Slot.Standard;
   const order = orderRepository.build({
-    customer: { name: customer.name, phone: customer.phone, email: customer.email },
+    customerId: account._id,
+    customer: { name: customer.name, phone: customer.phone, email: account.email },
     address: {
       line1: address.line1,
       landmark: address.landmark,
@@ -31,15 +41,19 @@ orderRoutes.post("/", orderLimiter, async (req, res) => {
     },
     slot: body.slot,
     paymentMethod: body.paymentMethod,
+    expectedBy: expectedDelivery(new Date(), slot),
     ...priced, // items (with price snapshot), subtotal, deliveryFee, total
   });
 
   // 3. Validate, take a number, save (see orderRepository.create).
   await orderRepository.create(order);
 
-  res.status(201).json({ order });
+  // 4. Emails BEFORE answering: on Netlify the function can be frozen the
+  //    moment it answers. Both at once; a mail problem never fails the order.
+  await Promise.all([
+    sendSafely(`order ${order.orderNumber} -> customer`, () => emailCustomerOrderPlaced(order)),
+    sendSafely(`order ${order.orderNumber} -> shop`, () => notifyOwnerOfOrder(order)),
+  ]);
 
-  notifyOwnerOfOrder(order).catch((err: Error) =>
-    console.error(`[mail] Order ${order.orderNumber} saved, but the email failed:`, err.message)
-  );
+  res.status(201).json({ order });
 });

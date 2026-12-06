@@ -18,7 +18,8 @@ export async function requireAdmin(req: Request, res: Response, next: NextFuncti
     // Checks the signature AND the expiry. A token someone edited by hand
     // fails here, because they don't know JWT_SECRET.
     const decoded = jwt.verify(token, JWT_SECRET);
-    if (typeof decoded === "string") return unauthorised(res);
+    // A customer's token is signed with the same secret: never accept it here.
+    if (typeof decoded === "string" || decoded.role === "customer") return unauthorised(res);
     payload = decoded;
   } catch {
     return unauthorised(res);

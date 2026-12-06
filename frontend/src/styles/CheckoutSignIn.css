@@ -1,0 +1,24 @@
+/* Checkout's sign-in bits (pages/Checkout.tsx): the "Ordering as" line
+   above PLACE ORDER, and the sign-in card that replaces it when signed out. */
+
+.co-account {
+  margin: 13px 0 0;
+  padding: 9px 11px;
+
+  background: #f3f7ef;
+  border-radius: 9px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3f4a3c;
+  overflow-wrap: anywhere;
+}
+
+.co-account strong {
+  color: #17351f;
+}
+
+.co-signin {
+  margin-top: 13px;
+}

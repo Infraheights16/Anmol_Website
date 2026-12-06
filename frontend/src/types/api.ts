@@ -50,6 +50,8 @@ export interface Address {
 export interface Order {
   id: string;
   orderNumber: string;
+  /** The day it should arrive by (a calendar day: read it in UTC). Missing on old orders. */
+  expectedBy?: string;
   customer: { name: string; phone: string; email?: string };
   address: Address;
   items: OrderItem[];
@@ -86,6 +88,14 @@ export interface Enquiry {
   status: EnquiryStatus;
   createdAt: string;
   updatedAt: string;
+}
+
+/** A shopper signed in with Google. */
+export interface Customer {
+  id: string;
+  email: string;
+  name: string;
+  picture?: string;
 }
 
 export interface Admin {

@@ -20,6 +20,7 @@ import { counterRepository } from "../repositories/counterRepository";
 import { enquiryRepository } from "../repositories/enquiryRepository";
 import { orderRepository } from "../repositories/orderRepository";
 import { productRepository } from "../repositories/productRepository";
+import { expectedDelivery } from "../services/eta";
 import { priceOrder } from "../services/pricing";
 
 const reset = process.argv.includes("--reset");
@@ -132,6 +133,7 @@ async function main(): Promise<void> {
       paymentMethod: PaymentMethod.CashOnDelivery,
       status,
       statusHistory: history,
+      expectedBy: expectedDelivery(plan.placedAt, slot),
       createdAt: plan.placedAt,
       updatedAt: (history[history.length - 1] as IStatusChange).at,
     });

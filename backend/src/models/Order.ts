@@ -38,6 +38,10 @@ export interface IStatusChange {
 
 export interface IOrder {
   orderNumber: string;
+  /** The signed-in customer who placed it (missing on old guest orders). */
+  customerId?: Types.ObjectId;
+  /** The day it should arrive by (India), set when it is placed. */
+  expectedBy?: Date;
   customer: {
     name: string;
     /** Lower-case words of the name, for the indexed admin search. */
@@ -98,6 +102,13 @@ const orderSchema = new Schema<IOrder>(
   {
     // Human-friendly number customers can read out on the phone: "ANM-1001".
     orderNumber: { type: String, required: true, unique: true },
+
+    // Who placed it. Old v1 orders were guest orders and have none, until
+    // the customer signs in with the same email (see auth route).
+    customerId: { type: Schema.Types.ObjectId, ref: "Customer" },
+
+    // Delivery date promised in the order email (services/eta.ts).
+    expectedBy: { type: Date },
 
     // Nested objects: error details come back as "customer.phone",
     // "address.pincode" etc, so the form knows which field to mark.
@@ -220,6 +231,10 @@ orderSchema.index({ createdAt: -1 });
 orderSchema.index({ "customer.phone": 1, createdAt: -1 });
 // Search by name: each word typed must start one of the name's words.
 orderSchema.index({ "customer.nameWords": 1 });
+// My Orders: one customer's orders, newest first.
+orderSchema.index({ customerId: 1, createdAt: -1 });
+// Linking old guest orders to a customer by their email, on sign-in.
+orderSchema.index({ "customer.email": 1 });
 // (orderNumber already has its unique index, from `unique: true` above.)
 
 export const Order = model<IOrder>("Order", orderSchema);

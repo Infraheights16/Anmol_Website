@@ -1,0 +1,42 @@
+/* "Sign in to ..." box (components/SignInCard.tsx), used at checkout and on
+   My Orders. Colours follow the checkout / order-placed cards. */
+.signin-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 18px;
+  background: #fbf8f1;
+  border: 1px solid #eccf92;
+  border-radius: 12px;
+
+  font-family: system-ui, sans-serif;
+  color: #1d2a1f;
+  text-align: left;
+}
+
+.signin-card-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.25;
+  color: #17351f;
+}
+
+.signin-card-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4f5549;
+}
+
+.signin-card-message {
+  margin: 0;
+  padding: 8px 10px;
+  background: #fdecea;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #b3261e;
+}

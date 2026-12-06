@@ -4,6 +4,8 @@ import "../styles/Navbar.css";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useContact } from "../hooks/useSettings";
+import { useDismiss } from "../hooks/useDismiss";
+import { NavAccountDrawer, NavAccountMenu } from "./NavAccount";
 
 const navItems = [
   {
@@ -41,6 +43,10 @@ function Navbar() {
   /* Mobile drawer. Hidden entirely above 900px via CSS, so this state
      has no effect on the desktop navbar. */
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
+  // Escape or a tap outside the header closes the phone menu.
+  useDismiss(headerRef, menuOpen, closeMenu);
 
   /* The header is position:fixed, so pages need to know exactly how tall it
      is to offset their scroll container. Measure it instead of hard-coding
@@ -157,9 +163,13 @@ function Navbar() {
             </NavLink>
             </li>
         ))}
+        {/* Sign in / My Orders / Sign out - phone menu only */}
+        <NavAccountDrawer onDone={closeMenu} />
         </ul>
 
         <div className="nav-buttons">
+          {/* Desktop only - the phone menu has its own rows above */}
+          <NavAccountMenu />
           <button className="buy-btn" onClick={() => { setMenuOpen(false); navigate("/cart"); }}>
             BUY ANMOL
             {/* Cart Outline Icon */}

@@ -21,6 +21,7 @@ import { MONGODB_URI } from "../config/env";
 import { connectDB, disconnectDB } from "../config/db";
 import { Admin } from "../models/Admin";
 import { Counter } from "../models/Counter";
+import { Customer } from "../models/Customer";
 import { Enquiry } from "../models/Enquiry";
 import { Order } from "../models/Order";
 import { Product } from "../models/Product";
@@ -102,7 +103,7 @@ async function main(): Promise<void> {
   console.log(`[migrate] settings: ${created ? "created with the defaults" : "already there"}`);
 
   // 5. Indexes.
-  for (const model of [Order, Enquiry, Product, Admin, Counter, Settings, SettingsChange]) {
+  for (const model of [Order, Enquiry, Product, Admin, Counter, Settings, SettingsChange, Customer]) {
     const dropped = await model.syncIndexes();
     const names = (await model.listIndexes()).map((i) => i.name).join(", ");
     console.log(`[migrate] ${model.collection.name} indexes: ${names}${dropped.length ? `  (dropped: ${dropped.join(", ")})` : ""}`);

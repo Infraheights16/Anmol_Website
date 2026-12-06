@@ -7,6 +7,7 @@
 import { Router } from "express";
 import { contactLimiter } from "../middleware/rateLimit";
 import { enquiryRepository } from "../repositories/enquiryRepository";
+import { sendSafely } from "../services/mailer";
 import { notifyOwnerOfEnquiry } from "../services/notifications";
 
 export const contactRoutes = Router();
@@ -34,12 +35,11 @@ contactRoutes.post("/", contactLimiter, async (req, res) => {
     message: body.message,
   });
 
+  // Email the shop BEFORE answering: on Netlify the function can be frozen
+  // as soon as it answers, cutting off anything still running. sendSafely
+  // waits at most a few seconds and never fails the request.
+  await sendSafely(`enquiry ${enquiry.id} -> shop`, () => notifyOwnerOfEnquiry(enquiry));
+
   // No "Thanks!" sentence here: the frontend words the success message.
   res.status(201).json({ ok: true });
-
-  // The customer already has their answer; email the owner in the
-  // background. Not awaited, so a slow mail server never slows the form.
-  notifyOwnerOfEnquiry(enquiry).catch((err: Error) =>
-    console.error(`[mail] Enquiry ${enquiry.id} saved, but the email failed:`, err.message)
-  );
 });

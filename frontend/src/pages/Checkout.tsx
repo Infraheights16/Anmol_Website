@@ -7,9 +7,12 @@ import { api, ApiError } from "../api/client";
 import { errorText } from "../messages/en";
 import type { Order, PincodeCheck } from "../types/api";
 import { useContact, useSettings } from "../hooks/useSettings";
+import { useAuth } from "../context/AuthContext";
 import Footer from "../components/Footer";
+import SignInCard from "../components/SignInCard";
 import promoImage from "../assets/EggPic.webp";
 import "../styles/Checkout.css";
+import "../styles/CheckoutSignIn.css";
 
 /* ---------------------------------------------------------------------
    Cash-on-delivery checkout -> POST /api/orders.
@@ -23,11 +26,16 @@ import "../styles/Checkout.css";
    the defaults are placeholders.
    The client's mock contradicts itself ("free above 250" vs a 400
    threshold in its summary); 400 is used. Confirm with client.
+
+   Placing an order needs a Google sign-in (the server answers
+   SIGN_IN_REQUIRED otherwise). The order's email is the account's, so the
+   form has no email field. Signed out, the form still works so people can
+   fill it in first; the PLACE ORDER button is swapped for a sign-in card.
 --------------------------------------------------------------------- */
 
 const PRODUCT_TITLE = "ANMOL White Eggs";
 
-// Last used address, remembered in this browser only (no customer accounts in v1).
+// Last used address, remembered in this browser only (accounts don't store addresses).
 const ADDRESS_KEY = "anmol_address_v1";
 
 interface CheckoutForm {
@@ -234,6 +242,20 @@ function Checkout() {
   const [formError, setFormError] = useState("");
   const [placing, setPlacing] = useState(false);
 
+  const { customer, loading: authLoading, forget } = useAuth();
+  // Shown on the sign-in card when the server says the login ran out.
+  const [signInMessage, setSignInMessage] = useState("");
+
+  // Prefill the name from the Google account, once per account, and only
+  // into an empty field (never over what the customer typed or saved).
+  // Done while rendering rather than in an effect, as React recommends for
+  // state that follows other state.
+  const [prefilledFor, setPrefilledFor] = useState("");
+  if (customer && prefilledFor !== customer.id) {
+    setPrefilledFor(customer.id);
+    if (!form.name.trim() && customer.name) setForm((prev) => ({ ...prev, name: customer.name }));
+  }
+
   // Instant "do we deliver here?" check, as soon as 6 digits are typed.
   // The answer is stored WITH the pincode it was for, so a stale answer
   // (customer kept typing) is simply not shown.
@@ -315,6 +337,11 @@ function Checkout() {
   const placeOrder = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (placing || items.length === 0) return;
+    // Enter in a field submits the form even while signed out.
+    if (!customer) {
+      setSignInMessage(errorText(ErrorCode.SIGN_IN_REQUIRED));
+      return;
+    }
 
     setPlacing(true);
     setErrors({});
@@ -336,7 +363,12 @@ function Checkout() {
       clearCart();
       navigate(`/order-placed/${order.orderNumber}`, { state: { order }, replace: true });
     } catch (err: unknown) {
-      if (err instanceof ApiError && err.details) {
+      if (err instanceof ApiError && err.code === ErrorCode.SIGN_IN_REQUIRED) {
+        // The login ran out (or was signed out in another tab): ask again.
+        // The form keeps everything that was typed.
+        forget();
+        setSignInMessage(err.message);
+      } else if (err instanceof ApiError && err.details) {
         const fieldErrors: FieldErrors = {};
         const other: string[] = [];
         for (const [path, message] of Object.entries(err.details)) {
@@ -681,15 +713,32 @@ function Checkout() {
                 </p>
               )}
 
-              <button
-                className="co-place"
-                type="submit"
-                form="co-form"
-                disabled={placing || lines.length === 0 || blocked || pinBlocked}
-              >
-                {placing ? "PLACING ORDER..." : "PLACE ORDER"}
-                <IconArrow />
-              </button>
+              {customer || authLoading ? (
+                <>
+                  {customer && (
+                    <p className="co-account">
+                      Ordering as <strong>{customer.email}</strong> &middot; order updates are emailed here
+                    </p>
+                  )}
+                  <button
+                    className="co-place"
+                    type="submit"
+                    form="co-form"
+                    disabled={placing || authLoading || lines.length === 0 || blocked || pinBlocked}
+                  >
+                    {placing ? "PLACING ORDER..." : "PLACE ORDER"}
+                    <IconArrow />
+                  </button>
+                </>
+              ) : (
+                <SignInCard
+                  className="co-signin"
+                  title="Sign in to place your order"
+                  text="Sign in with Google to place your order and track it in My Orders. What you have filled in stays as it is."
+                  message={signInMessage}
+                  onSignedIn={() => setSignInMessage("")}
+                />
+              )}
 
               <p className="co-place-note">
                 {lines.length > 0 && <>You&rsquo;ll pay {inr.format(total)} in cash on delivery. </>}

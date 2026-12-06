@@ -107,6 +107,13 @@ export const ERROR_MESSAGES: Record<ErrorCode, Message> = {
   [ErrorCode.SLOTS_REQUIRED]: "Keep at least one delivery slot switched on",
   [ErrorCode.PAYMENT_METHODS_REQUIRED]: "Keep at least one payment method switched on",
   [ErrorCode.ORDER_FLOW_INVALID]: "The order status flow is not valid",
+
+  // ---- Customer sign-in ----
+  [ErrorCode.SIGN_IN_REQUIRED]: "Please sign in with Google to continue.",
+  [ErrorCode.GOOGLE_SIGN_IN_FAILED]: "Google sign-in didn't work. Please try again.",
+  [ErrorCode.GOOGLE_EMAIL_UNVERIFIED]: "Your Google account's email isn't verified yet. Please verify it with Google, then try again.",
+  [ErrorCode.SIGN_IN_NOT_CONFIGURED]: "Sign-in isn't available right now. Please call us to order.",
+  [ErrorCode.TOO_MANY_SIGN_IN_ATTEMPTS]: (p) => `Too many sign-in attempts. Please try again in ${p.minutes ?? 15} minutes.`,
 };
 
 /** errorText("OUT_OF_STOCK", { product: "ANMOL SIX" }) -> "ANMOL SIX is out of stock right now" */

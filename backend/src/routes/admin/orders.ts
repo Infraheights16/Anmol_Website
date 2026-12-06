@@ -6,6 +6,8 @@ import { Router } from "express";
 import { ErrorCode, isOneOf, ORDER_STATUSES, OrderStatus } from "../../../../shared";
 import { orderRepository } from "../../repositories/orderRepository";
 import { allowedNext, canMove } from "../../services/orderFlow";
+import { sendSafely } from "../../services/mailer";
+import { emailCustomerStatusChanged } from "../../services/notifications";
 import { getSettings } from "../../services/settings";
 import { AppError } from "../../utils/AppError";
 import { pageCount, pageParams, statusParam, textParam } from "./helpers";
@@ -42,6 +44,9 @@ adminOrderRoutes.patch("/:id/status", async (req, res) => {
 
   const updated = await orderRepository.moveStatus(req.params.id, from, to, note);
   if (!updated) throw new AppError(409, ErrorCode.ORDER_CHANGED_MEANWHILE);
+
+  // Tell the customer (confirmed / out for delivery / delivered / cancelled).
+  await sendSafely(`order ${updated.orderNumber} ${to} -> customer`, () => emailCustomerStatusChanged(updated));
 
   res.json({ order: updated, allowedNext: allowedNext(updated.status, orderFlow) });
 });

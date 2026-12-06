@@ -1,0 +1,37 @@
+/* The Sign in with Google button wrapper (components/SignInButton.tsx). */
+.signin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.signin-error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 14px;
+}
+/* Local test sign-in (development only) */
+.signin-test {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.signin-test input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d8cdb4;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+}
+.signin-test button {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px dashed #17351f;
+  border-radius: 999px;
+  background: #fff;
+  color: #17351f;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}

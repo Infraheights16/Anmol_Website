@@ -1,7 +1,7 @@
 // Every query on the orders collection. The indexes these rely on are
 // declared in models/Order.ts; `npm run explain-queries` shows they're used.
 
-import type { QueryFilter, PipelineStage } from "mongoose";
+import type { QueryFilter, PipelineStage, Types } from "mongoose";
 import { ORDER_STATUSES, OrderStatus } from "../../../shared";
 import { Order, type IOrder, type OrderDoc } from "../models/Order";
 import { escapeRegex, wordsOf } from "../utils/text";
@@ -238,6 +238,32 @@ export const orderRepository = {
 
   countCancelledSince(from: Date): Promise<number> {
     return Order.countDocuments({ createdAt: { $gte: from }, status: OrderStatus.Cancelled });
+  },
+
+  // ---- Customers' own orders (My Orders) ----
+
+  /** Newest first. Index: { customerId, createdAt }. */
+  listForCustomer(customerId: Types.ObjectId, limit = 50): Promise<OrderDoc[]> {
+    return Order.find({ customerId }).sort({ createdAt: -1 }).limit(limit);
+  },
+
+  /** One order, only if it belongs to this customer (else null: "not found"). */
+  findForCustomer(customerId: Types.ObjectId, orderNumber: string): Promise<OrderDoc | null> {
+    return Order.findOne({ customerId, orderNumber });
+  },
+
+  /**
+   * On sign-in: orders placed earlier as a guest with this (Google-verified)
+   * email become the customer's, so they show in My Orders.
+   * Index: { "customer.email": 1 }.
+   */
+  async linkGuestOrders(email: string, customerId: Types.ObjectId): Promise<number> {
+    const r = await Order.updateMany(
+      { "customer.email": email, customerId: { $exists: false } },
+      { $set: { customerId } },
+      { timestamps: false }
+    );
+    return r.modifiedCount;
   },
 
   // ---- Demo data (scripts/seed-demo.ts, UAT only) ----

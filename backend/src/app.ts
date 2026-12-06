@@ -9,6 +9,8 @@ import { TRUST_PROXY_HOPS } from "./config/env";
 import { errorHandler } from "./middleware/errorHandler";
 import { notFound } from "./middleware/notFound";
 import { adminRoutes } from "./routes/admin";
+import { authRoutes } from "./routes/auth";
+import { myRoutes } from "./routes/my";
 import { contactRoutes } from "./routes/contact";
 import { deliveryRoutes } from "./routes/delivery";
 import { healthRoutes } from "./routes/health";
@@ -54,6 +56,8 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/delivery", deliveryRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/my", myRoutes);
 app.use("/api/admin", adminRoutes);
 
 // ---- Must come last ----

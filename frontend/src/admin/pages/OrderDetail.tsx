@@ -264,6 +264,7 @@ export default function OrderDetail() {
                 <p className="anm-small">Only moves allowed from “{ORDER_STATUS_LABEL[order.status]}” are listed.</p>
                 <label htmlFor="status-note">
                   Note {nextStatus === OrderStatus.Cancelled ? "(reason, required)" : "(optional)"}
+                  <span className="anm-small"> · the customer sees this in My Orders</span>
                 </label>
                 <textarea
                   id="status-note"
