@@ -3,16 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "description": "API for the Anmol Egg website",
-  "main": "src/index.js",
+  "main": "dist/backend/src/index.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "nodemon src/index.js",
-    "seed": "node src/scripts/seed.js",
-    "create-admin": "node src/scripts/create-admin.js",
-    "seed:uat": "node --env-file=.env.uat src/scripts/seed.js",
-    "seed-demo:uat": "node --env-file=.env.uat src/scripts/seed-demo.js",
-    "create-admin:uat": "node --env-file=.env.uat src/scripts/create-admin.js"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/backend/src/index.js",
+    "seed": "tsx src/scripts/seed.ts",
+    "create-admin": "tsx src/scripts/create-admin.ts",
+    "migrate": "tsx src/scripts/migrate.ts",
+    "explain-queries": "tsx src/scripts/explain-queries.ts",
+    "seed:uat": "tsx --env-file=.env.uat src/scripts/seed.ts",
+    "seed-demo:uat": "tsx --env-file=.env.uat src/scripts/seed-demo.ts",
+    "create-admin:uat": "tsx --env-file=.env.uat src/scripts/create-admin.ts",
+    "migrate:uat": "tsx --env-file=.env.uat src/scripts/migrate.ts"
   },
   "engines": {
     "node": "22.x"
@@ -30,6 +35,13 @@
     "validator": "^13.15.35"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^22.20.7",
+    "@types/nodemailer": "^8.0.2",
+    "@types/validator": "^13.15.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

@@ -6,8 +6,9 @@
 // to this function; Netlify starts it on demand, and serverless-http turns
 // Netlify's "event" into the req/res that Express understands.
 //
-// The code is the same app (backend/src/app.js) - only how it's started
-// differs.
+// The code is the same app (backend/src/app.ts) - only how it's started
+// differs. The backend is TypeScript: Netlify runs the JavaScript that
+// `npm run build` in backend/ compiles into backend/dist (see netlify.toml).
 
 // Netlify's edge puts the visitor's real IP in x-nf-client-connection-ip
 // (a visitor can't fake it). Inside a function there is no real network
@@ -21,9 +22,9 @@ process.env.ENV_NAME = process.env.ENV_NAME || "netlify"; // no .env file here
 // A frontend dependency, so it resolves normally from frontend/node_modules.
 // (A hard-coded path into backend/node_modules was left out of the deploy.)
 const serverless = require("serverless-http");
-const app = require("../../../backend/src/app");
-const { connectDB } = require("../../../backend/src/config/db");
-const { MONGODB_URI } = require("../../../backend/src/config/env");
+const { app } = require("../../../backend/dist/backend/src/app");
+const { connectDB } = require("../../../backend/dist/backend/src/config/db");
+const { MONGODB_URI } = require("../../../backend/dist/backend/src/config/env");
 
 const handle = serverless(app);
 
@@ -61,7 +62,7 @@ exports.handler = async (event, context) => {
     return {
       statusCode: 503,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ error: { message: "We can't reach our database right now. Please try again shortly." } }),
+      body: JSON.stringify({ error: { code: "DB_UNAVAILABLE" } }), // shared/errors.ts
     };
   }
 

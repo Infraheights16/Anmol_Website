@@ -1,0 +1,209 @@
+// A customer's order (cash on delivery).
+
+import { Schema, model, type HydratedDocument, type Types } from "mongoose";
+import validator from "validator";
+import {
+  ErrorCode,
+  ORDER_STATUSES,
+  OrderStatus,
+  PaymentMethod,
+  Slot,
+  type OrderStatus as OrderStatusT,
+  type PaymentMethod as PaymentMethodT,
+  type Slot as SlotT,
+} from "../../../shared";
+import { ENABLED_PAYMENT_METHODS, ENABLED_SLOTS, MAX_QTY_PER_PACK } from "../config/shop";
+import { isServiceable, isValidPincode } from "../services/delivery";
+import { phoneField } from "../utils/phone";
+import { wordsOf } from "../utils/text";
+
+export interface IOrderItem {
+  product: Types.ObjectId;
+  slug: string;
+  name: string;
+  packLabel: string;
+  image?: string;
+  unitPrice: number;
+  quantity: number;
+  lineTotal: number;
+}
+
+export interface IStatusChange {
+  status: OrderStatusT;
+  at: Date;
+  note?: string;
+}
+
+export interface IOrder {
+  orderNumber: string;
+  customer: {
+    name: string;
+    /** Lower-case words of the name, for the indexed admin search. */
+    nameWords?: string[];
+    phone: string;
+    email?: string;
+  };
+  address: { line1: string; landmark?: string; city: string; pincode: string };
+  items: IOrderItem[];
+  subtotal: number;
+  deliveryFee: number;
+  total: number;
+  slot: SlotT;
+  paymentMethod: PaymentMethodT;
+  status: OrderStatusT;
+  statusHistory: IStatusChange[];
+  notifiedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export type OrderDoc = HydratedDocument<IOrder>;
+
+const wholeRupees = { validator: Number.isInteger, message: ErrorCode.PRICE_INVALID };
+
+// One line of the order. Name, label, image and PRICE are copied from the
+// product at the moment of ordering (a "snapshot"), so changing a price
+// later never changes what an old order says the customer owes.
+const orderItemSchema = new Schema<IOrderItem>(
+  {
+    product: { type: Schema.Types.ObjectId, ref: "Product", required: true },
+    slug: { type: String, required: true },
+    name: { type: String, required: true },
+    packLabel: { type: String, required: true },
+    image: { type: String },
+    unitPrice: { type: Number, required: true, min: 0, validate: wholeRupees },
+    quantity: {
+      type: Number,
+      required: true,
+      min: [1, ErrorCode.QUANTITY_INVALID],
+      max: [MAX_QTY_PER_PACK, ErrorCode.QUANTITY_TOO_HIGH],
+      validate: { validator: Number.isInteger, message: ErrorCode.QUANTITY_INVALID },
+    },
+    lineTotal: { type: Number, required: true, min: 0, validate: wholeRupees },
+  },
+  { _id: false } // lines don't need their own ids
+);
+
+const statusChangeSchema = new Schema<IStatusChange>(
+  {
+    status: { type: String, enum: ORDER_STATUSES, required: true },
+    at: { type: Date, default: Date.now },
+    note: { type: String, trim: true, maxlength: [300, ErrorCode.NOTE_TOO_LONG] },
+  },
+  { _id: false }
+);
+
+const orderSchema = new Schema<IOrder>(
+  {
+    // Human-friendly number customers can read out on the phone: "ANM-1001".
+    orderNumber: { type: String, required: true, unique: true },
+
+    // Nested objects: error details come back as "customer.phone",
+    // "address.pincode" etc, so the form knows which field to mark.
+    customer: {
+      name: {
+        type: String,
+        required: [true, ErrorCode.NAME_REQUIRED],
+        trim: true,
+        minlength: [2, ErrorCode.NAME_TOO_SHORT],
+        maxlength: [80, ErrorCode.NAME_TOO_LONG],
+      },
+      // Filled in from `name` before every validate (see the hook below).
+      // Not sent to the browser: it's only for searching.
+      nameWords: { type: [String], select: false, default: undefined },
+      phone: phoneField,
+      email: {
+        type: String,
+        trim: true,
+        lowercase: true,
+        maxlength: [120, ErrorCode.EMAIL_TOO_LONG],
+        validate: {
+          // optional: empty is fine, anything typed must be a real email
+          validator: (v: string) => !v || validator.isEmail(v),
+          message: ErrorCode.EMAIL_INVALID,
+        },
+      },
+    },
+
+    address: {
+      line1: {
+        type: String,
+        required: [true, ErrorCode.ADDRESS_REQUIRED],
+        trim: true,
+        minlength: [5, ErrorCode.ADDRESS_TOO_SHORT],
+        maxlength: [200, ErrorCode.ADDRESS_TOO_LONG],
+      },
+      landmark: { type: String, trim: true, maxlength: [100, ErrorCode.LANDMARK_TOO_LONG] },
+      city: {
+        type: String,
+        required: [true, ErrorCode.CITY_REQUIRED],
+        trim: true,
+        minlength: [2, ErrorCode.CITY_TOO_SHORT],
+        maxlength: [60, ErrorCode.CITY_TOO_LONG],
+      },
+      pincode: {
+        type: String,
+        required: [true, ErrorCode.PINCODE_REQUIRED],
+        trim: true,
+        // Same rules as the instant check on checkout (services/delivery.ts).
+        validate: [
+          { validator: isValidPincode, message: ErrorCode.PINCODE_INVALID }, // 6 digits, not starting with 0
+          { validator: isServiceable, message: ErrorCode.PINCODE_NOT_SERVICEABLE },
+        ],
+      },
+    },
+
+    items: {
+      type: [orderItemSchema],
+      validate: { validator: (v: unknown[]) => v.length > 0, message: ErrorCode.CART_EMPTY },
+    },
+
+    subtotal: { type: Number, required: true, min: 0, validate: wholeRupees },
+    deliveryFee: { type: Number, required: true, min: 0, validate: wholeRupees },
+    total: { type: Number, required: true, min: 0, validate: wholeRupees },
+
+    slot: { type: String, enum: { values: ENABLED_SLOTS, message: ErrorCode.SLOT_INVALID }, default: Slot.Standard },
+    paymentMethod: {
+      type: String,
+      enum: { values: ENABLED_PAYMENT_METHODS, message: ErrorCode.PAYMENT_METHOD_INVALID },
+      default: PaymentMethod.CashOnDelivery,
+    },
+
+    status: { type: String, enum: ORDER_STATUSES, default: OrderStatus.New },
+    statusHistory: { type: [statusChangeSchema], default: () => [{ status: OrderStatus.New, at: new Date() }] },
+
+    // When the owner was emailed about it (null = not emailed / email off).
+    notifiedAt: { type: Date, default: null },
+  },
+  {
+    timestamps: true,
+    toJSON: {
+      virtuals: true,
+      versionKey: false,
+      transform: (_doc, ret: Record<string, unknown>) => {
+        delete ret._id;
+        const customer = ret.customer as Record<string, unknown> | undefined;
+        if (customer) delete customer.nameWords;
+        return ret;
+      },
+    },
+  }
+);
+
+// Keep the search words in step with the name. Runs before every
+// validate()/save(), so every order - new, seeded, or edited - has them.
+orderSchema.pre("validate", function (this: OrderDoc) {
+  if (this.customer?.name) this.customer.nameWords = wordsOf(this.customer.name);
+});
+
+// ---- Indexes: one per way we read orders (checked with npm run explain-queries) ----
+// Admin "New" / "Packed" tabs: filter by status, newest first.
+orderSchema.index({ status: 1, createdAt: -1 });
+// Admin "All" tab, dashboard date ranges, customers list: newest first.
+orderSchema.index({ createdAt: -1 });
+// Search by phone (anchored prefix /^98765/) and the customer grouping.
+orderSchema.index({ "customer.phone": 1, createdAt: -1 });
+// Search by name: each word typed must start one of the name's words.
+orderSchema.index({ "customer.nameWords": 1 });
+// (orderNumber already has its unique index, from `unique: true` above.)
+
+export const Order = model<IOrder>("Order", orderSchema);
