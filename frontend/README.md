@@ -1,6 +1,8 @@
 # Anmol Egg - Website
 
-Marketing site and online ordering for Anmol Egg, built with React + Vite and hosted on Netlify.
+Marketing site and online ordering for Anmol Egg, built with React + Vite in **TypeScript** and hosted on
+Netlify. Words for every error code and status the API sends live in `src/messages/en.ts`; the
+enums and error codes themselves are shared with the backend from `../shared` (imported as `@shared`).
 
 ## Run locally
 
@@ -8,7 +10,8 @@ Marketing site and online ordering for Anmol Egg, built with React + Vite and ho
 cd frontend
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # production build into frontend/dist
+npm run typecheck  # TypeScript check (strict)
+npm run build    # type check, then production build into frontend/dist
 npm run lint
 ```
 
@@ -35,7 +38,7 @@ npm run lint
 
 The site is currently a password-protected preview. To launch:
 
-1. Delete `frontend/netlify/edge-functions/password-gate.js`.
+1. Delete `frontend/netlify/edge-functions/password-gate.ts`.
 2. Remove the `X-Robots-Tag` block in `netlify.toml`.
 3. Change `frontend/public/robots.txt` to allow crawling.
-4. Replace placeholder content: prices (`src/data/products.js`), stats (`src/data/homeStats.js`), testimonials (`src/data/testimonials.js`), phone/email/social links.
+4. Replace placeholder content: prices (admin panel → Products), stats (`src/data/homeStats.ts`), testimonials (`src/data/testimonials.ts`), phone/email/social links.

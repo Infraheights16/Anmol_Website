@@ -1,0 +1,23 @@
+{
+  // Type-checks the React app (and ../shared). Vite itself only strips the
+  // types when it builds; `npm run typecheck` (also part of `npm run build`)
+  // is what refuses to build code with type errors.
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    // import { OrderStatus } from "@shared"  ->  ../shared (same alias in vite.config.ts)
+    "paths": { "@shared": ["../shared/index.ts"] },
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src", "../shared", "vite.config.ts", "eslint.config.ts"]
+}
