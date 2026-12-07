@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import logo from "../assets/anmol-logo.webp";
 import "../styles/Navbar.css";
 import { NavLink, useNavigate } from "react-router-dom";
+import { topIfSamePage } from "../utils/scroll";
 import { useCart } from "../context/CartContext";
 import { useContact } from "../hooks/useSettings";
 import { useDismiss } from "../hooks/useDismiss";
@@ -157,7 +158,10 @@ function Navbar() {
             <NavLink
                 to={item.path}
                 className={({ isActive }) => (isActive ? "active" : "")}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setMenuOpen(false);
+                  topIfSamePage(item.path); // already on this page: back to its top
+                }}
             >
                 {item.name}
             </NavLink>

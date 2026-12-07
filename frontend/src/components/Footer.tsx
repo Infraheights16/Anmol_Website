@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import logoLight from "../assets/anmol-logo-light.webp";
 import logoDark from "../assets/anmol-logo.webp";
 import { useContact } from "../hooks/useSettings";
+import { topIfSamePage } from "../utils/scroll";
 
 const QUICK_LINKS = [
   { name: "Home", path: "/" },
@@ -11,16 +12,7 @@ const QUICK_LINKS = [
   { name: "Our Process", path: "/our-process" },
   { name: "Our Products", path: "/our-products" },
   { name: "The Yolk Report", path: "/the-yolk-report" },
-  { name: "For Partners", path: "/for-partners" },
   { name: "Contact Us", path: "/contact" },
-];
-
-const HELP_LINKS = [
-  "FAQs",
-  "Shipping & Delivery",
-  "Returns & Refunds",
-  "Privacy Policy",
-  "Terms & Conditions",
 ];
 
 const IconPin = () => (
@@ -64,14 +56,6 @@ const IconLink = () => (
   </svg>
 );
 
-const IconHelpCircle = () => (
-  <svg className="ft-sec-ic" viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="9.3" />
-    <path d="M9.7 9.4A2.4 2.4 0 0 1 14.4 10c0 1.7-2.4 2-2.4 3.5" />
-    <path d="M12 17h.01" />
-  </svg>
-);
-
 const Chevron = () => (
   <svg className="ft-chev" viewBox="0 0 24 24" aria-hidden="true">
     <path d="m6 9.5 6 6 6-6" />
@@ -85,7 +69,7 @@ interface FooterProps {
 function Footer({ variant = "dark" }: FooterProps) {
   const contact = useContact();
 
-  /* Phone only: the three link columns collapse to one row each. Above
+  /* Phone only: the link columns collapse to one row each. Above
      900px the CSS shows every list regardless of this value. */
   const [open, setOpen] = useState<string | null>(null);
   const toggle = (key: string) => setOpen((cur) => (cur === key ? null : key));
@@ -121,36 +105,17 @@ function Footer({ variant = "dark" }: FooterProps) {
           <ul className="ft-list">
             {QUICK_LINKS.map((l) => (
               <li key={l.name}>
-                <NavLink to={l.path}>{l.name}</NavLink>
+                {/* Already on that page? Go back to its top instead of doing nothing. */}
+                <NavLink to={l.path} onClick={() => topIfSamePage(l.path)}>
+                  {l.name}
+                </NavLink>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* ---------- HELP ---------- */}
-        <div className={cls("help", "ft-col")}>
-          <h4>
-            <button
-              type="button"
-              className="ft-toggle"
-              onClick={() => toggle("help")}
-              aria-expanded={open === "help"}
-            >
-              <IconHelpCircle />
-              HELP
-              <Chevron />
-            </button>
-          </h4>
-
-          <ul className="ft-list">
-            {HELP_LINKS.map((l) => (
-              <li key={l}>
-                {/* TODO: point at the real policy pages once they exist */}
-                <a href="#help">{l}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* (A HELP column with FAQs and policy links goes here once those
+            pages exist. It was removed because none of them were live.) */}
 
         {/* ---------- GET IN TOUCH ---------- */}
         <div className={cls("touch", "ft-col ft-contact")}>
