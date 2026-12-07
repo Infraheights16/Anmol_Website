@@ -18,7 +18,7 @@ function limiter({ windowMinutes, max, code, skipSuccessfulRequests = false }: L
     windowMs: windowMinutes * 60 * 1000,
     limit: max,
     skipSuccessfulRequests,
-    standardHeaders: "draft-8", // sends RateLimit headers so clients know the limit
+    standardHeaders: "draft-8", // sends RateLimit headers so callers know the limit
     legacyHeaders: false,
     handler: (_req, res) => {
       const body: ApiErrorBody = { error: { code, params: { minutes: windowMinutes } } };

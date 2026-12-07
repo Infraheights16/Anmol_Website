@@ -260,7 +260,7 @@
    ---------------------------------------------------------------------
    Fully expanded, this footer runs ~870px on a 390px screen - roughly a
    whole screen of footer under every page. On phones the three link
-   columns collapse to one tappable row each, per the client's mock.
+   columns collapse to one tappable row each, per the design mock.
 
    Above 900px .ft-toggle is styled back into a plain heading and every
    list is forced open, so the `open` state in Footer.jsx has no visible

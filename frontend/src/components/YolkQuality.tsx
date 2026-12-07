@@ -4,7 +4,7 @@ import "../styles/YolkQuality.css";
    OmletteYolk illustration below is only 217px and is used for the step. */
 import dishImage from "../assets/FinalOml.webp";
 
-/* Step illustrations supplied by the client. */
+/* Step illustrations supplied by the shop. */
 import hennStep from "../assets/HennYolk.webp";
 import cornStep from "../assets/CornYolk.webp";
 import yolkStep from "../assets/YolkYolk.webp";

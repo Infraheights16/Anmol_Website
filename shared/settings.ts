@@ -54,7 +54,7 @@ export const EDITABLE_SETTINGS = [
 ] as const satisfies readonly (keyof ShopSettings)[];
 export type EditableSettings = Pick<ShopSettings, (typeof EDITABLE_SETTINGS)[number]>;
 
-// PLACEHOLDERS until the client confirms them (then change them in the
+// PLACEHOLDERS until the shop confirms them (then change them in the
 // admin panel, not here).
 export const DEFAULT_SETTINGS: ShopSettings = {
   deliveryFee: 40,

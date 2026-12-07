@@ -574,7 +574,7 @@ a.ci-value:hover {
   padding: 20px 8px;
 
   display: grid;
-  /* five since the client's mock added SUSTAINABLY PRODUCED - at four the
+  /* five since the design mock added SUSTAINABLY PRODUCED - at four the
      fifth wrapped onto a lonely second row */
   grid-template-columns: repeat(5, 1fr);
 

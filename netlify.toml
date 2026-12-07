@@ -49,7 +49,7 @@
   status = 200
   force  = true
 
-# BrowserRouter handles routing in the client, so every path must serve
+# BrowserRouter handles routing in the browser, so every path must serve
 # index.html. Without this, refreshing /contact returns a 404.
 [[redirects]]
   from   = "/*"

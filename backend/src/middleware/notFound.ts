@@ -1,5 +1,5 @@
 // Runs when no route matched. Returns JSON (not Express's default HTML
-// page) because every client of this API expects JSON.
+// page) because every caller of this API expects JSON.
 
 import type { Request, Response } from "express";
 import { ErrorCode, type ApiErrorBody } from "../../../shared";

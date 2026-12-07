@@ -35,7 +35,7 @@ logs
 *.log
 npm-debug.log*
 
-# client/design documents - shared outside the repo, never committed
+# business/design documents - shared outside the repo, never committed
 *.docx
 *.xlsx
 *.pdf

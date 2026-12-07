@@ -1,6 +1,6 @@
 // Starting product catalogue. Loaded into MongoDB by `npm run seed`.
 //
-// PRICES ARE PLACEHOLDERS until the client confirms the final list
+// PRICES ARE PLACEHOLDERS until the shop confirms the final list
 // (see ANMOL_Backend_Requirements_Information_Checklist). After launch,
 // prices are changed in the admin panel, not here.
 

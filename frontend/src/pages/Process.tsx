@@ -4,7 +4,7 @@ import "../styles/Process.css";
 /* Step photos. These are the closest matches in the existing asset folder;
    the mock uses its own photography for each step (sunrise field, hens
    feeding, hand collecting, eggs on a tray, packing, hands holding a pack).
-   Swap them here when the client sends the real set - nothing else changes. */
+   Swap them here when the shop sends the real set - nothing else changes. */
 import stepFarm from "../assets/OurStoryFarmhouse.webp";
 import stepHens from "../assets/HennYolk.webp";
 import stepCollect from "../assets/Egg.webp";

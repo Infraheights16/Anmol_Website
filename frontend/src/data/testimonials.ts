@@ -2,7 +2,7 @@
    ⚠️  PLACEHOLDER CONTENT — NOT REAL CUSTOMER REVIEWS  ⚠️
 
    Every name, quote and number below came from the design mockup, not from
-   a real customer. The client has already confirmed that the partner logos
+   a real customer. The shop has already confirmed that the partner logos
    and the team photo in the same mockup were not real.
 
    Publishing invented reviews, invented star ratings, or an invented review

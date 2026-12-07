@@ -24,8 +24,8 @@ import "../styles/CheckoutSignIn.css";
    Delivery fees, the free-delivery threshold and which slots are offered
    come from the settings (GET /api/settings, editable in the admin panel);
    the defaults are placeholders.
-   The client's mock contradicts itself ("free above 250" vs a 400
-   threshold in its summary); 400 is used. Confirm with client.
+   The design mock contradicts itself ("free above 250" vs a 400
+   threshold in its summary); 400 is used. Confirm with the shop.
 
    Placing an order needs a Google sign-in (the server answers
    SIGN_IN_REQUIRED otherwise). The order's email is the account's, so the

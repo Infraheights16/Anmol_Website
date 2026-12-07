@@ -1,5 +1,5 @@
 // Fills the UAT database with realistic-looking DEMO orders and enquiries,
-// so the client can see the admin, dashboard and customer list in action.
+// so the shop owner can see the admin, dashboard and customer list in action.
 //
 //   npm run seed-demo:uat            only if the UAT DB has no orders yet
 //   npm run seed-demo:uat -- --reset wipe UAT orders/enquiries, then refill

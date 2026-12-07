@@ -425,7 +425,7 @@
    MOBILE-ONLY SECTIONS
    ---------------------------------------------------------------------
    Benefits, the yolk banner, stats, pick-your-pack and scan/trace come
-   from the client's mobile design. Desktop still runs the three-screen
+   from the shop's mobile design. Desktop still runs the three-screen
    snap model, which these would break, so they are hidden there.
 
    `display: none` means they contribute no height on desktop, so

@@ -278,7 +278,7 @@
    PHONE  (<= 900px)
    ---------------------------------------------------------------------
    The 1100/700 blocks above stack the callouts into one column and drop
-   the connectors. The client's phone mock keeps the three-column diagram
+   the connectors. The phone design mock keeps the three-column diagram
    with its dotted leaders, so this restores it - at the same 26% / 1fr /
    26% split and 11% padding as desktop, because the polylines are drawn
    in a stretched viewBox tuned to exactly that geometry.

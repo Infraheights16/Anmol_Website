@@ -7,7 +7,7 @@
 
    It most likely lost its unit and should read "3 MILLION+ EGGS A YEAR"
    (20,000 hens x ~300 eggs/year is roughly 6 million, so even that is
-   conservative). Every number below needs the client to confirm it before
+   conservative). Every number below needs the shop to confirm it before
    launch - these came from the design mock, not from the business.
    ═══════════════════════════════════════════════════════════════════════ */
 

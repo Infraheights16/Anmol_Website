@@ -8,7 +8,7 @@
 //     format for their browser (f_auto) and a sensible quality (q_auto),
 //     and can stream it in pieces instead of one big download.
 //
-// Steps (the client's own Cloudinary account, free plan is enough):
+// Steps (the shop's own Cloudinary account, free plan is enough):
 //   1. cloudinary.com -> Media Library -> Upload the MP4 (720p is plenty).
 //   2. Open it and copy its URL, e.g.
 //      https://res.cloudinary.com/<cloud>/video/upload/v1765000000/anmol-farm.mp4

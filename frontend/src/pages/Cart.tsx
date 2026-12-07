@@ -11,7 +11,7 @@ import "../styles/Cart.css";
    ⚠️ PLACEHOLDER BUSINESS RULES
    Delivery fee and the free-delivery threshold come from the settings
    (GET /api/settings, owner-editable in the admin panel). Their defaults
-   are invented and on the outstanding-client-input list (delivery charge
+   are invented and on the list of details still due from the shop (delivery charge
    rules + minimum order value). The cart always previews Standard.
 --------------------------------------------------------------------- */
 /* The prototype labels every line "ANMOL White Eggs" and puts the pack

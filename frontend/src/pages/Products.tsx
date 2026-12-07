@@ -11,7 +11,7 @@ import heroImage from "../assets/OurProductMain.webp";
 /* Journey photos. Steps 1-2 reuse existing product/basket shots; 3-5 are
    the closest available stand-ins. The prototype's own photography
    (pack, wooden bowl, cracked yolk, pan, plated meal) should replace
-   these when the client sends it. */
+   these when the shop sends it. */
 import packShot from "../assets/Twelve.webp";
 import basketShot from "../assets/EggPic.webp";
 import yolkBowlShot from "../assets/YolkReportEgg.webp";
