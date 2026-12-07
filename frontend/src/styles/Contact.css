@@ -769,7 +769,7 @@ a.ci-value:hover {
 /* =====================================================================
    VISUAL PANEL - matches the supplied artwork
    ---------------------------------------------------------------------
-   ContactVisual.png is a composed 850x426 banner with the headline,
+   ContactVisual.webp is a composed 850x426 banner with the headline,
    script line and stamp baked in. `cover` on a taller panel cropped the
    left edge and cut the headline in half, so the panel now takes the
    image's own aspect ratio and shows the composition whole.
@@ -805,7 +805,7 @@ a.ci-value:hover {
 /* =====================================================================
    VISUAL PANEL - live text over the artwork
    ---------------------------------------------------------------------
-   ContactVisual.png now ships without the baked headline, so the copy is
+   ContactVisual.webp now ships without the baked headline, so the copy is
    real HTML sitting on the photo's cream area via z-index. Sizes are in
    `cqw` (percent of THIS panel's width) rather than vw, so the overlay
    scales with the panel instead of with the browser window - the two are

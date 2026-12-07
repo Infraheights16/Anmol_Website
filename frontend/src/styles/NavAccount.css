@@ -1,0 +1,227 @@
+/* The navbar's account item (components/NavAccount.tsx).
+   Desktop: a small button beside BUY ANMOL with a dropdown panel.
+   Phone (900px and below): extra rows at the bottom of the drawer. */
+
+/* BUY ANMOL used to be alone in here; now it sits next to the account. */
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ------------------------------ desktop ------------------------------ */
+
+.nav-account {
+  position: relative;
+}
+
+.nav-account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+
+  background: transparent;
+  border: 1px solid #e0d8c6;
+  border-radius: 999px;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #2b3a2d;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-account-btn:hover,
+.nav-account-btn[aria-expanded="true"] {
+  border-color: #d49b2b;
+  color: #d49b2b;
+}
+
+.nav-account-btn.is-signed-in {
+  padding-left: 5px;
+}
+
+.nav-account-ico {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-account-photo {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-account-label {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-account-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1001;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 250px;
+  padding: 14px;
+
+  background: #ffffff;
+  border: 1px solid #eae3d2;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(23, 45, 29, 0.14);
+
+  font-family: system-ui, sans-serif;
+}
+
+.nav-account-who {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5c6157;
+}
+
+.nav-account-who strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #17351f;
+}
+
+.nav-account-item {
+  display: block;
+  width: 100%;
+  padding: 10px 10px;
+
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  color: #2b3a2d;
+  cursor: pointer;
+}
+
+.nav-account-item:hover,
+.nav-account-item:focus-visible {
+  background: #fbf3e2;
+  color: #b7761a;
+}
+
+/* The desktop navbar is already full; below 1440px only the icon / photo
+   shows (the button keeps its aria-label and a tooltip). */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .nav-account-label {
+    display: none;
+  }
+
+  .nav-account-btn {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .nav-account-btn.is-signed-in {
+    padding: 0;
+  }
+}
+
+/* ------------------------------- phone ------------------------------- */
+
+/* Drawer rows: desktop shows the dropdown instead. */
+.nav-drawer-account {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav-account {
+    display: none;
+  }
+
+  .nav-drawer-account {
+    display: block;
+    border-top: 1px solid #eae3d2;
+  }
+
+  .nav-drawer-account + .nav-drawer-account {
+    border-top: none;
+  }
+
+  /* Looks like the drawer's links (.nav-links a in Navbar.css). */
+  .nav-drawer-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 15px 20px;
+
+    background: transparent;
+    border: none;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-align: left;
+    color: #2b3a2d;
+    cursor: pointer;
+  }
+
+  .nav-drawer-btn:hover {
+    color: #d49b2b;
+  }
+
+  .nav-drawer-signin {
+    padding: 0 20px 14px;
+  }
+
+  .nav-drawer-signout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-left: 20px;
+  }
+
+  .nav-drawer-signout .nav-drawer-btn {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .nav-drawer-who {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+
+    font-size: 12.5px;
+    color: #5c6157;
+    overflow-wrap: anywhere;
+  }
+
+  .nav-drawer-who .nav-account-photo {
+    width: 26px;
+    height: 26px;
+  }
+}

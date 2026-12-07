@@ -243,6 +243,10 @@
 @media (max-width: 900px) {
   .anm-shell {
     flex-direction: column;
+    /* No wrapping in a column: with wrap on, the column takes the width of
+       its widest content (the 860px orders table) instead of the screen's,
+       and the whole admin became wider than the phone. */
+    flex-wrap: nowrap;
   }
   .anm-nav {
     position: sticky;
@@ -1256,4 +1260,154 @@
   .anm-login-side h1 {
     font-size: 28px;
   }
+}
+
+/* ---------- Settings ---------- */
+/* Number and contact boxes side by side on a computer, stacked on a phone. */
+.anm-settings-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+/* The live "A ₹240 order pays ..." line under the fees. */
+.anm-settings-example {
+  margin: 0;
+  padding: 12px 14px;
+  background: #fbf8f1;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3d4339;
+}
+.anm-settings-alert-line {
+  margin: 6px 0 0;
+}
+/* Delivery areas: pincode | city | Remove, one row per pincode. */
+.anm-areas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.anm-areas li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.anm-area-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 140px) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+.anm-area-head {
+  margin-bottom: -6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2b3527;
+}
+.anm-area-row .anm-btn {
+  height: 44px;
+}
+.anm-shell .anm-settings-add {
+  align-self: flex-start;
+}
+@media (max-width: 480px) {
+  .anm-area-row {
+    grid-template-columns: 86px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .anm-area-row .anm-btn {
+    padding: 0 10px;
+  }
+}
+/* Slots / Payment: a group of checkboxes with its own heading. */
+.anm-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.anm-fieldset legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--anm-green);
+}
+.anm-check--locked {
+  cursor: default;
+}
+/* Save bar: stays at the bottom of the screen while the form scrolls, so
+   Save is always in reach on a phone. */
+.anm-settings-save {
+  position: sticky;
+  /* Floats above the "Powered by Netlify" badge in the bottom corner of the live site. */
+  bottom: 72px;
+  z-index: 5;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(23, 53, 31, 0.12);
+}
+.anm-settings-save .anm-btn-row > .anm-btn--primary {
+  flex: 2 1 160px;
+}
+/* Order status flow and the change log. */
+.anm-flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.anm-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.anm-history > li {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0ebdf;
+}
+.anm-history > li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.anm-history-who {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--anm-muted);
+}
+.anm-history ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The customer site sets overflow-x: hidden on html/body. With the other
+   axis then forced to "auto", body becomes a scroll container that never
+   actually scrolls, so position: sticky (the Settings save bar) has nothing
+   to stick to on phones. On admin pages: still cut off sideways overflow
+   ("clip"), but leave the vertical axis alone so the page itself scrolls. */
+html:has(.anm-shell),
+body:has(.anm-shell) {
+  overflow-x: clip;
+  overflow-y: visible;
 }

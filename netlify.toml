@@ -3,8 +3,11 @@
 # build script.
 [build]
   base    = "frontend"
-  # backend packages first (the API function needs them), then the React build
-  command = "npm ci --prefix ../backend --omit=dev && npm run build"
+  # 1. install the backend, with its dev packages (TypeScript is one)
+  # 2. compile the backend to plain JavaScript in backend/dist
+  # 3. remove the dev packages again, so the function ships only what it runs
+  # 4. build the React app
+  command = "npm ci --prefix ../backend && npm run build --prefix ../backend && npm prune --prefix ../backend --omit=dev && npm run build"
   publish = "dist"
   # relative to base, i.e. frontend/netlify/edge-functions
   edge_functions = "netlify/edge-functions"
@@ -18,9 +21,23 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "zisi" # copy node_modules as-is; mongoose doesn't like being re-bundled
-  # The function require()s the backend from outside frontend/. Ship the
-  # backend's code and installed packages with it, so nothing is missed.
-  included_files = ["../backend/src/**", "../backend/package.json", "../backend/node_modules/**"]
+
+[functions."api"]
+  # The API function require()s the COMPILED backend (backend/dist) from
+  # outside frontend/. Ship it and the backend's installed packages, so
+  # nothing is missed. (Only this function: keep-warm needs none of it.)
+  # serverless-http is listed by hand too: Netlify doesn't follow require()
+  # inside a .ts function, so it was left out of the first TS deploy.
+  included_files = [
+    "../backend/dist/**",
+    "../backend/package.json",
+    "../backend/node_modules/**",
+    "node_modules/serverless-http/**",
+  ]
+
+# Pings /api/health every 5 minutes so the API stays warm (see the file).
+[functions."keep-warm"]
+  schedule = "*/5 * * * *"
 
 # Every /api/* request goes to that function (status 200 = rewrite: the
 # browser keeps seeing /api/..., so no CORS and the admin cookie works).
