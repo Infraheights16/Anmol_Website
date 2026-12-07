@@ -1,6 +1,10 @@
 .story-journey {
   position: relative;
 
+  /* Circle size, used by the circles AND the dashed line, so the line
+     always runs through the middle of the circles at every screen size. */
+  --journey-icon: 58px;
+
   height: 100%;
   min-height: 0;
 
@@ -55,16 +59,19 @@
 }
 
 
-/* Timeline */
+/* Timeline: a dashed line through the middle of the circles, from the
+   first circle's centre to the last one's (each of the 5 columns is 20%
+   wide, so the centres are 10% in from each side). The circles have a
+   solid background and sit above it, so the line only shows BETWEEN them. */
 
 .journey-line {
   position: absolute;
 
-  top: 95px;
-  left: 15%;
-  right: 15%;
+  top: calc(var(--journey-icon) / 2 - 1px); /* -1px: half the 2px dash */
+  left: 10%;
+  right: 10%;
 
-  height: 1px;
+  height: 0;
 
   border-top: 2px dashed #dfcfa9;
 
@@ -86,6 +93,8 @@
 }
 
 .journey-item {
+  position: relative;
+  z-index: 1; /* above the dashed line */
   text-align: center;
 }
 
@@ -93,8 +102,8 @@
 /* Smaller circles */
 
 .journey-icon {
-  width: 58px;
-  height: 58px;
+  width: var(--journey-icon);
+  height: var(--journey-icon);
 
   margin: 0 auto 4px;
 
@@ -155,6 +164,7 @@
 
 @media (max-width: 900px) {
   .story-journey {
+    --journey-icon: clamp(38px, 11vw, 56px);
     height: auto;
     padding: 16px 3% 18px;
     overflow: visible;
@@ -165,22 +175,12 @@
   }
 
   .journey-icon {
-    width: clamp(38px, 11vw, 56px);
-    height: clamp(38px, 11vw, 56px);
-    margin-bottom: 3px;
+    margin-bottom: 3px; /* size comes from --journey-icon above */
   }
 
   .journey-icon svg {
     width: 58%;
     height: 58%;
-  }
-
-  /* The connector was pinned at 95px, which is below the circles once they
-     shrink. Half the circle height plus the heading block keeps it centred. */
-  .journey-line {
-    top: calc(38px + clamp(19px, 5.5vw, 28px));
-    left: 12%;
-    right: 12%;
   }
 
   .journey-item h3 {

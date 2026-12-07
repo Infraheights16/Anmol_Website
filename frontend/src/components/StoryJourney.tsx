@@ -120,9 +120,11 @@ function StoryJourney() {
         </div>
       </div>
 
-      <div className="journey-line"></div>
-
       <div className="journey-items">
+        {/* The dashed connector lives INSIDE the row of milestones, so it can
+            be placed relative to the circles (see StoryJourney.css). */}
+        <div className="journey-line" aria-hidden="true"></div>
+
         {journey.map((item) => (
           <div className="journey-item" key={item.year}>
             <div className="journey-icon">{item.icon}</div>
